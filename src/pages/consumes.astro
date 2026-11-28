@@ -1,21 +1,51 @@
 ---
-// Consumes: flasks, elixirs, potions, oils, food and scrolls for a caster, a card per kind. In a card, like buffs sit
-// together under a heading row (Fortitude, Defense), weakest first, with where
-// each comes from and what a crafted one is made from. Your level dims what you can't use yet. scripts/consumes.ts drives it.
+// Consumes: flasks, elixirs, potions, oils, food and quest buffs for a caster, a card per kind and a row per buff (Intellect,
+// Fortitude). A buff with several items has a menu: the row shows the one picked, the strongest until you pick, with
+// where it comes from and what a crafted one is made from. scripts/consumes.ts drives the menus and keeps the picks.
 import Layout from '../layouts/Layout.astro';
-import LevelBar from '../components/LevelBar.astro';
-import { data, GROUPS, paint, type Consume } from '../data/consumes';
+import { data, GROUPS, inSection, iconUrl, paint, type Consume } from '../data/consumes';
 import { wowhead } from '../data/gear';
+import { rich } from '../lib/rich';
 import '../styles/consumes.css';
 
-const LEVEL = 10;   // before any saved choice
-/** a card's rows by buff; the flasks, each its own buff, get no heading rows */
-const lines = (rows: Consume[]) => {
-  const by = [...Map.groupBy(rows, (c) => c.line)].map(([line, items]) => ({ line, items }));
-  return rows[0]?.group !== 'flask' ? by : [{ line: '', items: rows.toSorted((a, b) => (a.req ?? 0) - (b.req ?? 0)) }];
+/** a card's buffs, items weakest first. Where only one of several buffs can be on you (or ready) at a time, MERGE puts
+    them in one menu that keeps them apart as sections, `first` first: its strongest is the default. `of` lists the
+    buffs it takes; without it, it takes the whole card. `best` names the default where strongest means nothing (quest buffs) */
+type Merge = { line: string; first: string; of?: string[]; best?: number };
+const MERGE: Partial<Record<string, Merge[]>> = {
+  flask: [{ line: 'Flask', first: 'Spell damage' }],
+  potion: [{ line: 'Potion', first: 'Mana' }],
+  stone: [{ line: 'Healthstone, rune or plant', first: 'Healthstones' }],
+  oil: [{ line: 'Weapon oil', first: 'Spell damage', of: ['Against one kind of enemy', 'Spell damage', 'Mana regeneration'] },
+    { line: 'Weapon stone', first: 'Spellstone', of: ['Spellstone', 'Firestone'] }],
+  food: [{ line: 'Food', first: 'Spell damage' }],
+  eng: [{ line: 'Grenade, bomb or dynamite', first: 'Grenade', of: ['Grenade', 'Bomb', 'Dynamite'], best: 15993 }],   // Thorium Grenade
+  quest: [{ line: 'Blasted Lands or Zanza', first: "Zul'Gurub", of: ['Blasted Lands', "Zul'Gurub"], best: 20079 }],   // Spirit of Zanza
 };
+const buffs = (g: string, rows: Consume[]) => {
+  let by: { line: string; items: Consume[]; best?: number }[] = [...Map.groupBy(rows, (c) => c.line)]
+    .map(([line, items]) => ({ line, items: items.toSorted((a, b) => apart(a) - apart(b)) }));
+  for (const m of MERGE[g] ?? []) {
+    const takes = (l: { line: string }) => !m.of || m.of.includes(l.line);
+    const parts = by.filter(takes).sort((a, b) => +(b.line === m.first) - +(a.line === m.first));
+    const at = by.findIndex(takes);
+    by = by.filter((l) => !takes(l));
+    by.splice(at, 0, { line: m.line, items: parts.flatMap((l) => l.items).toSorted((a, b) => apart(a) - apart(b)), best: m.best });
+  }
+  return by;
+};
+/** the one a buff shows until you pick: the strongest of its first section */
+const best = (items: Consume[]) => items.filter((c) => section(c) === section(items[0])).at(-1)!;
+/** Un'Goro's power crystal buffs, each in the menu of what it's like (Spirit, armor, explosives, heals) */
+const CRYSTAL = new Set([11562, 11563, 11564, 11566]);
+/** a menu's section for an item: its buff, but scrolls and Un'Goro crystals apart, at the end */
+const section = (c: Consume) => (c.group === 'scroll' ? 'Scrolls' : CRYSTAL.has(c.id) ? "Un'Goro crystals" : c.line);
+const apart = (c: Consume) => +(c.group === 'scroll' || CRYSTAL.has(c.id));
+const from = (c: Consume) => c.source.link
+  ? `<a class="link" href="${wowhead(c.source.link.type, c.source.link.id)}" target="_blank" rel="noopener">${c.source.kind === 'Crafted' ? c.source.text : `${c.source.text}: ${c.source.link.name}`}</a>`
+  : c.source.text;
 ---
-<Layout title="Consumes" description="Consumables for Warlocks in WoW Forever: flasks, spell damage elixirs, potions, weapon oils and food by level, with what each is made from.">
+<Layout title="Consumes" description="Consumables for Warlocks in WoW Forever: flasks, spell damage elixirs, potions, weapon oils and food, with what each is made from.">
   <Fragment slot="head">
     <script is:inline>window.whTooltips = { colorLinks: false, iconizeLinks: false, renameLinks: false };   // read by Wowhead's tooltips.js</script>
     <script is:inline src="https://wow.zamimg.com/js/tooltips.js"></script>
@@ -23,52 +53,75 @@ const lines = (rows: Consume[]) => {
 
   <div class="page-head">
     <h1>Consumes</h1>
-    <p>Flasks, elixirs, potions, weapon oils, food and scrolls for casters, grouped by buff from weakest to strongest. The from column indicates where to get or how to craft them. Set your level to dim what you can't use yet.</p>
+    <p>Flasks, elixirs, potions, weapon oils, food and quest buffs for Warlocks.</p>
   </div>
 
-  <LevelBar id="cs-bar" level={LEVEL}>
-    <label class="check"><input type="checkbox" data-name="only"><span>Only what I can use</span></label>
-  </LevelBar>
-
-  <nav class="cs-toc" aria-label="Kinds">
+  <nav class="cs-toc" id="cs-toc" aria-label="Kinds">
     {GROUPS.map(([g, title]) => <a class="pill" href={`#${g}`}>{title}</a>)}
   </nav>
 
-  {GROUPS.map(([g, title, blurb]) => {
-    const rows = data.items.filter((c) => c.group === g);
-    return (
-      <section class="card full cs-card" id={g} aria-labelledby={`cs-${g}`}>
-        <div class="card-h"><h2 id={`cs-${g}`}>{title} <span class="muted cs-count"></span></h2></div>
-        <p class="muted cs-blurb">{blurb}</p>
-        <div class="tscroll">
-          <table class="dtable cs-table">
-            <thead>
-              <tr><th scope="col" class="num">Level</th><th scope="col">Item</th><th scope="col">What it does</th><th scope="col">From</th></tr>
-            </thead>
-            {lines(rows).map((l) => (
-            <tbody>
-              {l.line && <tr class="cs-line"><th scope="rowgroup" colspan="4">{l.line}</th></tr>}
-              {l.items.map((c) => (
-                <tr data-level={c.req ?? 1} class={(c.req ?? 1) <= LEVEL ? 'have' : undefined}>
-                  <td class="num cs-lv">{c.req ?? '—'}</td>
-                  <th scope="row"><a class="link" href={wowhead('item', c.id)} target="_blank" rel="noopener">{c.name}</a></th>
-                  <td class="cs-what" set:html={paint(c.effect)} />
-                  <td class="cs-from">
-                    {c.source.link
-                      ? <a class="link" href={wowhead(c.source.link.type, c.source.link.id)} target="_blank" rel="noopener">{c.source.kind === 'Crafted' ? c.source.text : `${c.source.text}: ${c.source.link.name}`}</a>
-                      : c.source.text}
-                    {c.source.where && ` · ${c.source.where}`}
-                    {c.mats.length > 0 && <span class="muted cs-mats">{c.mats.map((m) => `${m.count} ${m.name}`).join(', ')}</span>}
-                  </td>
+  {GROUPS.map(([g, title, blurb]) => (
+    <section class="card full cs-card" id={g} aria-labelledby={`cs-${g}`}>
+      <h2 class="card-h" id={`cs-${g}`}>{title} {blurb && <span class="muted" set:html={rich(blurb)} />}</h2>
+      {g === 'juju' ? (
+        <ul class="cs-cols">
+          {data.items.filter((c) => inSection(g, c)).map((c) => (
+            <li>
+              <p class="cs-row">
+                <a class="cs-icon" href={wowhead('item', c.id)} target="_blank" rel="noopener" aria-label={`${c.name} on Wowhead`}>
+                  {c.icon && <img src={iconUrl(c.icon)} alt="" width="26" height="26" loading="lazy" />}
+                </a>
+                <span class="cs-name">{c.name}</span>
+              </p>
+              <p class="cs-what" set:html={paint(c.effect)} />
+              <p class="cs-from">{c.source.link   /* the quest alone: the card says they're quest rewards */
+                ? <a class="link" href={wowhead(c.source.link.type, c.source.link.id)} target="_blank" rel="noopener">{c.source.link.name}</a>
+                : c.source.text}</p>
+              <p class="cs-from"><a class="link" href={wowhead('item', c.id)} target="_blank" rel="noopener">Wowhead</a></p>
+            </li>
+          ))}
+        </ul>
+      ) : (
+      <div class="tscroll">
+        <table class="dtable cs-table">
+          <colgroup><col class="c-item" /><col class="c-what" /><col class="c-from" /></colgroup>
+          <tbody>
+            {buffs(g, data.items.filter((c) => inSection(g, c))).map((b) => {
+              const top = b.items.find((c) => c.id === b.best) ?? best(b.items), many = b.items.length > 1;
+              return (
+                <tr data-key={many ? `${g}/${b.line}` : undefined} data-best={top.id}>
+                  <th scope="row" class="cs-item">
+                    <span class="cs-buff">{b.line}</span>
+                    <span class="cs-row">
+                      {b.items.map((c) => (
+                        <a class="cs-icon" data-id={c.id} hidden={c !== top} href={wowhead('item', c.id)} target="_blank" rel="noopener" aria-label={`${c.name} on Wowhead`}>
+                          {c.icon && <img src={iconUrl(c.icon)} alt="" width="26" height="26" loading="lazy" />}
+                        </a>
+                      ))}
+                      {many
+                        ? <select aria-label={`${b.line}: which to show`}>
+                            <button><selectedcontent></selectedcontent></button>
+                            {[...Map.groupBy(b.items, section)].map(([part, items], _, all) => {
+                              const opts = items.map((c) => <option value={c.id} selected={c === top}>{c.icon && <img src={iconUrl(c.icon)} alt="" width="20" height="20" loading="lazy" />}{c.name}</option>);
+                              return all.length > 1 ? <optgroup label={part === b.line ? 'Elixirs' : part}>{opts}</optgroup> : opts;   // a part named as its buff is the elixirs, beside Scrolls or Un'Goro crystals
+                            })}
+                          </select>
+                        : <span class="cs-name">{top.name}</span>}
+                    </span>
+                  </th>
+                  <td class="cs-what">{b.items.map((c) => <span data-id={c.id} hidden={c !== top} set:html={paint(c.effect)} />)}</td>
+                  <td class="cs-from">{b.items.map((c) => (
+                    <span data-id={c.id} hidden={c !== top}>{c.req && <span class="cs-req">Level {c.req} · </span>}<span set:html={from(c)} />{c.source.where && ` · ${c.source.where}`} · <a class="link" href={wowhead('item', c.id)} target="_blank" rel="noopener">Wowhead</a>{c.mats.length > 0 && <span class="muted cs-mats">{c.mats.map((m) => `${m.count} ${m.name}`).join(', ')}</span>}</span>
+                  ))}</td>
                 </tr>
-              ))}
-            </tbody>
-            ))}
-          </table>
-        </div>
-      </section>
-    );
-  })}
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+      )}
+    </section>
+  ))}
 
   <script>import '../scripts/consumes';</script>
 </Layout>

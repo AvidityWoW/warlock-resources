@@ -4,13 +4,13 @@
     python3 tools/consumes/gen.py ~/spelldb
 
 Every consumable (item class 0) in the Forever client is read with its use text (spelldb), and sorted into a group by the
-rules in `group_of`: flasks, elixirs, burst potions, mana and health, weapon oils, food and scrolls. Mana and health is
+rules in `group_of`: flasks, elixirs, burst potions, mana and health, weapon oils, food, Intellect scrolls and engineering explosives (grenades, bombs, dynamite and the sapper). Mana and health is
 then split by shared cooldown (the client's spell category): potions, and the healthstone group (healthstones, runes,
 Felwood's plants), which has a cooldown of its own. Within a group,
-`line_of` names the buff an item gives (Fortitude, Defense, Spell damage), so the page can put like buffs together. Anything that fits none is left out; `EXTRA` adds the few the rules miss: the runes (not
-filed as consumables), Felwood's plants (bind on pickup), the healthstones you conjure, and `QUEST`, the bind-on-pickup
+`line_of` names the buff an item gives (Fortitude, Defense, Spell damage), so the page can put like buffs together. Anything that fits none is left out; `EXTRA` adds the few the rules miss: the runes and the
+Lesser oils (not filed as consumables), Felwood's plants (bind on pickup), the healthstones and weapon stones you conjure, and `QUEST`, the bind-on-pickup
 buffs from repeatable quests, which are grouped by where you get them. Then Wowhead's Forever item XML (cached in tools/consumes/wowhead-cache/, not
-committed; delete it to ask again) gives the source and, for crafted ones, the materials. An item with no source on Wowhead
+committed; delete it to ask again) gives the source, the icon and, for crafted ones, the materials. An item with no source on Wowhead
 is left out: the client is full of consumables that aren't in the game (test items, Season of Discovery leftovers).
 """
 import csv, datetime, json, pathlib, re, subprocess, sys, time
@@ -30,9 +30,17 @@ SKILL = {171: 'Alchemy', 185: 'Cooking', 333: 'Enchanting', 202: 'Engineering', 
          197: 'Tailoring', 129: 'First Aid', 356: 'Fishing', 773: 'Inscription'}
 SKIP = re.compile(r'Perishable|Endless|Experience|Testing|McWeaksauce', re.I)
 EXTRA = {12662: 'restore', 20520: 'restore',   # Demonic Rune, Dark Rune: trade goods in the client
-         11951: 'restore', 11952: 'restore'}   # Whipper Root Tuber, Night Dragon's Breath: bind on pickup
+         11951: 'restore', 11952: 'restore',   # Whipper Root Tuber, Night Dragon's Breath: bind on pickup
+         20746: 'oil', 20747: 'oil'}           # Lesser Wizard Oil, Lesser Mana Oil: Enchanting trade goods in Forever's client
 HEALTHSTONE = {5512: 6201, 5511: 6202, 5509: 5699, 5510: 11729, 9421: 11730}   # the stone each Create Healthstone rank makes, untalented
 EXTRA.update({i: 'restore' for i in HEALTHSTONE})
+# the Warlock's weapon stones, by the Create spell that conjures each; they need no level, so the spell's level stands in
+FIRESTONE = {1254: 6366, 13699: 17951, 13700: 17952, 13701: 17953}
+SPELLSTONE = {5522: 2362, 13602: 17727, 13603: 17728}
+WSTONE = FIRESTONE | SPELLSTONE
+EXTRA.update({i: 'wstone' for i in WSTONE})
+# Un'Goro's power crystal buffs (bind on pickup, filed as quest items): each goes in with what it's like
+EXTRA.update({11563: 'elixir', 11564: 'elixir', 11566: 'boom', 11562: 'stone'})   # Crystal Force (Spirit), Crystal Ward (armor), Crystal Charge, Crystal Restore (a heal off the potion cooldown)
 POTION_CD, STONE_CD = 4, 1153                 # spell categories: each is one shared 2 min cooldown
 # bind-on-pickup buffs handed out by repeatable quests, by place (that place is their heading on the page)
 QUEST = {8423: 'Blasted Lands', 8411: 'Blasted Lands', 8424: 'Blasted Lands',      # Cerebral Cortex Compound, Lung Juice Cocktail, Gizzard Gum
@@ -53,25 +61,41 @@ def group_of(x, text):
     if sub == 'Flasks': return None if re.search(r'turn to stone|dodged', text) else 'flask'
     if sub == 'Elixirs':
         if re.search(r'spell (fire |shadow )?damage|(fire|shadow) spell damage|damage done by magical', text, re.I) and not OTHER_SCHOOL.search(text): return 'elixir'
-        if re.search(r'Intellect|mana (every|per)|maximum health|Increases armor', text, re.I) and not re.search(r'Agility', text): return 'elixir'
+        if re.search(r'Intellect|Spirit|mana (every|per)|maximum health|Increases armor', text, re.I) and not re.search(r'Agility', text): return 'elixir'
         return None
     if sub == 'Potions':
         if re.search(r'Spell Damage', text): return 'burst'
         if re.search(r'(Restores|heals) [\d%]+ ?(mana|health)|Restores \d+ mana and', text) and 'Battlegrounds' not in text: return 'restore'
         return None
     if re.search(r'mana at the cost|Restores \d+ to \d+ mana', text): return 'restore'
+    if sub == 'Scrolls' and 'Intellect' in text and 'familiar' not in text: return 'scroll'   # the familiar scrolls work only for mages
+    if sub == 'Explosives' and not bop:
+        if re.search(r'Explodes when triggered', text): return 'sapper'
+        if re.search(r'Inflicts \d+ Fire damage|^Burns \d+ mana', text) and re.search(r'Grenade|Bomb|Dynamite', x['name']): return 'boom'
+        return None
     if sub == 'Food & Drink' and re.search(r'well fed and gain \d+ (Spell Damage|Intellect)', text, re.I): return 'food'
-    if sub == 'Scrolls' and 'Intellect' in text: return 'scroll'
     return None
 
 
 # the buff an item gives, first match wins; this is also the order the lines come in within a group
-LINES = [('Familiars', r'familiar'), ('Healthstones', r'instantly restores \d+ life'), ('Runes', r'at the cost of'), ('Health now, damage after', r'suffer 75%'),
+LINES = [('Firestone', r'Imbues your weapon with Fire'), ('Spellstone', r'Imbues your weapon with Shadow'), ('Mount Hyjal', r'While in Mount Hyjal'), 
+         ('Grenade', r'(?!)'), ('Bomb', r'(?!)'), ('Dynamite', r'(?!)'),   # explosives go by their name (see BOOM), not their text
+         ('Sapper', r'Explodes when triggered'),
+         ('Healthstones', r'instantly restores \d+ life'), ('Runes', r'at the cost of'), ('Health now, damage after', r'suffer 75%'),
          ('Against one kind of enemy', r'against (elementals|undead)'), ('Fire damage', r'fire damage|fire spell'),
          ('Shadow damage', r'shadow damage'), ('Spell damage', r'spell damage|damage done by magical'),
-         ('Mana regeneration', r'mana (every|per) 5|mana to the caster every'), ('Intellect', r'intellect'),
+         ('Mana regeneration', r'mana (every|per) 5|mana to the caster every'), ('Intellect', r'intellect'), ('Spirit', r'spirit'),
          ('Fortitude (maximum health)', r'maximum health'), ('Defense (armor)', r'armor'),
-         ('Mana and health', r'mana and (\d+ )?health|health and \d+ mana'), ('Mana', r'mana'), ('Health', r'health'), ('Other', r'')]
+         ('Mana and health', r'mana and (\d+ )?health|health and \d+ mana'), ('Mana', r'mana'), ('Health', r'health|^Heals the target'), ('Other', r'')]
+
+
+BOOM = [('Grenade', r'Grenade'), ('Bomb', r'Bomb|Crystal Charge'), ('Dynamite', r'Dynamite')]
+
+
+def boom_line(name):
+    """an explosive's line (Grenade, Bomb, Dynamite) by its name, as an index into LINES"""
+    kind = next(k for k, pat in BOOM if re.search(pat, name))
+    return next(i for i, (n, _) in enumerate(LINES) if n == kind)
 
 
 def line_of(text):
@@ -82,7 +106,7 @@ def effect_of(group, text):
     """The use text, trimmed to what it does."""
     if group == 'food':
         m = re.search(r'gain (\d+ (?:Spell Damage|Intellect)) for (\d+ min)', text, re.I)
-        return f'Well Fed: {m.group(1)} for {m.group(2)}'
+        return f'{m.group(1)} for {m.group(2)}'
     t = re.sub(r'\$\?.*$', '', text)
     t = re.sub(r'\s*You can only have the effect of one flask at a time\.', '', t)
     t = re.sub(r'^While applied to target weapon it (\w)', lambda m: m.group(1).upper(), t)
@@ -122,11 +146,31 @@ def wowhead(i):
     return {'kind': kind, 'text': kind, 'link': link, 'where': where}, mats
 
 
+def icon(i):
+    """the item's icon name (e.g. inv_potion_76), from the same Wowhead XML"""
+    m = re.search(r'<icon[^>]*>([^<]+)</icon>', get(f'https://www.wowhead.com/forever/item={i}&xml', CACHE / f'{i}.xml'))
+    return m.group(1).strip().lower() if m else None
+
+
 def main():
-    from spellbook.db import scalar
+    from spellbook.db import scalar, conn
+    conn_q = lambda sql, args: conn().execute(sql, args).fetchall()
     fx = {r['ID']: r for r in csv.DictReader(open('data/csv/ItemEffect.csv', encoding='utf-8'))}
     item_fx = {}
     for r in csv.DictReader(open('data/csv/ItemXItemEffect.csv', encoding='utf-8')): item_fx.setdefault(r['ItemID'], []).append(fx.get(r['ItemEffectID']))
+
+    def ranged(i, text):
+        """the use text with each amount that rolls in a range written as one ("Restores 1350 to 2250 mana"): the client
+        keeps the middle value and a variance, the share of it the roll can move, half each way"""
+        for e in item_fx.get(str(i), []):
+            if not e: continue
+            for base, var in conn_q('select EffectBasePointsF, Variance from SpellEffect where SpellID=? order by EffectIndex', (e['SpellID'],)):
+                base, var = float(base), float(var)
+                if var <= 0 or base <= 0: continue
+                half_up = lambda v: int(v + 0.5 + 1e-3)   # Wildvine's top is 1499.4999…, which Wowhead shows as 1500
+                lo, hi = max(1, half_up(base * (1 - var / 2))), half_up(base * (1 + var / 2))
+                text = re.sub(rf'\b{int(base)}\b(?! to)', f'{lo} to {hi}', text, count=1)
+        return text
 
     def cooldown(i):
         """the shared cooldown an item's use is on: the category on the item, else on its spell"""
@@ -149,12 +193,17 @@ def main():
         if g == 'burst' and cooldown(x['id']) != POTION_CD: sys.exit(f"{x['name']}: not on the potion cooldown")
         if x['id'] in HEALTHSTONE:
             src, mats = {'kind': 'Other', 'text': 'Conjured', 'link': {'type': 'spell', 'id': HEALTHSTONE[x['id']], 'name': 'Create Healthstone'}, 'where': None}, []
+        elif x['id'] in WSTONE:
+            name = 'Create Firestone' if x['id'] in FIRESTONE else 'Create Spellstone'
+            src, mats = {'kind': 'Other', 'text': 'Conjured', 'link': {'type': 'spell', 'id': WSTONE[x['id']], 'name': name}, 'where': None}, []
+            x['reqLevel'] = int(scalar('select SpellLevel from SpellLevels where SpellID=?', (str(WSTONE[x['id']]),)))   # ids are stored as text
         else: src, mats = wowhead(x['id'])
         if not src and x['id'] in FALLBACK: src = {'kind': 'Other', 'text': FALLBACK[x['id']], 'link': None, 'where': None}
         if not src:
             unsourced.append(x['name']); continue
         rows.append({'id': x['id'], 'name': x['name'], 'quality': x['quality'], 'req': x['reqLevel'] or None, 'ilvl': x['level'],
-                     'group': g, 'line': line_of(effect_of(g, text)), 'effect': effect_of(g, text), 'source': src, 'mats': mats})
+                     'group': g, 'line': boom_line(x['name']) if g == 'boom' else line_of(effect_of(g, text)), 'effect': ranged(x['id'], effect_of(g, text)), 'source': src, 'mats': mats,
+                     'icon': icon(x['id'])})
     rows.sort(key=lambda w: (list(QUEST).index(w['id']) if w['id'] in QUEST else w['line'], w['req'] or 0, w['ilvl'], w['name']))
     for w in rows:
         del w['ilvl']

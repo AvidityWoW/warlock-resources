@@ -1,0 +1,798 @@
+{
+ "1598": {
+  "start": {
+   "id": 459,
+   "name": "Drusilla La Salle"
+  },
+  "end": {
+   "id": 459,
+   "name": "Drusilla La Salle"
+  }
+ },
+ "1599": {
+  "start": {
+   "id": 460,
+   "name": "Alamar Grimm"
+  },
+  "end": {
+   "id": 460,
+   "name": "Alamar Grimm"
+  }
+ },
+ "1485": {
+  "start": {
+   "id": 5765,
+   "name": "Ruzan"
+  },
+  "end": {
+   "id": 5765,
+   "name": "Ruzan"
+  }
+ },
+ "1470": {
+  "start": {
+   "id": 5667,
+   "name": "Venya Marthand"
+  },
+  "end": {
+   "id": 5667,
+   "name": "Venya Marthand"
+  }
+ },
+ "1685": {
+  "start": {
+   "id": 6121,
+   "name": "Remen Marcot"
+  },
+  "end": {
+   "id": 6122,
+   "name": "Gakin the Darkbinder"
+  }
+ },
+ "1688": {
+  "start": {
+   "id": 6122,
+   "name": "Gakin the Darkbinder"
+  },
+  "end": {
+   "id": 6122,
+   "name": "Gakin the Darkbinder"
+  }
+ },
+ "1689": {
+  "start": {
+   "id": 6122,
+   "name": "Gakin the Darkbinder"
+  },
+  "end": {
+   "id": 6122,
+   "name": "Gakin the Darkbinder"
+  }
+ },
+ "1506": {
+  "start": {
+   "id": 3294,
+   "name": "Ophek"
+  },
+  "end": {
+   "id": 5875,
+   "name": "Gan'rul Bloodeye"
+  }
+ },
+ "1501": {
+  "start": {
+   "id": 5875,
+   "name": "Gan'rul Bloodeye"
+  },
+  "end": {
+   "id": 5875,
+   "name": "Gan'rul Bloodeye"
+  }
+ },
+ "1504": {
+  "start": {
+   "id": 5875,
+   "name": "Gan'rul Bloodeye"
+  },
+  "end": {
+   "id": 5875,
+   "name": "Gan'rul Bloodeye"
+  }
+ },
+ "1478": {
+  "start": {
+   "id": 5724,
+   "name": "Ageron Kargal"
+  },
+  "end": {
+   "id": 5675,
+   "name": "Carendin Halgar"
+  }
+ },
+ "1473": {
+  "start": {
+   "id": 5675,
+   "name": "Carendin Halgar"
+  },
+  "end": {
+   "id": 5675,
+   "name": "Carendin Halgar"
+  }
+ },
+ "1471": {
+  "start": {
+   "id": 5675,
+   "name": "Carendin Halgar"
+  },
+  "end": {
+   "id": 5675,
+   "name": "Carendin Halgar"
+  }
+ },
+ "1717": {
+  "start": {
+   "id": 6120,
+   "name": "Lago Blackwrench"
+  },
+  "end": {
+   "id": 6122,
+   "name": "Gakin the Darkbinder"
+  }
+ },
+ "1716": {
+  "start": {
+   "id": 6122,
+   "name": "Gakin the Darkbinder"
+  },
+  "end": {
+   "id": 6244,
+   "name": "Takar the Seer"
+  }
+ },
+ "1738": {
+  "start": {
+   "id": 6244,
+   "name": "Takar the Seer"
+  },
+  "end": {
+   "id": 6122,
+   "name": "Gakin the Darkbinder"
+  }
+ },
+ "1739": {
+  "start": {
+   "id": 6122,
+   "name": "Gakin the Darkbinder"
+  },
+  "end": {
+   "id": 6122,
+   "name": "Gakin the Darkbinder"
+  }
+ },
+ "1507": {
+  "start": {
+   "id": 5875,
+   "name": "Gan'rul Bloodeye"
+  },
+  "end": {
+   "id": 5909,
+   "name": "Cazul"
+  }
+ },
+ "1508": {
+  "start": {
+   "id": 5909,
+   "name": "Cazul"
+  },
+  "end": {
+   "id": 5910,
+   "name": "Zankaja"
+  }
+ },
+ "1509": {
+  "start": {
+   "id": 5910,
+   "name": "Zankaja"
+  },
+  "end": {
+   "id": 3464,
+   "name": "Gazrog"
+  }
+ },
+ "1511": {
+  "start": {
+   "id": 4197,
+   "name": "Ken'zigla"
+  },
+  "end": {
+   "id": 5911,
+   "name": "Grunt Logmar"
+  }
+ },
+ "1515": {
+  "start": {
+   "id": 5911,
+   "name": "Grunt Logmar"
+  },
+  "end": {
+   "id": 5908,
+   "name": "Grunt Dogran"
+  }
+ },
+ "1512": {
+  "start": {
+   "id": 5908,
+   "name": "Grunt Dogran"
+  },
+  "end": {
+   "id": 5875,
+   "name": "Gan'rul Bloodeye"
+  }
+ },
+ "1513": {
+  "start": {
+   "id": 5875,
+   "name": "Gan'rul Bloodeye"
+  },
+  "end": {
+   "id": 5875,
+   "name": "Gan'rul Bloodeye"
+  }
+ },
+ "1472": {
+  "start": {
+   "id": 5675,
+   "name": "Carendin Halgar"
+  },
+  "end": {
+   "id": 5693,
+   "name": "Godrick Farsan"
+  }
+ },
+ "1476": {
+  "start": {
+   "id": 5693,
+   "name": "Godrick Farsan"
+  },
+  "end": {
+   "id": 5675,
+   "name": "Carendin Halgar"
+  }
+ },
+ "1474": {
+  "start": {
+   "id": 5675,
+   "name": "Carendin Halgar"
+  },
+  "end": {
+   "id": 5675,
+   "name": "Carendin Halgar"
+  }
+ },
+ "65602": {
+  "end": {
+   "id": 6122,
+   "name": "Gakin the Darkbinder"
+  }
+ },
+ "65603": {
+  "start": {
+   "id": 6122,
+   "name": "Gakin the Darkbinder"
+  },
+  "end": {
+   "id": 6122,
+   "name": "Gakin the Darkbinder"
+  }
+ },
+ "65601": {
+  "end": {
+   "id": 3363,
+   "name": "Magar"
+  }
+ },
+ "65610": {
+  "start": {
+   "id": 3363,
+   "name": "Magar"
+  },
+  "end": {
+   "id": 5875,
+   "name": "Gan'rul Bloodeye"
+  }
+ },
+ "65604": {
+  "start": {
+   "id": 5875,
+   "name": "Gan'rul Bloodeye"
+  },
+  "end": {
+   "id": 5875,
+   "name": "Gan'rul Bloodeye"
+  }
+ },
+ "65593": {
+  "end": {
+   "id": 5675,
+   "name": "Carendin Halgar"
+  }
+ },
+ "65597": {
+  "start": {
+   "id": 5675,
+   "name": "Carendin Halgar"
+  },
+  "end": {
+   "id": 5675,
+   "name": "Carendin Halgar"
+  }
+ },
+ "1740": {
+  "start": {
+   "id": 6247,
+   "name": "Doan Karhan"
+  },
+  "end": {
+   "id": 6247,
+   "name": "Doan Karhan"
+  }
+ },
+ "1798": {
+  "start": {
+   "id": 6122,
+   "name": "Gakin the Darkbinder"
+  },
+  "end": {
+   "id": 6251,
+   "name": "Strahad Farsan"
+  }
+ },
+ "1758": {
+  "start": {
+   "id": 6251,
+   "name": "Strahad Farsan"
+  },
+  "end": {
+   "id": 6294,
+   "name": "Krom Stoutarm"
+  }
+ },
+ "1802": {
+  "start": {
+   "id": 6294,
+   "name": "Krom Stoutarm"
+  },
+  "end": {
+   "id": 6294,
+   "name": "Krom Stoutarm"
+  }
+ },
+ "1804": {
+  "start": {
+   "id": 6294,
+   "name": "Krom Stoutarm"
+  },
+  "end": {
+   "id": 6251,
+   "name": "Strahad Farsan"
+  }
+ },
+ "1795": {
+  "start": {
+   "id": 6251,
+   "name": "Strahad Farsan"
+  },
+  "end": {
+   "id": 6251,
+   "name": "Strahad Farsan"
+  }
+ },
+ "2996": {
+  "start": {
+   "id": 5875,
+   "name": "Gan'rul Bloodeye"
+  },
+  "end": {
+   "id": 6251,
+   "name": "Strahad Farsan"
+  }
+ },
+ "1801": {
+  "start": {
+   "id": 6251,
+   "name": "Strahad Farsan"
+  },
+  "end": {
+   "id": 6293,
+   "name": "Jorah Annison"
+  }
+ },
+ "1803": {
+  "start": {
+   "id": 6293,
+   "name": "Jorah Annison"
+  },
+  "end": {
+   "id": 6293,
+   "name": "Jorah Annison"
+  }
+ },
+ "1805": {
+  "start": {
+   "id": 6293,
+   "name": "Jorah Annison"
+  },
+  "end": {
+   "id": 6251,
+   "name": "Strahad Farsan"
+  }
+ },
+ "4737": {
+  "start": {
+   "id": 3326,
+   "name": "Zevrost"
+  },
+  "end": {
+   "id": 6266,
+   "name": "Menara Voidrender"
+  }
+ },
+ "1796": {
+  "start": {
+   "id": 6266,
+   "name": "Menara Voidrender"
+  },
+  "end": {
+   "id": 6266,
+   "name": "Menara Voidrender"
+  }
+ },
+ "4781": {
+  "start": {
+   "id": 6266,
+   "name": "Menara Voidrender"
+  },
+  "end": {
+   "id": 2670,
+   "name": "Xizk Goodstitch"
+  }
+ },
+ "4783": {
+  "start": {
+   "id": 6266,
+   "name": "Menara Voidrender"
+  },
+  "end": {
+   "id": 6266,
+   "name": "Menara Voidrender"
+  }
+ },
+ "4784": {
+  "start": {
+   "id": 6266,
+   "name": "Menara Voidrender"
+  },
+  "end": {
+   "id": 6266,
+   "name": "Menara Voidrender"
+  }
+ },
+ "4786": {
+  "start": {
+   "id": 6266,
+   "name": "Menara Voidrender"
+  },
+  "end": {
+   "id": 6266,
+   "name": "Menara Voidrender"
+  }
+ },
+ "4965": {
+  "start": {
+   "id": 5172,
+   "name": "Briarthorn"
+  },
+  "end": {
+   "id": 6266,
+   "name": "Menara Voidrender"
+  }
+ },
+ "1799": {
+  "start": {
+   "id": 6266,
+   "name": "Menara Voidrender"
+  },
+  "end": {
+   "id": 6546,
+   "name": "Tabetha"
+  }
+ },
+ "4962": {
+  "start": {
+   "id": 6254,
+   "name": "Acolyte Wytula"
+  },
+  "end": {
+   "id": 6266,
+   "name": "Menara Voidrender"
+  }
+ },
+ "4963": {
+  "start": {
+   "id": 6252,
+   "name": "Acolyte Magaz"
+  },
+  "end": {
+   "id": 6266,
+   "name": "Menara Voidrender"
+  }
+ },
+ "4961": {
+  "start": {
+   "id": 6546,
+   "name": "Tabetha"
+  },
+  "end": {
+   "id": 6546,
+   "name": "Tabetha"
+  }
+ },
+ "4976": {
+  "start": {
+   "id": 6546,
+   "name": "Tabetha"
+  },
+  "end": {
+   "id": 6266,
+   "name": "Menara Voidrender"
+  }
+ },
+ "4964": {
+  "start": {
+   "id": 6266,
+   "name": "Menara Voidrender"
+  },
+  "end": {
+   "id": 6266,
+   "name": "Menara Voidrender"
+  }
+ },
+ "4975": {
+  "start": {
+   "id": 6266,
+   "name": "Menara Voidrender"
+  },
+  "end": {
+   "id": 6266,
+   "name": "Menara Voidrender"
+  }
+ },
+ "4487": {
+  "start": {
+   "id": 5172,
+   "name": "Briarthorn"
+  },
+  "end": {
+   "id": 6251,
+   "name": "Strahad Farsan"
+  }
+ },
+ "4490": {
+  "start": {
+   "id": 6251,
+   "name": "Strahad Farsan"
+  },
+  "end": {
+   "id": 6251,
+   "name": "Strahad Farsan"
+  }
+ },
+ "7601": {
+  "start": {
+   "id": 14469,
+   "name": "Niby the Almighty"
+  },
+  "end": {
+   "id": 14470,
+   "name": "Impsy"
+  }
+ },
+ "7602": {
+  "start": {
+   "id": 14470,
+   "name": "Impsy"
+  },
+  "end": {
+   "id": 14470,
+   "name": "Impsy"
+  }
+ },
+ "7603": {
+  "start": {
+   "id": 14470,
+   "name": "Impsy"
+  },
+  "end": {
+   "id": 14469,
+   "name": "Niby the Almighty"
+  }
+ },
+ "8419": {
+  "start": {
+   "label": "Any Warlock trainer"
+  },
+  "end": {
+   "id": 14470,
+   "name": "Impsy"
+  }
+ },
+ "8421": {
+  "start": {
+   "id": 14470,
+   "name": "Impsy"
+  },
+  "end": {
+   "id": 14470,
+   "name": "Impsy"
+  }
+ },
+ "8422": {
+  "start": {
+   "id": 14470,
+   "name": "Impsy"
+  },
+  "end": {
+   "id": 14470,
+   "name": "Impsy"
+  }
+ },
+ "7581": {
+  "start": {
+   "id": 14463,
+   "name": "Daio the Decrepit"
+  },
+  "end": {
+   "id": 14463,
+   "name": "Daio the Decrepit"
+  }
+ },
+ "7582": {
+  "start": {
+   "id": 14463,
+   "name": "Daio the Decrepit"
+  },
+  "end": {
+   "id": 14463,
+   "name": "Daio the Decrepit"
+  }
+ },
+ "7583": {
+  "start": {
+   "id": 14463,
+   "name": "Daio the Decrepit"
+  },
+  "end": {
+   "id": 14463,
+   "name": "Daio the Decrepit"
+  }
+ },
+ "7562": {
+  "start": {
+   "label": "A demon trainer"
+  },
+  "end": {
+   "id": 14436,
+   "name": "Mor'zul Bloodbringer"
+  }
+ },
+ "7563": {
+  "start": {
+   "id": 14436,
+   "name": "Mor'zul Bloodbringer"
+  },
+  "end": {
+   "id": 14436,
+   "name": "Mor'zul Bloodbringer"
+  }
+ },
+ "7564": {
+  "start": {
+   "id": 14436,
+   "name": "Mor'zul Bloodbringer"
+  },
+  "end": {
+   "id": 14437,
+   "name": "Gorzeeki Wildeyes"
+  }
+ },
+ "7623": {
+  "start": {
+   "id": 14437,
+   "name": "Gorzeeki Wildeyes"
+  },
+  "end": {
+   "id": 9516,
+   "name": "Lord Banehollow"
+  }
+ },
+ "7624": {
+  "start": {
+   "id": 9516,
+   "name": "Lord Banehollow"
+  },
+  "end": {
+   "id": 9516,
+   "name": "Lord Banehollow"
+  }
+ },
+ "7625": {
+  "start": {
+   "id": 9516,
+   "name": "Lord Banehollow"
+  },
+  "end": {
+   "id": 14437,
+   "name": "Gorzeeki Wildeyes"
+  }
+ },
+ "7629": {
+  "start": {
+   "id": 14437,
+   "name": "Gorzeeki Wildeyes"
+  },
+  "end": {
+   "id": 14437,
+   "name": "Gorzeeki Wildeyes"
+  }
+ },
+ "7626": {
+  "start": {
+   "id": 14436,
+   "name": "Mor'zul Bloodbringer"
+  },
+  "end": {
+   "id": 14437,
+   "name": "Gorzeeki Wildeyes"
+  }
+ },
+ "7627": {
+  "start": {
+   "id": 14436,
+   "name": "Mor'zul Bloodbringer"
+  },
+  "end": {
+   "id": 14437,
+   "name": "Gorzeeki Wildeyes"
+  }
+ },
+ "7628": {
+  "start": {
+   "id": 14436,
+   "name": "Mor'zul Bloodbringer"
+  },
+  "end": {
+   "id": 14437,
+   "name": "Gorzeeki Wildeyes"
+  }
+ },
+ "7630": {
+  "start": {
+   "id": 14437,
+   "name": "Gorzeeki Wildeyes"
+  },
+  "end": {
+   "id": 14437,
+   "name": "Gorzeeki Wildeyes"
+  }
+ },
+ "7631": {
+  "start": {
+   "id": 14436,
+   "name": "Mor'zul Bloodbringer"
+  },
+  "end": {
+   "id": 14504,
+   "name": "Dreadsteed Spirit"
+  }
+ }
+}

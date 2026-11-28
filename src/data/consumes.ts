@@ -3,7 +3,7 @@
 import raw from './consumes.json';
 import type { Source } from './gear';
 
-export type Group = 'flask' | 'elixir' | 'burst' | 'potion' | 'stone' | 'oil' | 'food' | 'scroll' | 'quest';
+export type Group = 'flask' | 'elixir' | 'burst' | 'potion' | 'stone' | 'oil' | 'food' | 'scroll' | 'quest' | 'wstone' | 'boom' | 'sapper';
 export interface Consume {
   id: number;
   name: string;
@@ -13,28 +13,44 @@ export interface Consume {
   /** the buff it gives (Fortitude, Spell damage): like ones sit together under this heading */
   line: string;
   effect: string;
+  /** Wowhead's icon name, e.g. inv_potion_76 */
+  icon: string | null;
   source: Source;
   /** what a crafted one is made from */
   mats: { id: number; name: string; count: number }[];
 }
 export const data = raw as { build: string; pulled: string; items: Consume[] };
 
-/** the page's sections, in order: [group, heading, what's in it] */
-export const GROUPS: [Group, string, string][] = [
-  ['flask', 'Flasks', 'Last two hours and persist through death. Only one can be active.'],
-  ['elixir', 'Elixirs', 'Spell damage, Intellect, mana regeneration, health and armor, each from weakest to strongest.'],
-  ['burst', 'Burst potions', 'Spell damage for a short while. They share the potion cooldown with mana and healing potions.'],
-  ['potion', 'Mana and healing potions', 'Share a two-minute potion cooldown.'],
-  ['stone', 'Healthstones, runes and tubers', 'Share their own two-minute cooldown, separate from potions, so you can use one alongside a potion.'],
-  ['oil', 'Weapon oils', 'Applied to your main-hand weapon.'],
-  ['food', 'Food', 'Well Fed with spell damage or Intellect, after ten seconds of eating.'],
-  ['scroll', 'Scrolls', 'Intellect from a scroll.'],
-  ['quest', 'Quest buffs', 'Rewards from repeatable quests. Soulbound, so they can\'t be bought or traded.'],
+/** the page's sections, in order: [group, heading, what's in it]. Burst potions go in with the potions (see IN) */
+/** the page's sections: the data's groups, plus the Winterspring Jujus (quest buffs that all stack) on their own and
+    Engineering (the explosives and the sapper) */
+export type Section = Group | 'juju' | 'eng';
+/** which items a section shows: burst potions go in with the potions (one shared cooldown), Intellect scrolls with the
+    elixirs (in the Intellect menu), the Warlock's weapon stones with the oils, and the Jujus get their own */
+export const inSection = (s: Section, c: Consume) => (s === 'juju' ? c.group === 'quest' && c.line === 'Winterspring'
+  : s === 'potion' ? c.group === 'potion' || c.group === 'burst'
+  : s === 'elixir' ? c.group === 'elixir' || c.group === 'scroll'
+  : s === 'oil' ? c.group === 'oil' || c.group === 'wstone'
+  : s === 'eng' ? c.group === 'boom' || c.group === 'sapper'
+  : s === 'quest' ? c.group === 'quest' && c.line !== 'Winterspring'
+  : c.group === s);
+/** an item's icon from Wowhead's image server */
+export const iconUrl = (icon: string) => `https://wow.zamimg.com/images/wow/icons/medium/${icon}.jpg`;
+export const GROUPS: [Section, string, string][] = [
+  ['flask', 'Flasks', ''],
+  ['elixir', 'Elixirs', ''],
+  ['potion', 'Potions', 'Shared two-minute cooldown.'],
+  ['stone', 'Non-potion cooldown', 'Separate cooldown from potions.'],
+  ['oil', 'Weapon oils and stones', ''],
+  ['food', 'Food', ''],
+  ['eng', 'Engineering', ''],
+  ['quest', 'Quest buffs', ''],
+  ['juju', 'Jujus', 'Requires the [Cache of Mau\'ari](item:12384) in your bags to use.'],
 ];
 
-// the amounts in a tooltip, in either order: "Intellect by 25" and "25 Intellect"
+// the amounts in a tooltip, in either order: "Intellect by 25" and "25 Intellect", or a range: "1350 to 2250 mana"
 const STAT = String.raw`spell (?:fire |shadow )?damage(?: and healing)?(?: against \w+)?|damage done by magical spells and effects|Intellect(?: and Spirit)?|Spirit|Stamina|maximum health|maximum mana|armor|chance to critically hit|Spell Critical chance|resistance to all schools of magic`;
-const AMOUNT = new RegExp(String.raw`\b(?:(?:${STAT}) by (?:up to )?\d+%?|\d+%? (?:Spell Damage|Intellect|Maximum Health|Armor|Hit Chance|Critical Strike Chance|Haste|mana(?: (?:every|per) 5 sec)?|health(?: every 5 sec)?|life|(?:fire|shadow|holy|frost|nature|arcane) damage))`, 'gi');
+const AMOUNT = new RegExp(String.raw`\b(?:(?:${STAT}) by (?:up to )?\d+%?|(?:\d+ to )?\d+%? (?:Spell Damage|Intellect|Maximum Health|Armor|Hit Chance|Critical Strike Chance|Haste|mana(?: (?:every|per) 5 sec)?|health(?: every 5 sec)?|life|(?:fire|shadow|holy|frost|nature|arcane) damage))`, 'gi');
 /** which colour an amount gets, by what it's an amount of */
 const tone = (s: string) => (/crit|hit chance|haste/i.test(s) ? 'rate' : /fire/i.test(s) ? 'fire' : /shadow/i.test(s) ? 'shadow' : /spell|magical/i.test(s) ? 'sp'
   : /intellect|spirit|mana/i.test(s) ? 'mana' : 'life');

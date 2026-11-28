@@ -9,6 +9,7 @@ import { CHAINS, type Buy, type Chain, type Step } from '../data/quests';
 import { money } from '../data/spellbook';
 import { rich } from '../lib/rich';
 import { wowhead } from '../data/gear';
+import npcs from '../data/quest-npcs.json';
 import '../styles/quests.css';
 
 const LEVEL = 10;   // before any saved choice
@@ -34,6 +35,14 @@ const buys = (c: Chain) => c.routes.flatMap((r) => r.steps.flatMap((s) => s.buy 
 const plus = (c: Chain) => (buys(c).some((it) => !it.each) ? ' plus trade materials' : ' at vendors');
 /** what the priced lines come to, for the quantities listed (a line with no quantity isn't counted) */
 const vendorTotal = (c: Chain, helped = false) => buys(c).reduce((sum, it) => sum + (it.each && it.qty && !(helped && it.shared) ? it.each * it.qty : 0), 0);
+/** who gives a quest and who takes it back, as rich text: "Starts and ends with [Gakin](npc:6122)", "Starts [A](npc:1) · Ends [B](npc:2)" */
+type Who = { id?: number; name?: string; label?: string };
+const npc = (w: Who) => (w.label ?? `[${w.name}](npc:${w.id})`);
+const who = (id: number) => {
+  const { start, end } = (npcs as Record<string, { start?: Who; end?: Who }>)[id] ?? {};
+  if (start?.id && start.id === end?.id) return `Starts and ends with ${npc(start)}`;
+  return [start && `Starts ${start.label ? 'with ' + start.label.toLowerCase() : npc(start)}`, end && `Ends ${npc(end)}`].filter(Boolean).join(' · ');
+};
 /** the demon chains long enough that someone could lose track partway */
 const FIND = ['voidwalker', 'succubus', 'incubus', 'felhunter'];
 /** a /run line for the chat box: it finds the last quest of the route the game has marked done (skipped "optional" leads
@@ -118,6 +127,7 @@ const finder = (c: Chain, steps: Step[]) => {
                             : <a class="link" href={wowhead('quest', s.id)} target="_blank" rel="noopener">{s.name}</a>}
                           {s.lead && <span class="cq-opt">Optional</span>}
                           {s === r.steps.at(-1) && <span class="cq-final">Final quest</span>}
+                          {s.link !== false && who(s.id) && <span class="cq-who" set:html={rich(who(s.id))} />}
                           <span class="cq-what" set:html={rich(s.what)} />
                           {s.lead && <span class="cq-lead-note">This one only sends you to the next quest giver, so you can skip it and go straight there. The quests after it are required.</span>}
                           {s.fork && (
@@ -130,6 +140,7 @@ const finder = (c: Chain, steps: Step[]) => {
                                     <a class="link" href={wowhead('quest', f.id)} target="_blank" rel="noopener">{f.name}</a>
                                     <span class="cq-fork-school">{f.school}</span>
                                   </p>
+                                  {who(f.id) && <p class="cq-who" set:html={rich(who(f.id))} />}
                                   <p class="cq-fork-what" set:html={rich(f.what)} />
                                 </div>
                                 </>

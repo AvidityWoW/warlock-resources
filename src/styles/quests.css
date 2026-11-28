@@ -33,6 +33,10 @@
 .cq-opt{margin-left:8px;padding:1px 8px;border:1px dashed var(--line);border-radius:999px;color:var(--muted);font-size:.75em;font-weight:700;
   letter-spacing:.06em;text-transform:uppercase;vertical-align:1px}
 .cq-what{display:block;margin-top:2px;color:var(--muted);font-size:.92em}
+/* who gives the quest and who takes it back, between its name and what it asks */
+.cq-who{display:block;margin-top:3px;font-size:.85em;font-weight:500}
+.cq-who .link{font-weight:600}
+.cq-fork p.cq-who{margin-top:4px}
 .cq-note{margin:0;font-size:.85em}
 /* a long chain: steps numbered straight through its parts, each part under a small heading; extra notes as a list */
 .cq-route{counter-reset:step}

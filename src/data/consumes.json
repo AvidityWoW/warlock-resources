@@ -1,6 +1,6 @@
 {
  "build": "1.60.1.71139",
- "pulled": "2026-11-25",
+ "pulled": "2026-11-28",
  "items": [
   {
    "id": 8423,
@@ -16,55 +16,92 @@
     "link": null,
     "where": "Blasted Lands"
    },
-   "mats": []
+   "mats": [],
+   "icon": "inv_potion_32"
   },
   {
-   "id": 275069,
-   "name": "Scroll of Rat Familiar",
+   "id": 1254,
+   "name": "Lesser Firestone",
    "quality": 1,
-   "req": 5,
-   "group": "scroll",
-   "line": "Familiars",
-   "effect": "Summon a faithful rat familiar for 60 min. Its presence increases your Intellect by 2.",
+   "req": 28,
+   "group": "wstone",
+   "line": "Firestone",
+   "effect": "Imbues your weapon with Fire, increasing your spell critical strike chance by 1% and the damage done by your Fire spells by up to 10.",
    "source": {
-    "kind": "World drop",
-    "text": "World drop",
-    "link": null,
+    "kind": "Other",
+    "text": "Conjured",
+    "link": {
+     "type": "spell",
+     "id": 6366,
+     "name": "Create Firestone"
+    },
     "where": null
    },
-   "mats": []
+   "mats": [],
+   "icon": "inv_misc_gem_bloodstone_02"
   },
   {
-   "id": 277483,
-   "name": "Scroll of Frog Familiar",
+   "id": 13699,
+   "name": "Firestone",
    "quality": 1,
-   "req": 16,
-   "group": "scroll",
-   "line": "Familiars",
-   "effect": "Summon a faithful frog familiar for 60 min. Its presence increases your Intellect by 6.",
+   "req": 36,
+   "group": "wstone",
+   "line": "Firestone",
+   "effect": "Imbues your weapon with Fire, increasing your spell critical strike chance by 1% and the damage done by your Fire spells by up to 14.",
    "source": {
-    "kind": "World drop",
-    "text": "World drop",
-    "link": null,
+    "kind": "Other",
+    "text": "Conjured",
+    "link": {
+     "type": "spell",
+     "id": 17951,
+     "name": "Create Firestone"
+    },
     "where": null
    },
-   "mats": []
+   "mats": [],
+   "icon": "inv_misc_gem_bloodstone_02"
   },
   {
-   "id": 277493,
-   "name": "Scroll of Cat Familiar",
+   "id": 13700,
+   "name": "Greater Firestone",
    "quality": 1,
-   "req": 25,
-   "group": "scroll",
-   "line": "Familiars",
-   "effect": "Summon a faithful cat familiar for 60 min. Its presence increases your Intellect by 12.",
+   "req": 46,
+   "group": "wstone",
+   "line": "Firestone",
+   "effect": "Imbues your weapon with Fire, increasing your spell critical strike chance by 2% and the damage done by your Fire spells by up to 17.",
    "source": {
-    "kind": "World drop",
-    "text": "World drop",
-    "link": null,
+    "kind": "Other",
+    "text": "Conjured",
+    "link": {
+     "type": "spell",
+     "id": 17952,
+     "name": "Create Firestone"
+    },
     "where": null
    },
-   "mats": []
+   "mats": [],
+   "icon": "inv_misc_gem_bloodstone_02"
+  },
+  {
+   "id": 13701,
+   "name": "Major Firestone",
+   "quality": 1,
+   "req": 56,
+   "group": "wstone",
+   "line": "Firestone",
+   "effect": "Imbues your weapon with Fire, increasing your spell critical strike chance by 2% and the damage done by your Fire spells by up to 21.",
+   "source": {
+    "kind": "Other",
+    "text": "Conjured",
+    "link": {
+     "type": "spell",
+     "id": 17953,
+     "name": "Create Firestone"
+    },
+    "where": null
+   },
+   "mats": [],
+   "icon": "inv_misc_gem_bloodstone_02"
   },
   {
    "id": 8411,
@@ -80,7 +117,1542 @@
     "link": null,
     "where": "Blasted Lands"
    },
-   "mats": []
+   "mats": [],
+   "icon": "inv_drink_12"
+  },
+  {
+   "id": 5522,
+   "name": "Spellstone",
+   "quality": 1,
+   "req": 36,
+   "group": "wstone",
+   "line": "Spellstone",
+   "effect": "Imbues your weapon with Shadow, increasing your spell haste by 1% and the damage done by your Shadow spells by up to 14.",
+   "source": {
+    "kind": "Other",
+    "text": "Conjured",
+    "link": {
+     "type": "spell",
+     "id": 2362,
+     "name": "Create Spellstone"
+    },
+    "where": null
+   },
+   "mats": [],
+   "icon": "inv_misc_gem_sapphire_01"
+  },
+  {
+   "id": 13602,
+   "name": "Greater Spellstone",
+   "quality": 1,
+   "req": 48,
+   "group": "wstone",
+   "line": "Spellstone",
+   "effect": "Imbues your weapon with Shadow, increasing your spell haste by 2% and the damage done by your Shadow spells by up to 17.",
+   "source": {
+    "kind": "Other",
+    "text": "Conjured",
+    "link": {
+     "type": "spell",
+     "id": 17727,
+     "name": "Create Spellstone"
+    },
+    "where": null
+   },
+   "mats": [],
+   "icon": "inv_misc_gem_sapphire_01"
+  },
+  {
+   "id": 13603,
+   "name": "Major Spellstone",
+   "quality": 1,
+   "req": 60,
+   "group": "wstone",
+   "line": "Spellstone",
+   "effect": "Imbues your weapon with Shadow, increasing your spell haste by 2% and the damage done by your Shadow spells by up to 21.",
+   "source": {
+    "kind": "Other",
+    "text": "Conjured",
+    "link": {
+     "type": "spell",
+     "id": 17728,
+     "name": "Create Spellstone"
+    },
+    "where": null
+   },
+   "mats": [],
+   "icon": "inv_misc_gem_sapphire_01"
+  },
+  {
+   "id": 8424,
+   "name": "Gizzard Gum",
+   "quality": 1,
+   "req": null,
+   "group": "quest",
+   "line": "Blasted Lands",
+   "effect": "Increases Spirit by 25 when consumed. Effect lasts for 60 minutes.",
+   "source": {
+    "kind": "Quest",
+    "text": "Quest",
+    "link": null,
+    "where": "Blasted Lands"
+   },
+   "mats": [],
+   "icon": "inv_misc_food_30"
+  },
+  {
+   "id": 274273,
+   "name": "Flask of Natural Accuracy",
+   "quality": 2,
+   "req": 55,
+   "group": "flask",
+   "line": "Mount Hyjal",
+   "effect": "Increases your Stamina by 30. While in Mount Hyjal, Hyjal Summit, and the Barrow Deeps, you also gain 2% Hit Chance. Lasts for 120 min. This effect persists through death.",
+   "source": {
+    "kind": "Crafted",
+    "text": "Alchemy",
+    "link": {
+     "type": "spell",
+     "id": 1293559,
+     "name": "Flask of Natural Accuracy"
+    },
+    "where": null
+   },
+   "mats": [
+    {
+     "id": 248822,
+     "name": "Death Lotus",
+     "count": 1
+    },
+    {
+     "id": 248821,
+     "name": "Demonsage",
+     "count": 12
+    },
+    {
+     "id": 13464,
+     "name": "Golden Sansam",
+     "count": 9
+    },
+    {
+     "id": 18256,
+     "name": "Imbued Vial",
+     "count": 1
+    }
+   ],
+   "icon": "inv_potionc_5"
+  },
+  {
+   "id": 274274,
+   "name": "Flask of Natural Aggression",
+   "quality": 2,
+   "req": 55,
+   "group": "flask",
+   "line": "Mount Hyjal",
+   "effect": "Increases your Stamina by 30. While in Mount Hyjal, Hyjal Summit, and the Barrow Deeps, you also gain 2% Critical Strike Chance. Lasts for 120 min. This effect persists through death.",
+   "source": {
+    "kind": "Crafted",
+    "text": "Alchemy",
+    "link": {
+     "type": "spell",
+     "id": 1293560,
+     "name": "Flask of Natural Aggression"
+    },
+    "where": null
+   },
+   "mats": [
+    {
+     "id": 248822,
+     "name": "Death Lotus",
+     "count": 1
+    },
+    {
+     "id": 248821,
+     "name": "Demonsage",
+     "count": 18
+    },
+    {
+     "id": 13465,
+     "name": "Mountain Silversage",
+     "count": 6
+    },
+    {
+     "id": 18256,
+     "name": "Imbued Vial",
+     "count": 1
+    }
+   ],
+   "icon": "inv_potionc_1"
+  },
+  {
+   "id": 274276,
+   "name": "Flask of Natural Swiftness",
+   "quality": 2,
+   "req": 55,
+   "group": "flask",
+   "line": "Mount Hyjal",
+   "effect": "Increases your Stamina by 30. While in Mount Hyjal, Hyjal Summit, and the Barrow Deeps, you also gain 2% Haste. Lasts for 120 min. This effect persists through death.",
+   "source": {
+    "kind": "Crafted",
+    "text": "Alchemy",
+    "link": {
+     "type": "spell",
+     "id": 1293562,
+     "name": "Flask of Natural Swiftness"
+    },
+    "where": null
+   },
+   "mats": [
+    {
+     "id": 248822,
+     "name": "Death Lotus",
+     "count": 1
+    },
+    {
+     "id": 248823,
+     "name": "Marefoil",
+     "count": 18
+    },
+    {
+     "id": 13467,
+     "name": "Icecap",
+     "count": 6
+    },
+    {
+     "id": 18256,
+     "name": "Imbued Vial",
+     "count": 1
+    }
+   ],
+   "icon": "inv_potionc_4"
+  },
+  {
+   "id": 4390,
+   "name": "Iron Grenade",
+   "quality": 1,
+   "req": null,
+   "group": "boom",
+   "line": "Grenade",
+   "effect": "Inflicts 132 to 218 Fire damage and stuns targets for 3 sec in a 3 yard radius. Any damage will break the effect.",
+   "source": {
+    "kind": "Crafted",
+    "text": "Engineering",
+    "link": {
+     "type": "spell",
+     "id": 3962,
+     "name": "Iron Grenade"
+    },
+    "where": null
+   },
+   "mats": [
+    {
+     "id": 3575,
+     "name": "Iron Bar",
+     "count": 1
+    },
+    {
+     "id": 4377,
+     "name": "Heavy Blasting Powder",
+     "count": 1
+    },
+    {
+     "id": 4306,
+     "name": "Silk Cloth",
+     "count": 1
+    }
+   ],
+   "icon": "inv_misc_bomb_08"
+  },
+  {
+   "id": 15993,
+   "name": "Thorium Grenade",
+   "quality": 1,
+   "req": null,
+   "group": "boom",
+   "line": "Grenade",
+   "effect": "Inflicts 300 to 500 Fire damage and stuns targets for 3 sec in a 3 yard radius. Any damage will break the effect.",
+   "source": {
+    "kind": "Crafted",
+    "text": "Engineering",
+    "link": {
+     "type": "spell",
+     "id": 19790,
+     "name": "Thorium Grenade"
+    },
+    "where": null
+   },
+   "mats": [
+    {
+     "id": 15994,
+     "name": "Thorium Widget",
+     "count": 1
+    },
+    {
+     "id": 12359,
+     "name": "Thorium Bar",
+     "count": 3
+    },
+    {
+     "id": 15992,
+     "name": "Dense Blasting Powder",
+     "count": 3
+    },
+    {
+     "id": 14047,
+     "name": "Runecloth",
+     "count": 3
+    }
+   ],
+   "icon": "inv_misc_bomb_08"
+  },
+  {
+   "id": 260803,
+   "name": "EZ-Thro Grenade",
+   "quality": 1,
+   "req": 1,
+   "group": "boom",
+   "line": "Grenade",
+   "effect": "Inflicts 213 to 287 Fire damage in a 5 yd radius.",
+   "source": {
+    "kind": "Crafted",
+    "text": "Engineering",
+    "link": {
+     "type": "spell",
+     "id": 1266916,
+     "name": "EZ-Thro Grenade"
+    },
+    "where": null
+   },
+   "mats": [
+    {
+     "id": 3575,
+     "name": "Iron Bar",
+     "count": 1
+    },
+    {
+     "id": 4377,
+     "name": "Heavy Blasting Powder",
+     "count": 1
+    },
+    {
+     "id": 4306,
+     "name": "Silk Cloth",
+     "count": 1
+    },
+    {
+     "id": 260801,
+     "name": "EZ-Thro Fireproof Fuse",
+     "count": 1
+    }
+   ],
+   "icon": "inv_misc_bomb_06"
+  },
+  {
+   "id": 260816,
+   "name": "EZ-Thro Thorium Grenade",
+   "quality": 1,
+   "req": 1,
+   "group": "boom",
+   "line": "Grenade",
+   "effect": "Inflicts 300 to 500 Fire damage and stuns targets for 3 sec in a 3 yd radius. Any damage will break the effect.",
+   "source": {
+    "kind": "Crafted",
+    "text": "Engineering",
+    "link": {
+     "type": "spell",
+     "id": 1266929,
+     "name": "EZ-Thro Thorium Grenade"
+    },
+    "where": null
+   },
+   "mats": [
+    {
+     "id": 15994,
+     "name": "Thorium Widget",
+     "count": 1
+    },
+    {
+     "id": 12359,
+     "name": "Thorium Bar",
+     "count": 3
+    },
+    {
+     "id": 15992,
+     "name": "Dense Blasting Powder",
+     "count": 3
+    },
+    {
+     "id": 14047,
+     "name": "Runecloth",
+     "count": 3
+    },
+    {
+     "id": 260815,
+     "name": "EZ-Thro Shell",
+     "count": 1
+    }
+   ],
+   "icon": "inv_misc_bomb_08"
+  },
+  {
+   "id": 20079,
+   "name": "Spirit of Zanza",
+   "quality": 2,
+   "req": 55,
+   "group": "quest",
+   "line": "Zul'Gurub",
+   "effect": "Increases the player's Spirit by 50 and Stamina by 50 for 120 min. You can only have the effect of one Zanza potion at a time.",
+   "source": {
+    "kind": "Quest",
+    "text": "Quest",
+    "link": {
+     "type": "quest",
+     "id": 8243,
+     "name": "Zanza's Potent Potables"
+    },
+    "where": null
+   },
+   "mats": [],
+   "icon": "inv_potion_30"
+  },
+  {
+   "id": 4360,
+   "name": "Rough Copper Bomb",
+   "quality": 1,
+   "req": null,
+   "group": "boom",
+   "line": "Bomb",
+   "effect": "Inflicts 22 to 28 Fire damage and stuns targets in a 3 yard radius for 1 sec. Any damage will break the effect.",
+   "source": {
+    "kind": "Crafted",
+    "text": "Engineering",
+    "link": {
+     "type": "spell",
+     "id": 3923,
+     "name": "Rough Copper Bomb"
+    },
+    "where": null
+   },
+   "mats": [
+    {
+     "id": 2840,
+     "name": "Copper Bar",
+     "count": 1
+    },
+    {
+     "id": 4359,
+     "name": "Handful of Copper Bolts",
+     "count": 1
+    },
+    {
+     "id": 4357,
+     "name": "Rough Blasting Powder",
+     "count": 2
+    },
+    {
+     "id": 2589,
+     "name": "Linen Cloth",
+     "count": 1
+    }
+   ],
+   "icon": "inv_misc_bomb_09"
+  },
+  {
+   "id": 4370,
+   "name": "Large Copper Bomb",
+   "quality": 1,
+   "req": null,
+   "group": "boom",
+   "line": "Bomb",
+   "effect": "Inflicts 43 to 57 Fire damage and stuns targets in a 5 yard radius for 1 sec. Any damage will break the effect.",
+   "source": {
+    "kind": "Crafted",
+    "text": "Engineering",
+    "link": {
+     "type": "spell",
+     "id": 3937,
+     "name": "Large Copper Bomb"
+    },
+    "where": null
+   },
+   "mats": [
+    {
+     "id": 2840,
+     "name": "Copper Bar",
+     "count": 3
+    },
+    {
+     "id": 4364,
+     "name": "Coarse Blasting Powder",
+     "count": 4
+    },
+    {
+     "id": 4404,
+     "name": "Silver Contact",
+     "count": 1
+    }
+   ],
+   "icon": "inv_misc_bomb_01"
+  },
+  {
+   "id": 4374,
+   "name": "Small Bronze Bomb",
+   "quality": 1,
+   "req": null,
+   "group": "boom",
+   "line": "Bomb",
+   "effect": "Inflicts 73 to 97 Fire damage and stuns targets in a 3 yard radius for 2 sec. Any damage will break the effect.",
+   "source": {
+    "kind": "Crafted",
+    "text": "Engineering",
+    "link": {
+     "type": "spell",
+     "id": 3941,
+     "name": "Small Bronze Bomb"
+    },
+    "where": null
+   },
+   "mats": [
+    {
+     "id": 4364,
+     "name": "Coarse Blasting Powder",
+     "count": 4
+    },
+    {
+     "id": 2841,
+     "name": "Bronze Bar",
+     "count": 2
+    },
+    {
+     "id": 4404,
+     "name": "Silver Contact",
+     "count": 1
+    },
+    {
+     "id": 2592,
+     "name": "Wool Cloth",
+     "count": 1
+    }
+   ],
+   "icon": "inv_misc_bomb_09"
+  },
+  {
+   "id": 4380,
+   "name": "Big Bronze Bomb",
+   "quality": 1,
+   "req": null,
+   "group": "boom",
+   "line": "Bomb",
+   "effect": "Inflicts 85 to 115 Fire damage and stuns targets in a 5 yard radius for 2 sec. Any damage will break the effect.",
+   "source": {
+    "kind": "Crafted",
+    "text": "Engineering",
+    "link": {
+     "type": "spell",
+     "id": 3950,
+     "name": "Big Bronze Bomb"
+    },
+    "where": null
+   },
+   "mats": [
+    {
+     "id": 4377,
+     "name": "Heavy Blasting Powder",
+     "count": 2
+    },
+    {
+     "id": 2841,
+     "name": "Bronze Bar",
+     "count": 3
+    },
+    {
+     "id": 4404,
+     "name": "Silver Contact",
+     "count": 1
+    }
+   ],
+   "icon": "inv_misc_bomb_05"
+  },
+  {
+   "id": 4394,
+   "name": "Big Iron Bomb",
+   "quality": 1,
+   "req": null,
+   "group": "boom",
+   "line": "Bomb",
+   "effect": "Inflicts 149 to 201 Fire damage and stuns targets in a 5 yard radius for 3 sec. Any damage will break the effect.",
+   "source": {
+    "kind": "Crafted",
+    "text": "Engineering",
+    "link": {
+     "type": "spell",
+     "id": 3967,
+     "name": "Big Iron Bomb"
+    },
+    "where": null
+   },
+   "mats": [
+    {
+     "id": 3575,
+     "name": "Iron Bar",
+     "count": 3
+    },
+    {
+     "id": 4377,
+     "name": "Heavy Blasting Powder",
+     "count": 3
+    },
+    {
+     "id": 4404,
+     "name": "Silver Contact",
+     "count": 1
+    }
+   ],
+   "icon": "inv_misc_bomb_01"
+  },
+  {
+   "id": 10514,
+   "name": "Mithril Frag Bomb",
+   "quality": 1,
+   "req": null,
+   "group": "boom",
+   "line": "Bomb",
+   "effect": "Inflicts 149 to 201 Fire damage and stuns targets in a 8 yard radius for 2 sec. Any damage will break the effect.",
+   "source": {
+    "kind": "Crafted",
+    "text": "Engineering",
+    "link": {
+     "type": "spell",
+     "id": 12603,
+     "name": "Mithril Frag Bomb"
+    },
+    "where": null
+   },
+   "mats": [
+    {
+     "id": 10561,
+     "name": "Mithril Casing",
+     "count": 1
+    },
+    {
+     "id": 10560,
+     "name": "Unstable Trigger",
+     "count": 1
+    },
+    {
+     "id": 10505,
+     "name": "Solid Blasting Powder",
+     "count": 1
+    }
+   ],
+   "icon": "inv_misc_bomb_02"
+  },
+  {
+   "id": 10562,
+   "name": "Hi-Explosive Bomb",
+   "quality": 1,
+   "req": null,
+   "group": "boom",
+   "line": "Bomb",
+   "effect": "Inflicts 255 to 345 Fire damage and stuns targets in a 3 yard radius for 3 sec. Any damage will break the effect.",
+   "source": {
+    "kind": "Crafted",
+    "text": "Engineering",
+    "link": {
+     "type": "spell",
+     "id": 12619,
+     "name": "Hi-Explosive Bomb"
+    },
+    "where": null
+   },
+   "mats": [
+    {
+     "id": 10561,
+     "name": "Mithril Casing",
+     "count": 2
+    },
+    {
+     "id": 10560,
+     "name": "Unstable Trigger",
+     "count": 1
+    },
+    {
+     "id": 10505,
+     "name": "Solid Blasting Powder",
+     "count": 2
+    }
+   ],
+   "icon": "inv_misc_bomb_07"
+  },
+  {
+   "id": 11566,
+   "name": "Crystal Charge",
+   "quality": 1,
+   "req": null,
+   "group": "boom",
+   "line": "Bomb",
+   "effect": "Inflicts 383 to 517 fire damage to targets in a 3 yard radius.",
+   "source": {
+    "kind": "Quest",
+    "text": "Quest",
+    "link": {
+     "type": "quest",
+     "id": 4385,
+     "name": "Crystal Charge"
+    },
+    "where": null
+   },
+   "mats": [],
+   "icon": "inv_misc_gem_opal_01"
+  },
+  {
+   "id": 16005,
+   "name": "Dark Iron Bomb",
+   "quality": 1,
+   "req": null,
+   "group": "boom",
+   "line": "Bomb",
+   "effect": "Inflicts 225 to 675 Fire damage and stuns targets in a 5 yard radius for 4 sec. Any damage will break the effect.",
+   "source": {
+    "kind": "Crafted",
+    "text": "Engineering",
+    "link": {
+     "type": "spell",
+     "id": 19799,
+     "name": "Dark Iron Bomb"
+    },
+    "where": null
+   },
+   "mats": [
+    {
+     "id": 15994,
+     "name": "Thorium Widget",
+     "count": 2
+    },
+    {
+     "id": 11371,
+     "name": "Dark Iron Bar",
+     "count": 1
+    },
+    {
+     "id": 15992,
+     "name": "Dense Blasting Powder",
+     "count": 3
+    },
+    {
+     "id": 14047,
+     "name": "Runecloth",
+     "count": 3
+    }
+   ],
+   "icon": "inv_misc_bomb_05"
+  },
+  {
+   "id": 16040,
+   "name": "Arcane Bomb",
+   "quality": 1,
+   "req": null,
+   "group": "boom",
+   "line": "Bomb",
+   "effect": "Burns 675 to 1125 mana from those in the blast radius and does 50% of the mana drained in damage to the target. Also Silences targets in the blast for 5 sec.",
+   "source": {
+    "kind": "Crafted",
+    "text": "Engineering",
+    "link": {
+     "type": "spell",
+     "id": 19831,
+     "name": "Arcane Bomb"
+    },
+    "where": null
+   },
+   "mats": [
+    {
+     "id": 16006,
+     "name": "Delicate Arcanite Converter",
+     "count": 1
+    },
+    {
+     "id": 12359,
+     "name": "Thorium Bar",
+     "count": 3
+    },
+    {
+     "id": 14047,
+     "name": "Runecloth",
+     "count": 1
+    }
+   ],
+   "icon": "spell_shadow_mindbomb"
+  },
+  {
+   "id": 260793,
+   "name": "SAF-T Copper Bomb",
+   "quality": 1,
+   "req": 1,
+   "group": "boom",
+   "line": "Bomb",
+   "effect": "Inflicts 22 to 28 Fire damage and stuns targets in a 3 yd radius for 1 sec. Any damage will break the effect.",
+   "source": {
+    "kind": "Crafted",
+    "text": "Engineering",
+    "link": {
+     "type": "spell",
+     "id": 1266906,
+     "name": "SAF-T Copper Bomb"
+    },
+    "where": null
+   },
+   "mats": [
+    {
+     "id": 2840,
+     "name": "Copper Bar",
+     "count": 1
+    },
+    {
+     "id": 4359,
+     "name": "Handful of Copper Bolts",
+     "count": 1
+    },
+    {
+     "id": 4357,
+     "name": "Rough Blasting Powder",
+     "count": 2
+    },
+    {
+     "id": 2589,
+     "name": "Linen Cloth",
+     "count": 1
+    },
+    {
+     "id": 260784,
+     "name": "SAF-T Tabs",
+     "count": 2
+    }
+   ],
+   "icon": "inv_misc_bomb_09"
+  },
+  {
+   "id": 260795,
+   "name": "EZ-Thro Copper Bomb XL",
+   "quality": 1,
+   "req": 1,
+   "group": "boom",
+   "line": "Bomb",
+   "effect": "Inflicts 43 to 57 Fire damage and stuns targets in a 5 yd radius for 1 sec. Any damage will break the effect.",
+   "source": {
+    "kind": "Crafted",
+    "text": "Engineering",
+    "link": {
+     "type": "spell",
+     "id": 1266908,
+     "name": "EZ-Thro Copper Bomb XL"
+    },
+    "where": null
+   },
+   "mats": [
+    {
+     "id": 2840,
+     "name": "Copper Bar",
+     "count": 3
+    },
+    {
+     "id": 4364,
+     "name": "Coarse Blasting Powder",
+     "count": 4
+    },
+    {
+     "id": 4404,
+     "name": "Silver Contact",
+     "count": 1
+    },
+    {
+     "id": 260794,
+     "name": "EZ-Thro Wrap",
+     "count": 1
+    }
+   ],
+   "icon": "inv_misc_bomb_01"
+  },
+  {
+   "id": 260797,
+   "name": "SAF-T Bronze Bomb",
+   "quality": 1,
+   "req": 1,
+   "group": "boom",
+   "line": "Bomb",
+   "effect": "Inflicts 73 to 97 Fire damage and stuns targets in a 3 yd radius for 2 sec. Any damage will break the effect.",
+   "source": {
+    "kind": "Crafted",
+    "text": "Engineering",
+    "link": {
+     "type": "spell",
+     "id": 1266910,
+     "name": "SAF-T Bronze Bomb"
+    },
+    "where": null
+   },
+   "mats": [
+    {
+     "id": 4364,
+     "name": "Coarse Blasting Powder",
+     "count": 4
+    },
+    {
+     "id": 2841,
+     "name": "Bronze Bar",
+     "count": 2
+    },
+    {
+     "id": 4404,
+     "name": "Silver Contact",
+     "count": 1
+    },
+    {
+     "id": 2592,
+     "name": "Wool Cloth",
+     "count": 1
+    },
+    {
+     "id": 260796,
+     "name": "No Slip SAF-T Padding",
+     "count": 1
+    }
+   ],
+   "icon": "inv_misc_bomb_09"
+  },
+  {
+   "id": 260805,
+   "name": "SAF-T Bomb",
+   "quality": 1,
+   "req": 1,
+   "group": "boom",
+   "line": "Bomb",
+   "effect": "Inflicts 149 to 201 Fire damage and stuns targets in a 5 yd radius for 3 sec. Any damage will break the effect.",
+   "source": {
+    "kind": "Crafted",
+    "text": "Engineering",
+    "link": {
+     "type": "spell",
+     "id": 1266918,
+     "name": "SAF-T Bomb"
+    },
+    "where": null
+   },
+   "mats": [
+    {
+     "id": 3575,
+     "name": "Iron Bar",
+     "count": 3
+    },
+    {
+     "id": 4377,
+     "name": "Heavy Blasting Powder",
+     "count": 3
+    },
+    {
+     "id": 4404,
+     "name": "Silver Contact",
+     "count": 1
+    },
+    {
+     "id": 260804,
+     "name": "SAF-T Casing",
+     "count": 1
+    }
+   ],
+   "icon": "inv_misc_bomb_01"
+  },
+  {
+   "id": 260809,
+   "name": "Tru-Trigger Frag Bomb",
+   "quality": 1,
+   "req": 1,
+   "group": "boom",
+   "line": "Bomb",
+   "effect": "Inflicts 149 to 201 Fire damage and stuns targets in an 8 yd radius for 2 sec. Any damage will break the effect.",
+   "source": {
+    "kind": "Crafted",
+    "text": "Engineering",
+    "link": {
+     "type": "spell",
+     "id": 1266922,
+     "name": "Tru-Trigger Frag Bomb"
+    },
+    "where": null
+   },
+   "mats": [
+    {
+     "id": 10561,
+     "name": "Mithril Casing",
+     "count": 1
+    },
+    {
+     "id": 10560,
+     "name": "Unstable Trigger",
+     "count": 1
+    },
+    {
+     "id": 10505,
+     "name": "Solid Blasting Powder",
+     "count": 1
+    },
+    {
+     "id": 260808,
+     "name": "EZ-Thro Tru-Trigger",
+     "count": 1
+    }
+   ],
+   "icon": "inv_misc_bomb_02"
+  },
+  {
+   "id": 260817,
+   "name": "EZ-Thro Dark Bomb",
+   "quality": 1,
+   "req": 1,
+   "group": "boom",
+   "line": "Bomb",
+   "effect": "Inflicts 225 to 675 Fire damage and stuns targets in a 5 yd radius for 4 sec. Any damage will break the effect.",
+   "source": {
+    "kind": "Crafted",
+    "text": "Engineering",
+    "link": {
+     "type": "spell",
+     "id": 1266930,
+     "name": "EZ-Thro Dark Bomb"
+    },
+    "where": null
+   },
+   "mats": [
+    {
+     "id": 15994,
+     "name": "Thorium Widget",
+     "count": 2
+    },
+    {
+     "id": 11371,
+     "name": "Dark Iron Bar",
+     "count": 1
+    },
+    {
+     "id": 15992,
+     "name": "Dense Blasting Powder",
+     "count": 3
+    },
+    {
+     "id": 14047,
+     "name": "Runecloth",
+     "count": 3
+    },
+    {
+     "id": 260815,
+     "name": "EZ-Thro Shell",
+     "count": 1
+    }
+   ],
+   "icon": "inv_misc_bomb_05"
+  },
+  {
+   "id": 260818,
+   "name": "EZ-Thro Mana Bomb",
+   "quality": 1,
+   "req": 1,
+   "group": "boom",
+   "line": "Bomb",
+   "effect": "Burns 675 to 1125 mana from those in the blast radius and deals 50% of the mana drained in damage to the target. Also Silences targets in the blast for 5 sec.",
+   "source": {
+    "kind": "Crafted",
+    "text": "Engineering",
+    "link": {
+     "type": "spell",
+     "id": 1266931,
+     "name": "EZ-Thro Mana Bomb"
+    },
+    "where": null
+   },
+   "mats": [
+    {
+     "id": 16006,
+     "name": "Delicate Arcanite Converter",
+     "count": 1
+    },
+    {
+     "id": 12359,
+     "name": "Thorium Bar",
+     "count": 3
+    },
+    {
+     "id": 14047,
+     "name": "Runecloth",
+     "count": 1
+    },
+    {
+     "id": 260815,
+     "name": "EZ-Thro Shell",
+     "count": 1
+    }
+   ],
+   "icon": "spell_shadow_mindbomb"
+  },
+  {
+   "id": 20081,
+   "name": "Swiftness of Zanza",
+   "quality": 2,
+   "req": 55,
+   "group": "quest",
+   "line": "Zul'Gurub",
+   "effect": "Increases the player's run speed by 20% for 120 min. You can only have the effect of one Zanza potion at a time.",
+   "source": {
+    "kind": "Quest",
+    "text": "Quest",
+    "link": {
+     "type": "quest",
+     "id": 8243,
+     "name": "Zanza's Potent Potables"
+    },
+    "where": null
+   },
+   "mats": [],
+   "icon": "inv_potion_31"
+  },
+  {
+   "id": 4358,
+   "name": "Rough Dynamite",
+   "quality": 1,
+   "req": null,
+   "group": "boom",
+   "line": "Dynamite",
+   "effect": "Inflicts 26 to 34 Fire damage in a 5 yard radius.",
+   "source": {
+    "kind": "Crafted",
+    "text": "Engineering",
+    "link": {
+     "type": "spell",
+     "id": 3919,
+     "name": "Rough Dynamite"
+    },
+    "where": null
+   },
+   "mats": [
+    {
+     "id": 4357,
+     "name": "Rough Blasting Powder",
+     "count": 1
+    },
+    {
+     "id": 2589,
+     "name": "Linen Cloth",
+     "count": 1
+    }
+   ],
+   "icon": "inv_misc_bomb_06"
+  },
+  {
+   "id": 4365,
+   "name": "Coarse Dynamite",
+   "quality": 1,
+   "req": null,
+   "group": "boom",
+   "line": "Dynamite",
+   "effect": "Inflicts 51 to 69 Fire damage in a 5 yard radius.",
+   "source": {
+    "kind": "Crafted",
+    "text": "Engineering",
+    "link": {
+     "type": "spell",
+     "id": 3931,
+     "name": "Coarse Dynamite"
+    },
+    "where": null
+   },
+   "mats": [
+    {
+     "id": 4364,
+     "name": "Coarse Blasting Powder",
+     "count": 3
+    },
+    {
+     "id": 2589,
+     "name": "Linen Cloth",
+     "count": 1
+    }
+   ],
+   "icon": "inv_misc_bomb_06"
+  },
+  {
+   "id": 4378,
+   "name": "Heavy Dynamite",
+   "quality": 1,
+   "req": null,
+   "group": "boom",
+   "line": "Dynamite",
+   "effect": "Inflicts 128 to 172 Fire damage in a 5 yard radius.",
+   "source": {
+    "kind": "Crafted",
+    "text": "Engineering",
+    "link": {
+     "type": "spell",
+     "id": 3946,
+     "name": "Heavy Dynamite"
+    },
+    "where": null
+   },
+   "mats": [
+    {
+     "id": 4377,
+     "name": "Heavy Blasting Powder",
+     "count": 2
+    },
+    {
+     "id": 2592,
+     "name": "Wool Cloth",
+     "count": 1
+    }
+   ],
+   "icon": "inv_misc_bomb_06"
+  },
+  {
+   "id": 10507,
+   "name": "Solid Dynamite",
+   "quality": 1,
+   "req": null,
+   "group": "boom",
+   "line": "Dynamite",
+   "effect": "Inflicts 213 to 287 Fire damage in a 5 yard radius.",
+   "source": {
+    "kind": "Crafted",
+    "text": "Engineering",
+    "link": {
+     "type": "spell",
+     "id": 12586,
+     "name": "Solid Dynamite"
+    },
+    "where": null
+   },
+   "mats": [
+    {
+     "id": 10505,
+     "name": "Solid Blasting Powder",
+     "count": 1
+    },
+    {
+     "id": 4306,
+     "name": "Silk Cloth",
+     "count": 1
+    }
+   ],
+   "icon": "inv_misc_bomb_06"
+  },
+  {
+   "id": 18641,
+   "name": "Dense Dynamite",
+   "quality": 1,
+   "req": null,
+   "group": "boom",
+   "line": "Dynamite",
+   "effect": "Inflicts 340 to 460 Fire damage in a 5 yard radius.",
+   "source": {
+    "kind": "Crafted",
+    "text": "Engineering",
+    "link": {
+     "type": "spell",
+     "id": 23070,
+     "name": "Dense Dynamite"
+    },
+    "where": null
+   },
+   "mats": [
+    {
+     "id": 15992,
+     "name": "Dense Blasting Powder",
+     "count": 2
+    },
+    {
+     "id": 14047,
+     "name": "Runecloth",
+     "count": 3
+    }
+   ],
+   "icon": "inv_misc_bomb_06"
+  },
+  {
+   "id": 260792,
+   "name": "SAF-T Dynamite",
+   "quality": 1,
+   "req": 1,
+   "group": "boom",
+   "line": "Dynamite",
+   "effect": "Inflicts 26 to 34 Fire damage in a 5 yd radius.",
+   "source": {
+    "kind": "Crafted",
+    "text": "Engineering",
+    "link": {
+     "type": "spell",
+     "id": 1266905,
+     "name": "SAF-T Dynamite"
+    },
+    "where": null
+   },
+   "mats": [
+    {
+     "id": 4357,
+     "name": "Rough Blasting Powder",
+     "count": 2
+    },
+    {
+     "id": 2589,
+     "name": "Linen Cloth",
+     "count": 1
+    }
+   ],
+   "icon": "inv_misc_bomb_06"
+  },
+  {
+   "id": 260798,
+   "name": "SAF-T Jumbo Dynamite",
+   "quality": 1,
+   "req": 1,
+   "group": "boom",
+   "line": "Dynamite",
+   "effect": "Inflicts 128 to 172 Fire damage in a 5 yd radius.",
+   "source": {
+    "kind": "Crafted",
+    "text": "Engineering",
+    "link": {
+     "type": "spell",
+     "id": 1266911,
+     "name": "SAF-T Jumbo Dynamite"
+    },
+    "where": null
+   },
+   "mats": [
+    {
+     "id": 4377,
+     "name": "Heavy Blasting Powder",
+     "count": 2
+    },
+    {
+     "id": 2592,
+     "name": "Wool Cloth",
+     "count": 1
+    },
+    {
+     "id": 260796,
+     "name": "No Slip SAF-T Padding",
+     "count": 1
+    }
+   ],
+   "icon": "inv_misc_bomb_06"
+  },
+  {
+   "id": 260814,
+   "name": "SAF-T Clever Dynamite",
+   "quality": 1,
+   "req": 1,
+   "group": "boom",
+   "line": "Dynamite",
+   "effect": "Inflicts 340 to 460 Fire damage in a 5 yd radius.",
+   "source": {
+    "kind": "Crafted",
+    "text": "Engineering",
+    "link": {
+     "type": "spell",
+     "id": 1266927,
+     "name": "SAF-T Clever Dynamite"
+    },
+    "where": null
+   },
+   "mats": [
+    {
+     "id": 15992,
+     "name": "Dense Blasting Powder",
+     "count": 2
+    },
+    {
+     "id": 14047,
+     "name": "Runecloth",
+     "count": 3
+    },
+    {
+     "id": 260813,
+     "name": "SAF-T Tube",
+     "count": 1
+    }
+   ],
+   "icon": "inv_misc_bomb_06"
+  },
+  {
+   "id": 6714,
+   "name": "Ez-Thro Dynamite",
+   "quality": 1,
+   "req": 10,
+   "group": "boom",
+   "line": "Dynamite",
+   "effect": "The dynamite for Non-Engineers that nearly always gets to the target! Inflicts 51 to 69 Fire damage in a 5 yard radius.",
+   "source": {
+    "kind": "Crafted",
+    "text": "Engineering",
+    "link": {
+     "type": "spell",
+     "id": 8339,
+     "name": "EZ-Thro Dynamite"
+    },
+    "where": null
+   },
+   "mats": [
+    {
+     "id": 4364,
+     "name": "Coarse Blasting Powder",
+     "count": 3
+    },
+    {
+     "id": 2589,
+     "name": "Linen Cloth",
+     "count": 1
+    },
+    {
+     "id": 260794,
+     "name": "EZ-Thro Wrap",
+     "count": 1
+    }
+   ],
+   "icon": "inv_misc_bomb_06"
+  },
+  {
+   "id": 18588,
+   "name": "Ez-Thro Dynamite II",
+   "quality": 1,
+   "req": 30,
+   "group": "boom",
+   "line": "Dynamite",
+   "effect": "Inflicts 213 to 287 Fire damage in a 5 yard radius (Assuming that it gets to the target, some restrictions may apply.)",
+   "source": {
+    "kind": "Crafted",
+    "text": "Engineering",
+    "link": {
+     "type": "spell",
+     "id": 23069,
+     "name": "EZ-Thro Dynamite II"
+    },
+    "where": null
+   },
+   "mats": [
+    {
+     "id": 10505,
+     "name": "Solid Blasting Powder",
+     "count": 1
+    },
+    {
+     "id": 4306,
+     "name": "Silk Cloth",
+     "count": 1
+    },
+    {
+     "id": 260801,
+     "name": "EZ-Thro Fireproof Fuse",
+     "count": 1
+    }
+   ],
+   "icon": "inv_misc_bomb_03"
+  },
+  {
+   "id": 20080,
+   "name": "Sheen of Zanza",
+   "quality": 2,
+   "req": 55,
+   "group": "quest",
+   "line": "Zul'Gurub",
+   "effect": "Increases the chance that the player will reflect hostile spells cast on them by 3% for 120 min. Will automatically reflect the first offensive spell cast against the user. Only one type of Zanza potion may be active at any given time.",
+   "source": {
+    "kind": "Quest",
+    "text": "Quest",
+    "link": {
+     "type": "quest",
+     "id": 8243,
+     "name": "Zanza's Potent Potables"
+    },
+    "where": null
+   },
+   "mats": [],
+   "icon": "inv_potion_29"
+  },
+  {
+   "id": 10646,
+   "name": "Goblin Sapper Charge",
+   "quality": 1,
+   "req": null,
+   "group": "sapper",
+   "line": "Sapper",
+   "effect": "Explodes when triggered dealing 450 to 750 Fire damage to all enemies nearby and 375 to 625 damage to you.",
+   "source": {
+    "kind": "Crafted",
+    "text": "Engineering",
+    "link": {
+     "type": "spell",
+     "id": 12760,
+     "name": "Goblin Sapper Charge"
+    },
+    "where": null
+   },
+   "mats": [
+    {
+     "id": 4338,
+     "name": "Mageweave Cloth",
+     "count": 1
+    },
+    {
+     "id": 10505,
+     "name": "Solid Blasting Powder",
+     "count": 3
+    },
+    {
+     "id": 10560,
+     "name": "Unstable Trigger",
+     "count": 1
+    }
+   ],
+   "icon": "spell_fire_selfdestruct"
+  },
+  {
+   "id": 12458,
+   "name": "Juju Guile",
+   "quality": 1,
+   "req": null,
+   "group": "quest",
+   "line": "Winterspring",
+   "effect": "Increases the target's Intellect by 30 for 30 min.",
+   "source": {
+    "kind": "Quest",
+    "text": "Quest",
+    "link": {
+     "type": "quest",
+     "id": 4807,
+     "name": "Wildkin E'ko"
+    },
+    "where": null
+   },
+   "mats": [],
+   "icon": "inv_misc_monsterscales_13"
+  },
+  {
+   "id": 12451,
+   "name": "Juju Power",
+   "quality": 1,
+   "req": null,
+   "group": "quest",
+   "line": "Winterspring",
+   "effect": "Increases the target's Strength by 30 for 30 min.",
+   "source": {
+    "kind": "Quest",
+    "text": "Quest",
+    "link": {
+     "type": "quest",
+     "id": 4802,
+     "name": "Winterfall E'ko"
+    },
+    "where": null
+   },
+   "mats": [],
+   "icon": "inv_misc_monsterscales_11"
   },
   {
    "id": 5512,
@@ -100,7 +1672,8 @@
     },
     "where": null
    },
-   "mats": []
+   "mats": [],
+   "icon": "inv_stone_04"
   },
   {
    "id": 5511,
@@ -120,7 +1693,8 @@
     },
     "where": null
    },
-   "mats": []
+   "mats": [],
+   "icon": "inv_stone_04"
   },
   {
    "id": 5509,
@@ -140,7 +1714,8 @@
     },
     "where": null
    },
-   "mats": []
+   "mats": [],
+   "icon": "inv_stone_04"
   },
   {
    "id": 5510,
@@ -160,7 +1735,8 @@
     },
     "where": null
    },
-   "mats": []
+   "mats": [],
+   "icon": "inv_stone_04"
   },
   {
    "id": 9421,
@@ -180,23 +1756,8 @@
     },
     "where": null
    },
-   "mats": []
-  },
-  {
-   "id": 8424,
-   "name": "Gizzard Gum",
-   "quality": 1,
-   "req": null,
-   "group": "quest",
-   "line": "Blasted Lands",
-   "effect": "Increases Spirit by 25 when consumed. Effect lasts for 60 minutes.",
-   "source": {
-    "kind": "Quest",
-    "text": "Quest",
-    "link": null,
-    "where": "Blasted Lands"
-   },
-   "mats": []
+   "mats": [],
+   "icon": "inv_stone_04"
   },
   {
    "id": 12662,
@@ -205,14 +1766,15 @@
    "req": null,
    "group": "stone",
    "line": "Runes",
-   "effect": "Restores 1200 mana at the cost of 800 life.",
+   "effect": "Restores 900 to 1500 mana at the cost of 600 to 1000 life.",
    "source": {
     "kind": "World drop",
     "text": "World drop",
     "link": null,
     "where": null
    },
-   "mats": []
+   "mats": [],
+   "icon": "inv_misc_rune_04"
   },
   {
    "id": 20520,
@@ -221,14 +1783,57 @@
    "req": null,
    "group": "stone",
    "line": "Runes",
-   "effect": "Restores 1200 mana at the cost of 800 life.",
+   "effect": "Restores 900 to 1500 mana at the cost of 600 to 1000 life.",
    "source": {
     "kind": "Drop",
     "text": "Drop",
     "link": null,
     "where": "Scholomance"
    },
-   "mats": []
+   "mats": [],
+   "icon": "spell_shadow_sealofkings"
+  },
+  {
+   "id": 12460,
+   "name": "Juju Might",
+   "quality": 1,
+   "req": null,
+   "group": "quest",
+   "line": "Winterspring",
+   "effect": "Increases attack power by 40 for 10 min.",
+   "source": {
+    "kind": "Quest",
+    "text": "Quest",
+    "link": {
+     "type": "quest",
+     "id": 4806,
+     "name": "Frostmaul E'ko"
+    },
+    "where": null
+   },
+   "mats": [],
+   "icon": "inv_misc_monsterscales_07"
+  },
+  {
+   "id": 12450,
+   "name": "Juju Flurry",
+   "quality": 1,
+   "req": null,
+   "group": "quest",
+   "line": "Winterspring",
+   "effect": "Increases the target's attack speed by 3% for 20 sec.",
+   "source": {
+    "kind": "Quest",
+    "text": "Quest",
+    "link": {
+     "type": "quest",
+     "id": 4801,
+     "name": "Frostsaber E'ko"
+    },
+    "where": null
+   },
+   "mats": [],
+   "icon": "inv_misc_monsterscales_17"
   },
   {
    "id": 247239,
@@ -237,7 +1842,7 @@
    "req": 3,
    "group": "potion",
    "line": "Health now, damage after",
-   "effect": "Restores 320 health instantly; however you also suffer 75% of that amount over time. The symptoms of this effect can manifest as either a 6 sec poison or a 12 sec disease.",
+   "effect": "Restores 300 to 340 health instantly; however you also suffer 75% of that amount over time. The symptoms of this effect can manifest as either a 6 sec poison or a 12 sec disease.",
    "source": {
     "kind": "Crafted",
     "text": "Alchemy",
@@ -264,7 +1869,8 @@
      "name": "Murloc Eye",
      "count": 1
     }
-   ]
+   ],
+   "icon": "inv_potion_36"
   },
   {
    "id": 4596,
@@ -273,7 +1879,7 @@
    "req": 5,
    "group": "potion",
    "line": "Health now, damage after",
-   "effect": "Restores 160 health instantly; however you also suffer 75% of that amount over time. The symptoms of this effect can manifest as either a 6 sec poison or a 12 sec disease.",
+   "effect": "Restores 150 to 170 health instantly; however you also suffer 75% of that amount over time. The symptoms of this effect can manifest as either a 6 sec poison or a 12 sec disease.",
    "source": {
     "kind": "Crafted",
     "text": "Alchemy",
@@ -300,7 +1906,8 @@
      "name": "Murloc Eye",
      "count": 1
     }
-   ]
+   ],
+   "icon": "inv_potion_35"
   },
   {
    "id": 247240,
@@ -309,7 +1916,7 @@
    "req": 12,
    "group": "potion",
    "line": "Health now, damage after",
-   "effect": "Restores 640 health instantly; however you also suffer 75% of that amount over time. The symptoms of this effect can manifest as either a 6 sec poison or a 12 sec disease.",
+   "effect": "Restores 600 to 680 health instantly; however you also suffer 75% of that amount over time. The symptoms of this effect can manifest as either a 6 sec poison or a 12 sec disease.",
    "source": {
     "kind": "Crafted",
     "text": "Alchemy",
@@ -336,7 +1943,8 @@
      "name": "Murloc Eye",
      "count": 1
     }
-   ]
+   ],
+   "icon": "inv_potion_37"
   },
   {
    "id": 247241,
@@ -345,7 +1953,7 @@
    "req": 21,
    "group": "potion",
    "line": "Health now, damage after",
-   "effect": "Restores 1040 health instantly; however you also suffer 75% of that amount over time. The symptoms of this effect can manifest as either a 6 sec poison or a 12 sec disease.",
+   "effect": "Restores 975 to 1105 health instantly; however you also suffer 75% of that amount over time. The symptoms of this effect can manifest as either a 6 sec poison or a 12 sec disease.",
    "source": {
     "kind": "Crafted",
     "text": "Alchemy",
@@ -372,7 +1980,8 @@
      "name": "Murloc Eye",
      "count": 1
     }
-   ]
+   ],
+   "icon": "inv_potion_38"
   },
   {
    "id": 247242,
@@ -381,7 +1990,7 @@
    "req": 35,
    "group": "potion",
    "line": "Health now, damage after",
-   "effect": "Restores 1600 health instantly; however you also suffer 75% of that amount over time. The symptoms of this effect can manifest as either a 6 sec poison or a 12 sec disease.",
+   "effect": "Restores 1500 to 1700 health instantly; however you also suffer 75% of that amount over time. The symptoms of this effect can manifest as either a 6 sec poison or a 12 sec disease.",
    "source": {
     "kind": "Crafted",
     "text": "Alchemy",
@@ -408,27 +2017,29 @@
      "name": "Murloc Eye",
      "count": 1
     }
-   ]
+   ],
+   "icon": "inv_potion_39"
   },
   {
-   "id": 20079,
-   "name": "Spirit of Zanza",
-   "quality": 2,
-   "req": 55,
+   "id": 12459,
+   "name": "Juju Escape",
+   "quality": 1,
+   "req": null,
    "group": "quest",
-   "line": "Zul'Gurub",
-   "effect": "Increases the player's Spirit by 50 and Stamina by 50 for 120 min. You can only have the effect of one Zanza potion at a time.",
+   "line": "Winterspring",
+   "effect": "Increases your chance to dodge by 5% for 10 sec.",
    "source": {
     "kind": "Quest",
     "text": "Quest",
     "link": {
      "type": "quest",
-     "id": 8243,
-     "name": "Zanza's Potent Potables"
+     "id": 4805,
+     "name": "Ice Thistle E'ko"
     },
     "where": null
    },
-   "mats": []
+   "mats": [],
+   "icon": "inv_misc_monsterscales_17"
   },
   {
    "id": 250954,
@@ -464,7 +2075,8 @@
      "name": "Crystal Vial",
      "count": 1
     }
-   ]
+   ],
+   "icon": "inv_alchemy_80_potion02blue"
   },
   {
    "id": 23123,
@@ -480,27 +2092,29 @@
     "link": null,
     "where": null
    },
-   "mats": []
+   "mats": [],
+   "icon": "inv_potion_26"
   },
   {
-   "id": 20081,
-   "name": "Swiftness of Zanza",
-   "quality": 2,
-   "req": 55,
+   "id": 12455,
+   "name": "Juju Ember",
+   "quality": 1,
+   "req": null,
    "group": "quest",
-   "line": "Zul'Gurub",
-   "effect": "Increases the player's run speed by 20% for 120 min. You can only have the effect of one Zanza potion at a time.",
+   "line": "Winterspring",
+   "effect": "Increases Fire resistance by 15 for 10 min.",
    "source": {
     "kind": "Quest",
     "text": "Quest",
     "link": {
      "type": "quest",
-     "id": 8243,
-     "name": "Zanza's Potent Potables"
+     "id": 4803,
+     "name": "Shardtooth E'ko"
     },
     "where": null
    },
-   "mats": []
+   "mats": [],
+   "icon": "inv_misc_monsterscales_15"
   },
   {
    "id": 6373,
@@ -536,47 +2150,29 @@
      "name": "Leaded Vial",
      "count": 1
     }
-   ]
+   ],
+   "icon": "inv_potion_55"
   },
   {
-   "id": 20080,
-   "name": "Sheen of Zanza",
-   "quality": 2,
-   "req": 55,
-   "group": "quest",
-   "line": "Zul'Gurub",
-   "effect": "Increases the chance that the player will reflect hostile spells cast on them by 3% for 120 min. Will automatically reflect the first offensive spell cast against the user. Only one type of Zanza potion may be active at any given time.",
-   "source": {
-    "kind": "Quest",
-    "text": "Quest",
-    "link": {
-     "type": "quest",
-     "id": 8243,
-     "name": "Zanza's Potent Potables"
-    },
-    "where": null
-   },
-   "mats": []
-  },
-  {
-   "id": 12458,
-   "name": "Juju Guile",
+   "id": 12457,
+   "name": "Juju Chill",
    "quality": 1,
    "req": null,
    "group": "quest",
    "line": "Winterspring",
-   "effect": "Increases the target's Intellect by 30 for 30 min.",
+   "effect": "Increase Frost resistance by 15 for 10 min.",
    "source": {
     "kind": "Quest",
     "text": "Quest",
     "link": {
      "type": "quest",
-     "id": 4807,
-     "name": "Wildkin E'ko"
+     "id": 4804,
+     "name": "Chillwind E'ko"
     },
     "where": null
    },
-   "mats": []
+   "mats": [],
+   "icon": "inv_misc_monsterscales_09"
   },
   {
    "id": 9264,
@@ -607,27 +2203,8 @@
      "name": "Crystal Vial",
      "count": 1
     }
-   ]
-  },
-  {
-   "id": 12451,
-   "name": "Juju Power",
-   "quality": 1,
-   "req": null,
-   "group": "quest",
-   "line": "Winterspring",
-   "effect": "Increases the target's Strength by 30 for 30 min.",
-   "source": {
-    "kind": "Quest",
-    "text": "Quest",
-    "link": {
-     "type": "quest",
-     "id": 4802,
-     "name": "Winterfall E'ko"
-    },
-    "where": null
-   },
-   "mats": []
+   ],
+   "icon": "inv_potion_48"
   },
   {
    "id": 247754,
@@ -658,7 +2235,8 @@
      "name": "Empty Vial",
      "count": 1
     }
-   ]
+   ],
+   "icon": "inv_potion_106"
   },
   {
    "id": 20744,
@@ -694,7 +2272,8 @@
      "name": "Empty Vial",
      "count": 1
     }
-   ]
+   ],
+   "icon": "inv_poison_mindnumbing"
   },
   {
    "id": 5095,
@@ -703,7 +2282,7 @@
    "req": 5,
    "group": "food",
    "line": "Spell damage",
-   "effect": "Well Fed: 1 Spell Damage for 15 min",
+   "effect": "1 Spell Damage for 15 min",
    "source": {
     "kind": "Crafted",
     "text": "Cooking",
@@ -720,7 +2299,8 @@
      "name": "Raw Rainbow Fin Albacore",
      "count": 1
     }
-   ]
+   ],
+   "icon": "inv_misc_fish_27"
   },
   {
    "id": 250932,
@@ -756,7 +2336,8 @@
      "name": "Empty Vial",
      "count": 1
     }
-   ]
+   ],
+   "icon": "trade_alchemy_dpotion_d14"
   },
   {
    "id": 21072,
@@ -765,7 +2346,7 @@
    "req": 10,
    "group": "food",
    "line": "Spell damage",
-   "effect": "Well Fed: 4 Spell Damage for 15 min",
+   "effect": "4 Spell Damage for 15 min",
    "source": {
     "kind": "Crafted",
     "text": "Cooking",
@@ -787,7 +2368,8 @@
      "name": "Mild Spices",
      "count": 1
     }
-   ]
+   ],
+   "icon": "inv_misc_fish_20"
   },
   {
    "id": 250933,
@@ -823,7 +2405,8 @@
      "name": "Empty Vial",
      "count": 1
     }
-   ]
+   ],
+   "icon": "inv_misc_potionsetc"
   },
   {
    "id": 250934,
@@ -859,7 +2442,8 @@
      "name": "Empty Vial",
      "count": 1
     }
-   ]
+   ],
+   "icon": "inv_potiond_2"
   },
   {
    "id": 250342,
@@ -890,7 +2474,8 @@
      "name": "Leaded Vial",
      "count": 1
     }
-   ]
+   ],
+   "icon": "inv_potion_107"
   },
   {
    "id": 274971,
@@ -899,7 +2484,7 @@
    "req": 25,
    "group": "food",
    "line": "Spell damage",
-   "effect": "Well Fed: 14 Spell Damage for 15 min",
+   "effect": "14 Spell Damage for 15 min",
    "source": {
     "kind": "Crafted",
     "text": "Cooking",
@@ -926,7 +2511,45 @@
      "name": "Hot Spices",
      "count": 1
     }
-   ]
+   ],
+   "icon": "inv_misc_food_154_fish_77green"
+  },
+  {
+   "id": 20746,
+   "name": "Lesser Wizard Oil",
+   "quality": 1,
+   "req": 30,
+   "group": "oil",
+   "line": "Spell damage",
+   "effect": "Increases spell damage and healing by up to 16. Lasts for 30 minutes.",
+   "source": {
+    "kind": "Crafted",
+    "text": "Enchanting",
+    "link": {
+     "type": "spell",
+     "id": 25126,
+     "name": "Lesser Wizard Oil"
+    },
+    "where": null
+   },
+   "mats": [
+    {
+     "id": 11137,
+     "name": "Vision Dust",
+     "count": 1
+    },
+    {
+     "id": 17035,
+     "name": "Stranglethorn Seed",
+     "count": 2
+    },
+    {
+     "id": 3372,
+     "name": "Leaded Vial",
+     "count": 1
+    }
+   ],
+   "icon": "inv_potion_103"
   },
   {
    "id": 21217,
@@ -935,7 +2558,7 @@
    "req": 30,
    "group": "food",
    "line": "Spell damage",
-   "effect": "Well Fed: 7 Spell Damage for 15 min",
+   "effect": "7 Spell Damage for 15 min",
    "source": {
     "kind": "Crafted",
     "text": "Cooking",
@@ -957,7 +2580,8 @@
      "name": "Hot Spices",
      "count": 1
     }
-   ]
+   ],
+   "icon": "inv_misc_fish_21"
   },
   {
    "id": 13931,
@@ -966,7 +2590,7 @@
    "req": 35,
    "group": "food",
    "line": "Spell damage",
-   "effect": "Well Fed: 22 Spell Damage for 15 min",
+   "effect": "22 Spell Damage for 15 min",
    "source": {
     "kind": "Crafted",
     "text": "Cooking",
@@ -988,7 +2612,8 @@
      "name": "Refreshing Spring Water",
      "count": 1
     }
-   ]
+   ],
+   "icon": "inv_drink_17"
   },
   {
    "id": 6887,
@@ -997,7 +2622,7 @@
    "req": 35,
    "group": "food",
    "line": "Spell damage",
-   "effect": "Well Fed: 22 Spell Damage for 15 min",
+   "effect": "22 Spell Damage for 15 min",
    "source": {
     "kind": "Crafted",
     "text": "Cooking",
@@ -1014,7 +2639,8 @@
      "name": "Raw Spotted Yellowtail",
      "count": 1
     }
-   ]
+   ],
+   "icon": "inv_misc_fish_01"
   },
   {
    "id": 250935,
@@ -1050,7 +2676,8 @@
      "name": "Leaded Vial",
      "count": 1
     }
-   ]
+   ],
+   "icon": "inv_potionf_4"
   },
   {
    "id": 9155,
@@ -1086,7 +2713,8 @@
      "name": "Crystal Vial",
      "count": 1
     }
-   ]
+   ],
+   "icon": "inv_potion_30"
   },
   {
    "id": 20750,
@@ -1122,7 +2750,8 @@
      "name": "Crystal Vial",
      "count": 1
     }
-   ]
+   ],
+   "icon": "inv_potion_104"
   },
   {
    "id": 13935,
@@ -1131,7 +2760,7 @@
    "req": 45,
    "group": "food",
    "line": "Spell damage",
-   "effect": "Well Fed: 28 Spell Damage for 15 min",
+   "effect": "28 Spell Damage for 15 min",
    "source": {
     "kind": "Crafted",
     "text": "Cooking",
@@ -1153,7 +2782,8 @@
      "name": "Soothing Spices",
      "count": 1
     }
-   ]
+   ],
+   "icon": "inv_misc_fish_20"
   },
   {
    "id": 20749,
@@ -1189,7 +2819,8 @@
      "name": "Imbued Vial",
      "count": 1
     }
-   ]
+   ],
+   "icon": "inv_potion_105"
   },
   {
    "id": 13933,
@@ -1198,7 +2829,7 @@
    "req": 45,
    "group": "food",
    "line": "Spell damage",
-   "effect": "Well Fed: 28 Spell Damage for 15 min",
+   "effect": "28 Spell Damage for 15 min",
    "source": {
     "kind": "Crafted",
     "text": "Cooking",
@@ -1220,7 +2851,8 @@
      "name": "Refreshing Spring Water",
      "count": 1
     }
-   ]
+   ],
+   "icon": "inv_drink_17"
   },
   {
    "id": 250936,
@@ -1256,7 +2888,8 @@
      "name": "Leaded Vial",
      "count": 1
     }
-   ]
+   ],
+   "icon": "inv_misc_potiona2"
   },
   {
    "id": 13454,
@@ -1292,7 +2925,8 @@
      "name": "Crystal Vial",
      "count": 1
     }
-   ]
+   ],
+   "icon": "inv_potion_109"
   },
   {
    "id": 13512,
@@ -1333,7 +2967,8 @@
      "name": "Crystal Vial",
      "count": 1
     }
-   ]
+   ],
+   "icon": "inv_potion_41"
   },
   {
    "id": 250937,
@@ -1369,27 +3004,8 @@
      "name": "Imbued Vial",
      "count": 1
     }
-   ]
-  },
-  {
-   "id": 12460,
-   "name": "Juju Might",
-   "quality": 1,
-   "req": null,
-   "group": "quest",
-   "line": "Winterspring",
-   "effect": "Increases attack power by 40 for 10 min.",
-   "source": {
-    "kind": "Quest",
-    "text": "Quest",
-    "link": {
-     "type": "quest",
-     "id": 4806,
-     "name": "Frostmaul E'ko"
-    },
-    "where": null
-   },
-   "mats": []
+   ],
+   "icon": "inv_potione_4"
   },
   {
    "id": 250339,
@@ -1420,7 +3036,8 @@
      "name": "Empty Vial",
      "count": 1
     }
-   ]
+   ],
+   "icon": "trade_alchemy_dpotion_a12"
   },
   {
    "id": 20745,
@@ -1456,7 +3073,8 @@
      "name": "Leaded Vial",
      "count": 1
     }
-   ]
+   ],
+   "icon": "inv_potion_98"
   },
   {
    "id": 250340,
@@ -1487,7 +3105,45 @@
      "name": "Empty Vial",
      "count": 1
     }
-   ]
+   ],
+   "icon": "inv_potion_126"
+  },
+  {
+   "id": 20747,
+   "name": "Lesser Mana Oil",
+   "quality": 1,
+   "req": 40,
+   "group": "oil",
+   "line": "Mana regeneration",
+   "effect": "Restores 10 mana to the caster every 5 seconds and increases healing by up to 20. Lasts for 30 minutes.",
+   "source": {
+    "kind": "Crafted",
+    "text": "Enchanting",
+    "link": {
+     "type": "spell",
+     "id": 25127,
+     "name": "Lesser Mana Oil"
+    },
+    "where": null
+   },
+   "mats": [
+    {
+     "id": 11176,
+     "name": "Dream Dust",
+     "count": 1
+    },
+    {
+     "id": 8831,
+     "name": "Purple Lotus",
+     "count": 1
+    },
+    {
+     "id": 8925,
+     "name": "Crystal Vial",
+     "count": 1
+    }
+   ],
+   "icon": "inv_potion_99"
   },
   {
    "id": 20007,
@@ -1523,7 +3179,8 @@
      "name": "Crystal Vial",
      "count": 1
     }
-   ]
+   ],
+   "icon": "inv_potion_137"
   },
   {
    "id": 20748,
@@ -1559,7 +3216,8 @@
      "name": "Imbued Vial",
      "count": 1
     }
-   ]
+   ],
+   "icon": "inv_potion_100"
   },
   {
    "id": 250336,
@@ -1595,7 +3253,8 @@
      "name": "Crystal Vial",
      "count": 1
     }
-   ]
+   ],
+   "icon": "trade_alchemy_dpotion_a22"
   },
   {
    "id": 250341,
@@ -1631,27 +3290,8 @@
      "name": "Crystal Vial",
      "count": 1
     }
-   ]
-  },
-  {
-   "id": 12450,
-   "name": "Juju Flurry",
-   "quality": 1,
-   "req": null,
-   "group": "quest",
-   "line": "Winterspring",
-   "effect": "Increases the target's attack speed by 3% for 20 sec.",
-   "source": {
-    "kind": "Quest",
-    "text": "Quest",
-    "link": {
-     "type": "quest",
-     "id": 4801,
-     "name": "Frostsaber E'ko"
-    },
-    "where": null
-   },
-   "mats": []
+   ],
+   "icon": "inv_potion_168"
   },
   {
    "id": 2682,
@@ -1660,7 +3300,7 @@
    "req": 1,
    "group": "food",
    "line": "Intellect",
-   "effect": "Well Fed: 1 Intellect for 15 min",
+   "effect": "1 Intellect for 15 min",
    "source": {
     "kind": "Crafted",
     "text": "Cooking",
@@ -1682,7 +3322,8 @@
      "name": "Mild Spices",
      "count": 1
     }
-   ]
+   ],
+   "icon": "inv_misc_birdbeck_02"
   },
   {
    "id": 12224,
@@ -1691,7 +3332,7 @@
    "req": 1,
    "group": "food",
    "line": "Intellect",
-   "effect": "Well Fed: 1 Intellect for 15 min",
+   "effect": "1 Intellect for 15 min",
    "source": {
     "kind": "Crafted",
     "text": "Cooking",
@@ -1713,7 +3354,8 @@
      "name": "Mild Spices",
      "count": 1
     }
-   ]
+   ],
+   "icon": "inv_misc_food_46"
   },
   {
    "id": 5477,
@@ -1722,7 +3364,7 @@
    "req": 1,
    "group": "food",
    "line": "Intellect",
-   "effect": "Well Fed: 1 Intellect for 15 min",
+   "effect": "1 Intellect for 15 min",
    "source": {
     "kind": "Crafted",
     "text": "Cooking",
@@ -1744,7 +3386,8 @@
      "name": "Shiny Red Apple",
      "count": 1
     }
-   ]
+   ],
+   "icon": "inv_misc_bowl_01"
   },
   {
    "id": 250079,
@@ -1753,7 +3396,7 @@
    "req": 1,
    "group": "food",
    "line": "Intellect",
-   "effect": "Well Fed: 1 Intellect for 15 min",
+   "effect": "1 Intellect for 15 min",
    "source": {
     "kind": "Crafted",
     "text": "Cooking",
@@ -1775,7 +3418,8 @@
      "name": "Mild Spices",
      "count": 4
     }
-   ]
+   ],
+   "icon": "inv_misc_food_68"
   },
   {
    "id": 2683,
@@ -1784,7 +3428,7 @@
    "req": 5,
    "group": "food",
    "line": "Intellect",
-   "effect": "Well Fed: 3 Intellect for 15 min",
+   "effect": "3 Intellect for 15 min",
    "source": {
     "kind": "Crafted",
     "text": "Cooking",
@@ -1806,7 +3450,8 @@
      "name": "Mild Spices",
      "count": 1
     }
-   ]
+   ],
+   "icon": "inv_misc_food_08"
   },
   {
    "id": 263512,
@@ -1815,7 +3460,7 @@
    "req": 5,
    "group": "food",
    "line": "Intellect",
-   "effect": "Well Fed: 1 Intellect for 15 min",
+   "effect": "1 Intellect for 15 min",
    "source": {
     "kind": "Crafted",
     "text": "Cooking",
@@ -1837,7 +3482,8 @@
      "name": "Simple Flour",
      "count": 1
     }
-   ]
+   ],
+   "icon": "inv_misc_claw_deepcrab_purple"
   },
   {
    "id": 1082,
@@ -1846,7 +3492,7 @@
    "req": 5,
    "group": "food",
    "line": "Intellect",
-   "effect": "Well Fed: 3 Intellect for 15 min",
+   "effect": "3 Intellect for 15 min",
    "source": {
     "kind": "Crafted",
     "text": "Cooking",
@@ -1868,7 +3514,8 @@
      "name": "Tough Condor Meat",
      "count": 1
     }
-   ]
+   ],
+   "icon": "inv_misc_bowl_01"
   },
   {
    "id": 955,
@@ -1884,7 +3531,8 @@
     "link": null,
     "where": null
    },
-   "mats": []
+   "mats": [],
+   "icon": "inv_scroll_01"
   },
   {
    "id": 250077,
@@ -1893,7 +3541,7 @@
    "req": 5,
    "group": "food",
    "line": "Intellect",
-   "effect": "Well Fed: 3 Intellect for 15 min",
+   "effect": "3 Intellect for 15 min",
    "source": {
     "kind": "Crafted",
     "text": "Cooking",
@@ -1915,7 +3563,8 @@
      "name": "Mild Spices",
      "count": 2
     }
-   ]
+   ],
+   "icon": "inv_misc_food_legion_saltpeppershank"
   },
   {
    "id": 3383,
@@ -1951,7 +3600,8 @@
      "name": "Empty Vial",
      "count": 1
     }
-   ]
+   ],
+   "icon": "inv_potion_06"
   },
   {
    "id": 12210,
@@ -1960,7 +3610,7 @@
    "req": 15,
    "group": "food",
    "line": "Intellect",
-   "effect": "Well Fed: 5 Intellect for 15 min",
+   "effect": "5 Intellect for 15 min",
    "source": {
     "kind": "Crafted",
     "text": "Cooking",
@@ -1982,7 +3632,8 @@
      "name": "Hot Spices",
      "count": 1
     }
-   ]
+   ],
+   "icon": "inv_misc_food_50"
   },
   {
    "id": 2290,
@@ -1998,7 +3649,8 @@
     "link": null,
     "where": null
    },
-   "mats": []
+   "mats": [],
+   "icon": "inv_scroll_01"
   },
   {
    "id": 250353,
@@ -2029,7 +3681,8 @@
      "name": "Leaded Vial",
      "count": 1
     }
-   ]
+   ],
+   "icon": "inv_potion_43"
   },
   {
    "id": 4457,
@@ -2038,7 +3691,7 @@
    "req": 25,
    "group": "food",
    "line": "Intellect",
-   "effect": "Well Fed: 10 Intellect for 15 min",
+   "effect": "10 Intellect for 15 min",
    "source": {
     "kind": "Crafted",
     "text": "Cooking",
@@ -2060,7 +3713,8 @@
      "name": "Hot Spices",
      "count": 1
     }
-   ]
+   ],
+   "icon": "inv_misc_food_18"
   },
   {
    "id": 250073,
@@ -2069,7 +3723,7 @@
    "req": 25,
    "group": "food",
    "line": "Intellect",
-   "effect": "Well Fed: 10 Intellect for 15 min",
+   "effect": "10 Intellect for 15 min",
    "source": {
     "kind": "Crafted",
     "text": "Cooking",
@@ -2091,7 +3745,8 @@
      "name": "Hot Spices",
      "count": 3
     }
-   ]
+   ],
+   "icon": "inv_misc_food_legion_spicedribroast"
   },
   {
    "id": 12216,
@@ -2100,7 +3755,7 @@
    "req": 25,
    "group": "food",
    "line": "Intellect",
-   "effect": "Well Fed: 10 Intellect for 15 min",
+   "effect": "10 Intellect for 15 min",
    "source": {
     "kind": "Crafted",
     "text": "Cooking",
@@ -2122,7 +3777,8 @@
      "name": "Hot Spices",
      "count": 2
     }
-   ]
+   ],
+   "icon": "inv_misc_food_48"
   },
   {
    "id": 250076,
@@ -2131,7 +3787,7 @@
    "req": 35,
    "group": "food",
    "line": "Intellect",
-   "effect": "Well Fed: 15 Intellect for 15 min",
+   "effect": "15 Intellect for 15 min",
    "source": {
     "kind": "Crafted",
     "text": "Cooking",
@@ -2153,7 +3809,8 @@
      "name": "Hot Spices",
      "count": 4
     }
-   ]
+   ],
+   "icon": "inv_misc_food_meat_cooked_07"
   },
   {
    "id": 18254,
@@ -2162,7 +3819,7 @@
    "req": 35,
    "group": "food",
    "line": "Intellect",
-   "effect": "Well Fed: 15 Intellect for 15 min",
+   "effect": "15 Intellect for 15 min",
    "source": {
     "kind": "Crafted",
     "text": "Cooking",
@@ -2184,7 +3841,8 @@
      "name": "Soothing Spices",
      "count": 1
     }
-   ]
+   ],
+   "icon": "inv_misc_food_63"
   },
   {
    "id": 4419,
@@ -2200,7 +3858,8 @@
     "link": null,
     "where": null
    },
-   "mats": []
+   "mats": [],
+   "icon": "inv_scroll_01"
   },
   {
    "id": 9179,
@@ -2236,7 +3895,8 @@
      "name": "Crystal Vial",
      "count": 1
     }
-   ]
+   ],
+   "icon": "inv_potion_10"
   },
   {
    "id": 13447,
@@ -2272,7 +3932,8 @@
      "name": "Crystal Vial",
      "count": 1
     }
-   ]
+   ],
+   "icon": "inv_potion_29"
   },
   {
    "id": 250354,
@@ -2303,7 +3964,8 @@
      "name": "Leaded Vial",
      "count": 1
     }
-   ]
+   ],
+   "icon": "inv_potion_44"
   },
   {
    "id": 250067,
@@ -2312,7 +3974,7 @@
    "req": 45,
    "group": "food",
    "line": "Intellect",
-   "effect": "Well Fed: 20 Intellect for 15 min",
+   "effect": "20 Intellect for 15 min",
    "source": {
     "kind": "Crafted",
     "text": "Cooking",
@@ -2334,7 +3996,8 @@
      "name": "Soothing Spices",
      "count": 2
     }
-   ]
+   ],
+   "icon": "inv_misc_food_115_condorsoup"
   },
   {
    "id": 250075,
@@ -2343,7 +4006,7 @@
    "req": 45,
    "group": "food",
    "line": "Intellect",
-   "effect": "Well Fed: 20 Intellect for 15 min",
+   "effect": "20 Intellect for 15 min",
    "source": {
     "kind": "Crafted",
     "text": "Cooking",
@@ -2365,7 +4028,8 @@
      "name": "Soothing Spices",
      "count": 4
     }
-   ]
+   ],
+   "icon": "inv_misc_food_124_skewer"
   },
   {
    "id": 250066,
@@ -2374,7 +4038,7 @@
    "req": 45,
    "group": "food",
    "line": "Intellect",
-   "effect": "Well Fed: 20 Intellect for 15 min",
+   "effect": "20 Intellect for 15 min",
    "source": {
     "kind": "Crafted",
     "text": "Cooking",
@@ -2396,7 +4060,8 @@
      "name": "Soothing Spices",
      "count": 3
     }
-   ]
+   ],
+   "icon": "inv_misc_food_meat_cooked_05"
   },
   {
    "id": 10308,
@@ -2412,7 +4077,8 @@
     "link": null,
     "where": null
    },
-   "mats": []
+   "mats": [],
+   "icon": "inv_scroll_01"
   },
   {
    "id": 250337,
@@ -2448,27 +4114,251 @@
      "name": "Imbued Vial",
      "count": 1
     }
-   ]
+   ],
+   "icon": "inv_potion_164"
   },
   {
-   "id": 12459,
-   "name": "Juju Escape",
+   "id": 11563,
+   "name": "Crystal Force",
    "quality": 1,
    "req": null,
-   "group": "quest",
-   "line": "Winterspring",
-   "effect": "Increases your chance to dodge by 5% for 10 sec.",
+   "group": "elixir",
+   "line": "Spirit",
+   "effect": "Increases the target's Spirit by 30 for 30 min.",
    "source": {
     "kind": "Quest",
     "text": "Quest",
     "link": {
      "type": "quest",
-     "id": 4805,
-     "name": "Ice Thistle E'ko"
+     "id": 4382,
+     "name": "Crystal Force"
     },
     "where": null
    },
-   "mats": []
+   "mats": [],
+   "icon": "inv_misc_gem_crystal_02"
+  },
+  {
+   "id": 250344,
+   "name": "Elixir of Minor Spirit",
+   "quality": 1,
+   "req": 5,
+   "group": "elixir",
+   "line": "Spirit",
+   "effect": "Drink to increase your Spirit by 3. Lasts for 30 min.",
+   "source": {
+    "kind": "Crafted",
+    "text": "Alchemy",
+    "link": {
+     "type": "spell",
+     "id": 1250793,
+     "name": "Elixir of Minor Spirit"
+    },
+    "where": null
+   },
+   "mats": [
+    {
+     "id": 2449,
+     "name": "Earthroot",
+     "count": 2
+    },
+    {
+     "id": 2447,
+     "name": "Peacebloom",
+     "count": 1
+    },
+    {
+     "id": 3371,
+     "name": "Empty Vial",
+     "count": 1
+    }
+   ],
+   "icon": "inv_potion_113"
+  },
+  {
+   "id": 250345,
+   "name": "Elixir of Lesser Spirit",
+   "quality": 1,
+   "req": 25,
+   "group": "elixir",
+   "line": "Spirit",
+   "effect": "Drink to increase your Spirit by 6. Lasts for 30 min.",
+   "source": {
+    "kind": "Crafted",
+    "text": "Alchemy",
+    "link": {
+     "type": "spell",
+     "id": 1250794,
+     "name": "Elixir of Lesser Spirit"
+    },
+    "where": null
+   },
+   "mats": [
+    {
+     "id": 3355,
+     "name": "Wild Steelbloom",
+     "count": 2
+    },
+    {
+     "id": 785,
+     "name": "Mageroyal",
+     "count": 1
+    },
+    {
+     "id": 3371,
+     "name": "Empty Vial",
+     "count": 1
+    }
+   ],
+   "icon": "inv_potion_114"
+  },
+  {
+   "id": 250346,
+   "name": "Elixir of Spirit",
+   "quality": 1,
+   "req": 45,
+   "group": "elixir",
+   "line": "Spirit",
+   "effect": "Drink to increase your Spirit by 10. Lasts for 30 min.",
+   "source": {
+    "kind": "Crafted",
+    "text": "Alchemy",
+    "link": {
+     "type": "spell",
+     "id": 1250795,
+     "name": "Elixir of Spirit"
+    },
+    "where": null
+   },
+   "mats": [
+    {
+     "id": 3358,
+     "name": "Khadgar's Whisker",
+     "count": 3
+    },
+    {
+     "id": 3356,
+     "name": "Kingsblood",
+     "count": 1
+    },
+    {
+     "id": 3372,
+     "name": "Leaded Vial",
+     "count": 1
+    }
+   ],
+   "icon": "inv_potion_115"
+  },
+  {
+   "id": 250347,
+   "name": "Elixir of Greater Spirit",
+   "quality": 1,
+   "req": 55,
+   "group": "elixir",
+   "line": "Spirit",
+   "effect": "Drink to increase your Spirit by 18. Lasts for 30 min.",
+   "source": {
+    "kind": "Crafted",
+    "text": "Alchemy",
+    "link": {
+     "type": "spell",
+     "id": 1250796,
+     "name": "Elixir of Greater Spirit"
+    },
+    "where": null
+   },
+   "mats": [
+    {
+     "id": 8836,
+     "name": "Arthas' Tears",
+     "count": 3
+    },
+    {
+     "id": 8831,
+     "name": "Purple Lotus",
+     "count": 2
+    },
+    {
+     "id": 8925,
+     "name": "Crystal Vial",
+     "count": 1
+    }
+   ],
+   "icon": "inv_potion_116"
+  },
+  {
+   "id": 250338,
+   "name": "Elixir of Sages",
+   "quality": 1,
+   "req": 55,
+   "group": "elixir",
+   "line": "Spirit",
+   "effect": "Drink to increase your Spirit by 25 and chance to critically hit by 2%. Lasts for 30 min.",
+   "source": {
+    "kind": "Crafted",
+    "text": "Alchemy",
+    "link": {
+     "type": "spell",
+     "id": 1250787,
+     "name": "Elixir of Sages"
+    },
+    "where": null
+   },
+   "mats": [
+    {
+     "id": 13463,
+     "name": "Dreamfoil",
+     "count": 4
+    },
+    {
+     "id": 13464,
+     "name": "Golden Sansam",
+     "count": 2
+    },
+    {
+     "id": 18256,
+     "name": "Imbued Vial",
+     "count": 1
+    }
+   ],
+   "icon": "inv_potion_165"
+  },
+  {
+   "id": 250348,
+   "name": "Elixir of the Whale",
+   "quality": 1,
+   "req": 55,
+   "group": "elixir",
+   "line": "Spirit",
+   "effect": "Drink to increase your Spirit by 25 and chance to critically hit by 2%. Lasts for 30 min.",
+   "source": {
+    "kind": "Crafted",
+    "text": "Alchemy",
+    "link": {
+     "type": "spell",
+     "id": 1250797,
+     "name": "Elixir of the Whale"
+    },
+    "where": null
+   },
+   "mats": [
+    {
+     "id": 13463,
+     "name": "Dreamfoil",
+     "count": 3
+    },
+    {
+     "id": 8846,
+     "name": "Gromsblood",
+     "count": 1
+    },
+    {
+     "id": 8925,
+     "name": "Crystal Vial",
+     "count": 1
+    }
+   ],
+   "icon": "inv_potion_163"
   },
   {
    "id": 2458,
@@ -2504,7 +4394,8 @@
      "name": "Empty Vial",
      "count": 1
     }
-   ]
+   ],
+   "icon": "inv_potion_42"
   },
   {
    "id": 3825,
@@ -2540,7 +4431,8 @@
      "name": "Leaded Vial",
      "count": 1
     }
-   ]
+   ],
+   "icon": "inv_potion_43"
   },
   {
    "id": 250334,
@@ -2571,7 +4463,8 @@
      "name": "Leaded Vial",
      "count": 1
     }
-   ]
+   ],
+   "icon": "inv_potion_44"
   },
   {
    "id": 13510,
@@ -2612,7 +4505,8 @@
      "name": "Crystal Vial",
      "count": 1
     }
-   ]
+   ],
+   "icon": "inv_potion_62"
   },
   {
    "id": 250335,
@@ -2643,7 +4537,8 @@
      "name": "Crystal Vial",
      "count": 1
     }
-   ]
+   ],
+   "icon": "inv_potion_45"
   },
   {
    "id": 250329,
@@ -2679,27 +4574,29 @@
      "name": "Crystal Vial",
      "count": 1
     }
-   ]
+   ],
+   "icon": "trade_alchemy_dpotion_a25"
   },
   {
-   "id": 12455,
-   "name": "Juju Ember",
+   "id": 11564,
+   "name": "Crystal Ward",
    "quality": 1,
    "req": null,
-   "group": "quest",
-   "line": "Winterspring",
-   "effect": "Increases Fire resistance by 15 for 10 min.",
+   "group": "elixir",
+   "line": "Defense (armor)",
+   "effect": "Increases the target's Armor by 200 for 30 min.",
    "source": {
     "kind": "Quest",
     "text": "Quest",
     "link": {
      "type": "quest",
-     "id": 4803,
-     "name": "Shardtooth E'ko"
+     "id": 4383,
+     "name": "Crystal Ward"
     },
     "where": null
    },
-   "mats": []
+   "mats": [],
+   "icon": "inv_misc_gem_ruby_02"
   },
   {
    "id": 5997,
@@ -2735,7 +4632,8 @@
      "name": "Empty Vial",
      "count": 1
     }
-   ]
+   ],
+   "icon": "inv_potion_63"
   },
   {
    "id": 3389,
@@ -2771,7 +4669,8 @@
      "name": "Leaded Vial",
      "count": 1
     }
-   ]
+   ],
+   "icon": "inv_potion_64"
   },
   {
    "id": 8951,
@@ -2807,7 +4706,8 @@
      "name": "Leaded Vial",
      "count": 1
     }
-   ]
+   ],
+   "icon": "inv_potion_65"
   },
   {
    "id": 13445,
@@ -2843,27 +4743,8 @@
      "name": "Crystal Vial",
      "count": 1
     }
-   ]
-  },
-  {
-   "id": 12457,
-   "name": "Juju Chill",
-   "quality": 1,
-   "req": null,
-   "group": "quest",
-   "line": "Winterspring",
-   "effect": "Increase Frost resistance by 15 for 10 min.",
-   "source": {
-    "kind": "Quest",
-    "text": "Quest",
-    "link": {
-     "type": "quest",
-     "id": 4804,
-     "name": "Chillwind E'ko"
-    },
-    "where": null
-   },
-   "mats": []
+   ],
+   "icon": "inv_potion_66"
   },
   {
    "id": 2456,
@@ -2872,7 +4753,7 @@
    "req": 5,
    "group": "potion",
    "line": "Mana and health",
-   "effect": "Restores 120 mana and 120 health.",
+   "effect": "Restores 90 to 150 mana and 90 to 150 health.",
    "source": {
     "kind": "Crafted",
     "text": "Alchemy",
@@ -2899,7 +4780,8 @@
      "name": "Empty Vial",
      "count": 1
     }
-   ]
+   ],
+   "icon": "inv_potion_02"
   },
   {
    "id": 12190,
@@ -2930,7 +4812,8 @@
      "name": "Crystal Vial",
      "count": 1
     }
-   ]
+   ],
+   "icon": "inv_potion_83"
   },
   {
    "id": 9144,
@@ -2939,7 +4822,7 @@
    "req": 35,
    "group": "potion",
    "line": "Mana and health",
-   "effect": "Restores 750 health and 750 mana.",
+   "effect": "Restores 1 to 1500 health and 1 to 1500 mana.",
    "source": {
     "kind": "Crafted",
     "text": "Alchemy",
@@ -2966,7 +4849,8 @@
      "name": "Crystal Vial",
      "count": 1
     }
-   ]
+   ],
+   "icon": "inv_potion_34"
   },
   {
    "id": 11952,
@@ -2975,14 +4859,15 @@
    "req": 45,
    "group": "stone",
    "line": "Mana and health",
-   "effect": "Restores 425 mana and 425 health.",
+   "effect": "Restores 394 to 456 mana and 394 to 456 health.",
    "source": {
     "kind": "Other",
     "text": "Cleansed Night Dragon in Felwood (as in Classic)",
     "link": null,
     "where": null
    },
-   "mats": []
+   "mats": [],
+   "icon": "inv_misc_food_45"
   },
   {
    "id": 18253,
@@ -2991,7 +4876,7 @@
    "req": 50,
    "group": "potion",
    "line": "Mana and health",
-   "effect": "Restores 1600 mana and health.",
+   "effect": "Restores 1440 to 1760 mana and health.",
    "source": {
     "kind": "Crafted",
     "text": "Alchemy",
@@ -3023,7 +4908,8 @@
      "name": "Imbued Vial",
      "count": 1
     }
-   ]
+   ],
+   "icon": "inv_potion_47"
   },
   {
    "id": 20002,
@@ -3059,7 +4945,8 @@
      "name": "Crystal Vial",
      "count": 1
     }
-   ]
+   ],
+   "icon": "inv_potion_83"
   },
   {
    "id": 2455,
@@ -3068,7 +4955,7 @@
    "req": 5,
    "group": "potion",
    "line": "Mana",
-   "effect": "Restores 160 mana.",
+   "effect": "Restores 140 to 180 mana.",
    "source": {
     "kind": "Crafted",
     "text": "Alchemy",
@@ -3095,7 +4982,8 @@
      "name": "Empty Vial",
      "count": 1
     }
-   ]
+   ],
+   "icon": "inv_potion_70"
   },
   {
    "id": 3385,
@@ -3104,7 +4992,7 @@
    "req": 14,
    "group": "potion",
    "line": "Mana",
-   "effect": "Restores 320 mana.",
+   "effect": "Restores 280 to 360 mana.",
    "source": {
     "kind": "Crafted",
     "text": "Alchemy",
@@ -3131,7 +5019,8 @@
      "name": "Empty Vial",
      "count": 1
     }
-   ]
+   ],
+   "icon": "inv_potion_71"
   },
   {
    "id": 3827,
@@ -3140,7 +5029,7 @@
    "req": 22,
    "group": "potion",
    "line": "Mana",
-   "effect": "Restores 520 mana.",
+   "effect": "Restores 455 to 585 mana.",
    "source": {
     "kind": "Crafted",
     "text": "Alchemy",
@@ -3167,7 +5056,8 @@
      "name": "Leaded Vial",
      "count": 1
     }
-   ]
+   ],
+   "icon": "inv_potion_72"
   },
   {
    "id": 6149,
@@ -3176,7 +5066,7 @@
    "req": 31,
    "group": "potion",
    "line": "Mana",
-   "effect": "Restores 800 mana.",
+   "effect": "Restores 700 to 900 mana.",
    "source": {
     "kind": "Crafted",
     "text": "Alchemy",
@@ -3203,7 +5093,8 @@
      "name": "Leaded Vial",
      "count": 1
     }
-   ]
+   ],
+   "icon": "inv_potion_73"
   },
   {
    "id": 13443,
@@ -3212,7 +5103,7 @@
    "req": 41,
    "group": "potion",
    "line": "Mana",
-   "effect": "Restores 1200 mana.",
+   "effect": "Restores 900 to 1500 mana.",
    "source": {
     "kind": "Crafted",
     "text": "Alchemy",
@@ -3239,7 +5130,8 @@
      "name": "Crystal Vial",
      "count": 1
     }
-   ]
+   ],
+   "icon": "inv_potion_74"
   },
   {
    "id": 13444,
@@ -3248,7 +5140,7 @@
    "req": 49,
    "group": "potion",
    "line": "Mana",
-   "effect": "Restores 1800 mana.",
+   "effect": "Restores 1350 to 2250 mana.",
    "source": {
     "kind": "Crafted",
     "text": "Alchemy",
@@ -3275,7 +5167,8 @@
      "name": "Crystal Vial",
      "count": 1
     }
-   ]
+   ],
+   "icon": "inv_potion_76"
   },
   {
    "id": 13511,
@@ -3316,7 +5209,29 @@
      "name": "Crystal Vial",
      "count": 1
     }
-   ]
+   ],
+   "icon": "inv_potion_97"
+  },
+  {
+   "id": 11562,
+   "name": "Crystal Restore",
+   "quality": 1,
+   "req": null,
+   "group": "stone",
+   "line": "Health",
+   "effect": "Heals the target of 670 damage over 15 sec.",
+   "source": {
+    "kind": "Quest",
+    "text": "Quest",
+    "link": {
+     "type": "quest",
+     "id": 4381,
+     "name": "Crystal Restore"
+    },
+    "where": null
+   },
+   "mats": [],
+   "icon": "inv_misc_gem_diamond_02"
   },
   {
    "id": 118,
@@ -3325,7 +5240,7 @@
    "req": 1,
    "group": "potion",
    "line": "Health",
-   "effect": "Restores 80 health.",
+   "effect": "Restores 70 to 90 health.",
    "source": {
     "kind": "Crafted",
     "text": "First Aid",
@@ -3352,7 +5267,8 @@
      "name": "Peacebloom",
      "count": 1
     }
-   ]
+   ],
+   "icon": "inv_potion_49"
   },
   {
    "id": 858,
@@ -3361,7 +5277,7 @@
    "req": 3,
    "group": "potion",
    "line": "Health",
-   "effect": "Restores 160 health.",
+   "effect": "Restores 140 to 180 health.",
    "source": {
     "kind": "Crafted",
     "text": "First Aid",
@@ -3388,7 +5304,8 @@
      "name": "Briarthorn",
      "count": 1
     }
-   ]
+   ],
+   "icon": "inv_potion_50"
   },
   {
    "id": 929,
@@ -3397,7 +5314,7 @@
    "req": 12,
    "group": "potion",
    "line": "Health",
-   "effect": "Restores 320 health.",
+   "effect": "Restores 280 to 360 health.",
    "source": {
     "kind": "Crafted",
     "text": "First Aid",
@@ -3424,7 +5341,8 @@
      "name": "Bruiseweed",
      "count": 1
     }
-   ]
+   ],
+   "icon": "inv_potion_51"
   },
   {
    "id": 1710,
@@ -3433,7 +5351,7 @@
    "req": 21,
    "group": "potion",
    "line": "Health",
-   "effect": "Restores 520 health.",
+   "effect": "Restores 455 to 585 health.",
    "source": {
     "kind": "Crafted",
     "text": "First Aid",
@@ -3460,7 +5378,8 @@
      "name": "Liferoot",
      "count": 1
     }
-   ]
+   ],
+   "icon": "inv_potion_52"
   },
   {
    "id": 3928,
@@ -3469,7 +5388,7 @@
    "req": 35,
    "group": "potion",
    "line": "Health",
-   "effect": "Restores 800 health.",
+   "effect": "Restores 700 to 900 health.",
    "source": {
     "kind": "Crafted",
     "text": "First Aid",
@@ -3496,7 +5415,8 @@
      "name": "Sungrass",
      "count": 1
     }
-   ]
+   ],
+   "icon": "inv_potion_53"
   },
   {
    "id": 13446,
@@ -3505,7 +5425,7 @@
    "req": 45,
    "group": "potion",
    "line": "Health",
-   "effect": "Restores 1400 health.",
+   "effect": "Restores 1050 to 1750 health.",
    "source": {
     "kind": "Crafted",
     "text": "First Aid",
@@ -3532,7 +5452,8 @@
      "name": "Golden Sansam",
      "count": 1
     }
-   ]
+   ],
+   "icon": "inv_potion_54"
   },
   {
    "id": 11951,
@@ -3541,14 +5462,15 @@
    "req": 45,
    "group": "stone",
    "line": "Health",
-   "effect": "Restores 800 health.",
+   "effect": "Restores 700 to 900 health.",
    "source": {
     "kind": "Other",
     "text": "Cleansed Whipper Root in Felwood (as in Classic)",
     "link": null,
     "where": null
    },
-   "mats": []
+   "mats": [],
+   "icon": "inv_misc_food_55"
   },
   {
    "id": 13513,
@@ -3589,130 +5511,8 @@
      "name": "Crystal Vial",
      "count": 1
     }
-   ]
-  },
-  {
-   "id": 274273,
-   "name": "Flask of Natural Accuracy",
-   "quality": 2,
-   "req": 55,
-   "group": "flask",
-   "line": "Other",
-   "effect": "Increases your Stamina by 30. While in Mount Hyjal, Hyjal Summit, and the Barrow Deeps, you also gain 2% Hit Chance. Lasts for 120 min. This effect persists through death.",
-   "source": {
-    "kind": "Crafted",
-    "text": "Alchemy",
-    "link": {
-     "type": "spell",
-     "id": 1293559,
-     "name": "Flask of Natural Accuracy"
-    },
-    "where": null
-   },
-   "mats": [
-    {
-     "id": 248822,
-     "name": "Death Lotus",
-     "count": 1
-    },
-    {
-     "id": 248821,
-     "name": "Demonsage",
-     "count": 12
-    },
-    {
-     "id": 13464,
-     "name": "Golden Sansam",
-     "count": 9
-    },
-    {
-     "id": 18256,
-     "name": "Imbued Vial",
-     "count": 1
-    }
-   ]
-  },
-  {
-   "id": 274274,
-   "name": "Flask of Natural Aggression",
-   "quality": 2,
-   "req": 55,
-   "group": "flask",
-   "line": "Other",
-   "effect": "Increases your Stamina by 30. While in Mount Hyjal, Hyjal Summit, and the Barrow Deeps, you also gain 2% Critical Strike Chance. Lasts for 120 min. This effect persists through death.",
-   "source": {
-    "kind": "Crafted",
-    "text": "Alchemy",
-    "link": {
-     "type": "spell",
-     "id": 1293560,
-     "name": "Flask of Natural Aggression"
-    },
-    "where": null
-   },
-   "mats": [
-    {
-     "id": 248822,
-     "name": "Death Lotus",
-     "count": 1
-    },
-    {
-     "id": 248821,
-     "name": "Demonsage",
-     "count": 18
-    },
-    {
-     "id": 13465,
-     "name": "Mountain Silversage",
-     "count": 6
-    },
-    {
-     "id": 18256,
-     "name": "Imbued Vial",
-     "count": 1
-    }
-   ]
-  },
-  {
-   "id": 274276,
-   "name": "Flask of Natural Swiftness",
-   "quality": 2,
-   "req": 55,
-   "group": "flask",
-   "line": "Other",
-   "effect": "Increases your Stamina by 30. While in Mount Hyjal, Hyjal Summit, and the Barrow Deeps, you also gain 2% Haste. Lasts for 120 min. This effect persists through death.",
-   "source": {
-    "kind": "Crafted",
-    "text": "Alchemy",
-    "link": {
-     "type": "spell",
-     "id": 1293562,
-     "name": "Flask of Natural Swiftness"
-    },
-    "where": null
-   },
-   "mats": [
-    {
-     "id": 248822,
-     "name": "Death Lotus",
-     "count": 1
-    },
-    {
-     "id": 248823,
-     "name": "Marefoil",
-     "count": 18
-    },
-    {
-     "id": 13467,
-     "name": "Icecap",
-     "count": 6
-    },
-    {
-     "id": 18256,
-     "name": "Imbued Vial",
-     "count": 1
-    }
-   ]
+   ],
+   "icon": "inv_potion_48"
   }
  ]
 }
