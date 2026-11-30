@@ -1,6 +1,6 @@
 {
  "build": "1.60.1.71139",
- "pulled": "2026-11-28",
+ "pulled": "2026-11-30",
  "items": [
   {
    "id": 8423,
@@ -1655,6 +1655,558 @@
    "icon": "inv_misc_monsterscales_11"
   },
   {
+   "id": 6049,
+   "name": "Fire Protection Potion",
+   "quality": 1,
+   "req": 23,
+   "group": "prot",
+   "line": "Fire protection",
+   "effect": "Absorbs 975 to 1625 fire damage. Lasts 2 min.",
+   "source": {
+    "kind": "Crafted",
+    "text": "Alchemy",
+    "link": {
+     "type": "spell",
+     "id": 7257,
+     "name": "Fire Protection Potion"
+    },
+    "where": null
+   },
+   "mats": [
+    {
+     "id": 4402,
+     "name": "Small Flame Sac",
+     "count": 1
+    },
+    {
+     "id": 6371,
+     "name": "Fire Oil",
+     "count": 1
+    },
+    {
+     "id": 3372,
+     "name": "Leaded Vial",
+     "count": 1
+    }
+   ],
+   "icon": "inv_potion_16"
+  },
+  {
+   "id": 13457,
+   "name": "Greater Fire Protection Potion",
+   "quality": 1,
+   "req": 48,
+   "group": "prot",
+   "line": "Fire protection",
+   "effect": "Absorbs 1950 to 3250 fire damage. Lasts 2 min.",
+   "source": {
+    "kind": "Crafted",
+    "text": "Alchemy",
+    "link": {
+     "type": "spell",
+     "id": 17574,
+     "name": "Greater Fire Protection Potion"
+    },
+    "where": null
+   },
+   "mats": [
+    {
+     "id": 7068,
+     "name": "Elemental Fire",
+     "count": 1
+    },
+    {
+     "id": 13463,
+     "name": "Dreamfoil",
+     "count": 1
+    },
+    {
+     "id": 8925,
+     "name": "Crystal Vial",
+     "count": 1
+    }
+   ],
+   "icon": "inv_potion_24"
+  },
+  {
+   "id": 12460,
+   "name": "Juju Might",
+   "quality": 1,
+   "req": null,
+   "group": "quest",
+   "line": "Winterspring",
+   "effect": "Increases attack power by 40 for 10 min.",
+   "source": {
+    "kind": "Quest",
+    "text": "Quest",
+    "link": {
+     "type": "quest",
+     "id": 4806,
+     "name": "Frostmaul E'ko"
+    },
+    "where": null
+   },
+   "mats": [],
+   "icon": "inv_misc_monsterscales_07"
+  },
+  {
+   "id": 6048,
+   "name": "Shadow Protection Potion",
+   "quality": 1,
+   "req": 17,
+   "group": "prot",
+   "line": "Shadow protection",
+   "effect": "Absorbs 675 to 1125 shadow damage. Lasts 2 min.",
+   "source": {
+    "kind": "Crafted",
+    "text": "Alchemy",
+    "link": {
+     "type": "spell",
+     "id": 7256,
+     "name": "Shadow Protection Potion"
+    },
+    "where": null
+   },
+   "mats": [
+    {
+     "id": 3369,
+     "name": "Grave Moss",
+     "count": 1
+    },
+    {
+     "id": 3356,
+     "name": "Kingsblood",
+     "count": 1
+    },
+    {
+     "id": 3372,
+     "name": "Leaded Vial",
+     "count": 1
+    }
+   ],
+   "icon": "inv_potion_44"
+  },
+  {
+   "id": 13459,
+   "name": "Greater Shadow Protection Potion",
+   "quality": 1,
+   "req": 48,
+   "group": "prot",
+   "line": "Shadow protection",
+   "effect": "Absorbs 1950 to 3250 shadow damage. Lasts 2 min.",
+   "source": {
+    "kind": "Crafted",
+    "text": "Alchemy",
+    "link": {
+     "type": "spell",
+     "id": 17578,
+     "name": "Greater Shadow Protection Potion"
+    },
+    "where": null
+   },
+   "mats": [
+    {
+     "id": 3824,
+     "name": "Shadow Oil",
+     "count": 1
+    },
+    {
+     "id": 13463,
+     "name": "Dreamfoil",
+     "count": 1
+    },
+    {
+     "id": 8925,
+     "name": "Crystal Vial",
+     "count": 1
+    }
+   ],
+   "icon": "inv_potion_23"
+  },
+  {
+   "id": 12450,
+   "name": "Juju Flurry",
+   "quality": 1,
+   "req": null,
+   "group": "quest",
+   "line": "Winterspring",
+   "effect": "Increases the target's attack speed by 3% for 20 sec.",
+   "source": {
+    "kind": "Quest",
+    "text": "Quest",
+    "link": {
+     "type": "quest",
+     "id": 4801,
+     "name": "Frostsaber E'ko"
+    },
+    "where": null
+   },
+   "mats": [],
+   "icon": "inv_misc_monsterscales_17"
+  },
+  {
+   "id": 6050,
+   "name": "Frost Protection Potion",
+   "quality": 1,
+   "req": 28,
+   "group": "prot",
+   "line": "Frost protection",
+   "effect": "Absorbs 1350 to 2250 frost damage. Lasts 2 min.",
+   "source": {
+    "kind": "Crafted",
+    "text": "Alchemy",
+    "link": {
+     "type": "spell",
+     "id": 7258,
+     "name": "Frost Protection Potion"
+    },
+    "where": null
+   },
+   "mats": [
+    {
+     "id": 3819,
+     "name": "Wintersbite",
+     "count": 1
+    },
+    {
+     "id": 3821,
+     "name": "Goldthorn",
+     "count": 1
+    },
+    {
+     "id": 3372,
+     "name": "Leaded Vial",
+     "count": 1
+    }
+   ],
+   "icon": "inv_potion_13"
+  },
+  {
+   "id": 13456,
+   "name": "Greater Frost Protection Potion",
+   "quality": 1,
+   "req": 48,
+   "group": "prot",
+   "line": "Frost protection",
+   "effect": "Absorbs 1950 to 3250 frost damage. Lasts 2 min.",
+   "source": {
+    "kind": "Crafted",
+    "text": "Alchemy",
+    "link": {
+     "type": "spell",
+     "id": 17575,
+     "name": "Greater Frost Protection Potion"
+    },
+    "where": null
+   },
+   "mats": [
+    {
+     "id": 7070,
+     "name": "Elemental Water",
+     "count": 1
+    },
+    {
+     "id": 13463,
+     "name": "Dreamfoil",
+     "count": 1
+    },
+    {
+     "id": 8925,
+     "name": "Crystal Vial",
+     "count": 1
+    }
+   ],
+   "icon": "inv_potion_20"
+  },
+  {
+   "id": 12459,
+   "name": "Juju Escape",
+   "quality": 1,
+   "req": null,
+   "group": "quest",
+   "line": "Winterspring",
+   "effect": "Increases your chance to dodge by 5% for 10 sec.",
+   "source": {
+    "kind": "Quest",
+    "text": "Quest",
+    "link": {
+     "type": "quest",
+     "id": 4805,
+     "name": "Ice Thistle E'ko"
+    },
+    "where": null
+   },
+   "mats": [],
+   "icon": "inv_misc_monsterscales_17"
+  },
+  {
+   "id": 6052,
+   "name": "Nature Protection Potion",
+   "quality": 1,
+   "req": 28,
+   "group": "prot",
+   "line": "Nature protection",
+   "effect": "Absorbs 1350 to 2250 nature damage. Lasts 2 min.",
+   "source": {
+    "kind": "Crafted",
+    "text": "Alchemy",
+    "link": {
+     "type": "spell",
+     "id": 7259,
+     "name": "Nature Protection Potion"
+    },
+    "where": null
+   },
+   "mats": [
+    {
+     "id": 3357,
+     "name": "Liferoot",
+     "count": 1
+    },
+    {
+     "id": 3820,
+     "name": "Stranglekelp",
+     "count": 1
+    },
+    {
+     "id": 3372,
+     "name": "Leaded Vial",
+     "count": 1
+    }
+   ],
+   "icon": "inv_potion_06"
+  },
+  {
+   "id": 13458,
+   "name": "Greater Nature Protection Potion",
+   "quality": 1,
+   "req": 48,
+   "group": "prot",
+   "line": "Nature protection",
+   "effect": "Absorbs 1950 to 3250 nature damage. Lasts 2 min.",
+   "source": {
+    "kind": "Crafted",
+    "text": "Alchemy",
+    "link": {
+     "type": "spell",
+     "id": 17576,
+     "name": "Greater Nature Protection Potion"
+    },
+    "where": null
+   },
+   "mats": [
+    {
+     "id": 7067,
+     "name": "Elemental Earth",
+     "count": 1
+    },
+    {
+     "id": 13463,
+     "name": "Dreamfoil",
+     "count": 1
+    },
+    {
+     "id": 8925,
+     "name": "Crystal Vial",
+     "count": 1
+    }
+   ],
+   "icon": "inv_potion_22"
+  },
+  {
+   "id": 12455,
+   "name": "Juju Ember",
+   "quality": 1,
+   "req": null,
+   "group": "quest",
+   "line": "Winterspring",
+   "effect": "Increases Fire resistance by 15 for 10 min.",
+   "source": {
+    "kind": "Quest",
+    "text": "Quest",
+    "link": {
+     "type": "quest",
+     "id": 4803,
+     "name": "Shardtooth E'ko"
+    },
+    "where": null
+   },
+   "mats": [],
+   "icon": "inv_misc_monsterscales_15"
+  },
+  {
+   "id": 13461,
+   "name": "Greater Arcane Protection Potion",
+   "quality": 1,
+   "req": 48,
+   "group": "prot",
+   "line": "Arcane protection",
+   "effect": "Absorbs 1950 to 3250 arcane damage. Lasts 2 min.",
+   "source": {
+    "kind": "Crafted",
+    "text": "Alchemy",
+    "link": {
+     "type": "spell",
+     "id": 17577,
+     "name": "Greater Arcane Protection Potion"
+    },
+    "where": null
+   },
+   "mats": [
+    {
+     "id": 11176,
+     "name": "Dream Dust",
+     "count": 1
+    },
+    {
+     "id": 13463,
+     "name": "Dreamfoil",
+     "count": 1
+    },
+    {
+     "id": 8925,
+     "name": "Crystal Vial",
+     "count": 1
+    }
+   ],
+   "icon": "inv_potion_83"
+  },
+  {
+   "id": 18269,
+   "name": "Gordok Green Grog",
+   "quality": 2,
+   "req": null,
+   "group": "liquor",
+   "line": "Liquor",
+   "effect": "Increases Stamina by 10 for 15 min and gets you drunk to boot. Green means it's good!",
+   "source": {
+    "kind": "Quest",
+    "text": "Quest",
+    "link": {
+     "type": "quest",
+     "id": 5528,
+     "name": "The Gordok Taste Test"
+    },
+    "where": null
+   },
+   "mats": [],
+   "icon": "inv_drink_03"
+  },
+  {
+   "id": 18284,
+   "name": "Kreeg's Stout Beatdown",
+   "quality": 2,
+   "req": null,
+   "group": "liquor",
+   "line": "Liquor",
+   "effect": "Increases Spirit by 25, but decreases Intelligence by 5 for 15 min. Smoooooth.",
+   "source": {
+    "kind": "Quest",
+    "text": "Quest",
+    "link": {
+     "type": "quest",
+     "id": 5528,
+     "name": "The Gordok Taste Test"
+    },
+    "where": null
+   },
+   "mats": [],
+   "icon": "inv_drink_05"
+  },
+  {
+   "id": 17048,
+   "name": "Rumsey Rum",
+   "quality": 1,
+   "req": null,
+   "group": "liquor",
+   "line": "Liquor",
+   "effect": "Increases Stamina by 10 for 15 min and gets you drunk to boot!",
+   "source": {
+    "kind": "Quest",
+    "text": "Quest",
+    "link": {
+     "type": "quest",
+     "id": 580,
+     "name": "Whiskey Slim's Lost Grog"
+    },
+    "where": null
+   },
+   "mats": [],
+   "icon": "inv_drink_03"
+  },
+  {
+   "id": 21151,
+   "name": "Rumsey Rum Black Label",
+   "quality": 1,
+   "req": null,
+   "group": "liquor",
+   "line": "Liquor",
+   "effect": "Increases Stamina by 15 for 15 min and gets you drunk to boot!",
+   "source": {
+    "kind": "Fished",
+    "text": "Fished",
+    "link": null,
+    "where": null
+   },
+   "mats": [],
+   "icon": "inv_drink_04"
+  },
+  {
+   "id": 21114,
+   "name": "Rumsey Rum Dark",
+   "quality": 1,
+   "req": null,
+   "group": "liquor",
+   "line": "Liquor",
+   "effect": "Increases Stamina by 10 for 15 min and gets you drunk to boot!",
+   "source": {
+    "kind": "Fished",
+    "text": "Fished",
+    "link": null,
+    "where": null
+   },
+   "mats": [],
+   "icon": "inv_drink_04"
+  },
+  {
+   "id": 20709,
+   "name": "Rumsey Rum Light",
+   "quality": 1,
+   "req": null,
+   "group": "liquor",
+   "line": "Liquor",
+   "effect": "Increases Stamina by 5 for 15 min and gets you drunk to boot!",
+   "source": {
+    "kind": "Quest",
+    "text": "Quest",
+    "link": null,
+    "where": null
+   },
+   "mats": [],
+   "icon": "inv_drink_08"
+  },
+  {
+   "id": 12457,
+   "name": "Juju Chill",
+   "quality": 1,
+   "req": null,
+   "group": "quest",
+   "line": "Winterspring",
+   "effect": "Increase Frost resistance by 15 for 10 min.",
+   "source": {
+    "kind": "Quest",
+    "text": "Quest",
+    "link": {
+     "type": "quest",
+     "id": 4804,
+     "name": "Chillwind E'ko"
+    },
+    "where": null
+   },
+   "mats": [],
+   "icon": "inv_misc_monsterscales_09"
+  },
+  {
    "id": 5512,
    "name": "Minor Healthstone",
    "quality": 1,
@@ -1794,254 +2346,6 @@
    "icon": "spell_shadow_sealofkings"
   },
   {
-   "id": 12460,
-   "name": "Juju Might",
-   "quality": 1,
-   "req": null,
-   "group": "quest",
-   "line": "Winterspring",
-   "effect": "Increases attack power by 40 for 10 min.",
-   "source": {
-    "kind": "Quest",
-    "text": "Quest",
-    "link": {
-     "type": "quest",
-     "id": 4806,
-     "name": "Frostmaul E'ko"
-    },
-    "where": null
-   },
-   "mats": [],
-   "icon": "inv_misc_monsterscales_07"
-  },
-  {
-   "id": 12450,
-   "name": "Juju Flurry",
-   "quality": 1,
-   "req": null,
-   "group": "quest",
-   "line": "Winterspring",
-   "effect": "Increases the target's attack speed by 3% for 20 sec.",
-   "source": {
-    "kind": "Quest",
-    "text": "Quest",
-    "link": {
-     "type": "quest",
-     "id": 4801,
-     "name": "Frostsaber E'ko"
-    },
-    "where": null
-   },
-   "mats": [],
-   "icon": "inv_misc_monsterscales_17"
-  },
-  {
-   "id": 247239,
-   "name": "Lesser Discolored Healing Potion",
-   "quality": 1,
-   "req": 3,
-   "group": "potion",
-   "line": "Health now, damage after",
-   "effect": "Restores 300 to 340 health instantly; however you also suffer 75% of that amount over time. The symptoms of this effect can manifest as either a 6 sec poison or a 12 sec disease.",
-   "source": {
-    "kind": "Crafted",
-    "text": "Alchemy",
-    "link": {
-     "type": "spell",
-     "id": 1244645,
-     "name": "Lesser Discolored Healing Potion"
-    },
-    "where": null
-   },
-   "mats": [
-    {
-     "id": 3371,
-     "name": "Empty Vial",
-     "count": 1
-    },
-    {
-     "id": 2450,
-     "name": "Briarthorn",
-     "count": 1
-    },
-    {
-     "id": 730,
-     "name": "Murloc Eye",
-     "count": 1
-    }
-   ],
-   "icon": "inv_potion_36"
-  },
-  {
-   "id": 4596,
-   "name": "Minor Discolored Healing Potion",
-   "quality": 1,
-   "req": 5,
-   "group": "potion",
-   "line": "Health now, damage after",
-   "effect": "Restores 150 to 170 health instantly; however you also suffer 75% of that amount over time. The symptoms of this effect can manifest as either a 6 sec poison or a 12 sec disease.",
-   "source": {
-    "kind": "Crafted",
-    "text": "Alchemy",
-    "link": {
-     "type": "spell",
-     "id": 4508,
-     "name": "Minor Discolored Healing Potion"
-    },
-    "where": null
-   },
-   "mats": [
-    {
-     "id": 3371,
-     "name": "Empty Vial",
-     "count": 1
-    },
-    {
-     "id": 2447,
-     "name": "Peacebloom",
-     "count": 1
-    },
-    {
-     "id": 730,
-     "name": "Murloc Eye",
-     "count": 1
-    }
-   ],
-   "icon": "inv_potion_35"
-  },
-  {
-   "id": 247240,
-   "name": "Discolored Healing Potion",
-   "quality": 1,
-   "req": 12,
-   "group": "potion",
-   "line": "Health now, damage after",
-   "effect": "Restores 600 to 680 health instantly; however you also suffer 75% of that amount over time. The symptoms of this effect can manifest as either a 6 sec poison or a 12 sec disease.",
-   "source": {
-    "kind": "Crafted",
-    "text": "Alchemy",
-    "link": {
-     "type": "spell",
-     "id": 1244646,
-     "name": "Discolored Healing Potion"
-    },
-    "where": null
-   },
-   "mats": [
-    {
-     "id": 3372,
-     "name": "Leaded Vial",
-     "count": 1
-    },
-    {
-     "id": 2453,
-     "name": "Bruiseweed",
-     "count": 1
-    },
-    {
-     "id": 730,
-     "name": "Murloc Eye",
-     "count": 1
-    }
-   ],
-   "icon": "inv_potion_37"
-  },
-  {
-   "id": 247241,
-   "name": "Greater Discolored Healing Potion",
-   "quality": 1,
-   "req": 21,
-   "group": "potion",
-   "line": "Health now, damage after",
-   "effect": "Restores 975 to 1105 health instantly; however you also suffer 75% of that amount over time. The symptoms of this effect can manifest as either a 6 sec poison or a 12 sec disease.",
-   "source": {
-    "kind": "Crafted",
-    "text": "Alchemy",
-    "link": {
-     "type": "spell",
-     "id": 1244647,
-     "name": "Greater Discolored Healing Potion"
-    },
-    "where": null
-   },
-   "mats": [
-    {
-     "id": 3372,
-     "name": "Leaded Vial",
-     "count": 1
-    },
-    {
-     "id": 3356,
-     "name": "Kingsblood",
-     "count": 1
-    },
-    {
-     "id": 730,
-     "name": "Murloc Eye",
-     "count": 1
-    }
-   ],
-   "icon": "inv_potion_38"
-  },
-  {
-   "id": 247242,
-   "name": "Superior Discolored Healing Potion",
-   "quality": 1,
-   "req": 35,
-   "group": "potion",
-   "line": "Health now, damage after",
-   "effect": "Restores 1500 to 1700 health instantly; however you also suffer 75% of that amount over time. The symptoms of this effect can manifest as either a 6 sec poison or a 12 sec disease.",
-   "source": {
-    "kind": "Crafted",
-    "text": "Alchemy",
-    "link": {
-     "type": "spell",
-     "id": 1244648,
-     "name": "Superior Discolored Healing Potion"
-    },
-    "where": null
-   },
-   "mats": [
-    {
-     "id": 8925,
-     "name": "Crystal Vial",
-     "count": 1
-    },
-    {
-     "id": 8838,
-     "name": "Sungrass",
-     "count": 1
-    },
-    {
-     "id": 730,
-     "name": "Murloc Eye",
-     "count": 1
-    }
-   ],
-   "icon": "inv_potion_39"
-  },
-  {
-   "id": 12459,
-   "name": "Juju Escape",
-   "quality": 1,
-   "req": null,
-   "group": "quest",
-   "line": "Winterspring",
-   "effect": "Increases your chance to dodge by 5% for 10 sec.",
-   "source": {
-    "kind": "Quest",
-    "text": "Quest",
-    "link": {
-     "type": "quest",
-     "id": 4805,
-     "name": "Ice Thistle E'ko"
-    },
-    "where": null
-   },
-   "mats": [],
-   "icon": "inv_misc_monsterscales_17"
-  },
-  {
    "id": 250954,
    "name": "Potion of Elemental Purging",
    "quality": 1,
@@ -2096,27 +2400,6 @@
    "icon": "inv_potion_26"
   },
   {
-   "id": 12455,
-   "name": "Juju Ember",
-   "quality": 1,
-   "req": null,
-   "group": "quest",
-   "line": "Winterspring",
-   "effect": "Increases Fire resistance by 15 for 10 min.",
-   "source": {
-    "kind": "Quest",
-    "text": "Quest",
-    "link": {
-     "type": "quest",
-     "id": 4803,
-     "name": "Shardtooth E'ko"
-    },
-    "where": null
-   },
-   "mats": [],
-   "icon": "inv_misc_monsterscales_15"
-  },
-  {
    "id": 6373,
    "name": "Elixir of Fire Power",
    "quality": 1,
@@ -2152,27 +2435,6 @@
     }
    ],
    "icon": "inv_potion_55"
-  },
-  {
-   "id": 12457,
-   "name": "Juju Chill",
-   "quality": 1,
-   "req": null,
-   "group": "quest",
-   "line": "Winterspring",
-   "effect": "Increase Frost resistance by 15 for 10 min.",
-   "source": {
-    "kind": "Quest",
-    "text": "Quest",
-    "link": {
-     "type": "quest",
-     "id": 4804,
-     "name": "Chillwind E'ko"
-    },
-    "where": null
-   },
-   "mats": [],
-   "icon": "inv_misc_monsterscales_09"
   },
   {
    "id": 9264,
@@ -3294,6 +3556,218 @@
    "icon": "inv_potion_168"
   },
   {
+   "id": 13928,
+   "name": "Grilled Squid",
+   "quality": 1,
+   "req": 35,
+   "group": "food",
+   "line": "Critical strike",
+   "effect": "1% Critical Strike chance for 15 min",
+   "source": {
+    "kind": "Crafted",
+    "text": "Cooking",
+    "link": {
+     "type": "spell",
+     "id": 18240,
+     "name": "Grilled Squid"
+    },
+    "where": null
+   },
+   "mats": [
+    {
+     "id": 13755,
+     "name": "Raw Winter Squid",
+     "count": 1
+    },
+    {
+     "id": 3713,
+     "name": "Soothing Spices",
+     "count": 1
+    }
+   ],
+   "icon": "inv_misc_fish_13"
+  },
+  {
+   "id": 13929,
+   "name": "Hot Smoked Bass",
+   "quality": 1,
+   "req": 35,
+   "group": "food",
+   "line": "Critical strike",
+   "effect": "1% Critical Strike chance for 15 min",
+   "source": {
+    "kind": "Crafted",
+    "text": "Cooking",
+    "link": {
+     "type": "spell",
+     "id": 18242,
+     "name": "Hot Smoked Bass"
+    },
+    "where": null
+   },
+   "mats": [
+    {
+     "id": 13756,
+     "name": "Raw Summer Bass",
+     "count": 1
+    },
+    {
+     "id": 2692,
+     "name": "Hot Spices",
+     "count": 2
+    }
+   ],
+   "icon": "inv_misc_fish_03"
+  },
+  {
+   "id": 13452,
+   "name": "Elixir of the Mongoose",
+   "quality": 1,
+   "req": 46,
+   "group": "elixir",
+   "line": "Critical strike",
+   "effect": "Increases Agility by 25 and chance to get a critical hit by 2%. Lasts for 30 min.",
+   "source": {
+    "kind": "Crafted",
+    "text": "Alchemy",
+    "link": {
+     "type": "spell",
+     "id": 17571,
+     "name": "Elixir of the Mongoose"
+    },
+    "where": null
+   },
+   "mats": [
+    {
+     "id": 13465,
+     "name": "Mountain Silversage",
+     "count": 2
+    },
+    {
+     "id": 13466,
+     "name": "Plaguebloom",
+     "count": 2
+    },
+    {
+     "id": 8925,
+     "name": "Crystal Vial",
+     "count": 1
+    }
+   ],
+   "icon": "inv_potion_32"
+  },
+  {
+   "id": 250338,
+   "name": "Elixir of Sages",
+   "quality": 1,
+   "req": 55,
+   "group": "elixir",
+   "line": "Critical strike",
+   "effect": "Drink to increase your Spirit by 25 and chance to critically hit by 2%. Lasts for 30 min.",
+   "source": {
+    "kind": "Crafted",
+    "text": "Alchemy",
+    "link": {
+     "type": "spell",
+     "id": 1250787,
+     "name": "Elixir of Sages"
+    },
+    "where": null
+   },
+   "mats": [
+    {
+     "id": 13463,
+     "name": "Dreamfoil",
+     "count": 4
+    },
+    {
+     "id": 13464,
+     "name": "Golden Sansam",
+     "count": 2
+    },
+    {
+     "id": 18256,
+     "name": "Imbued Vial",
+     "count": 1
+    }
+   ],
+   "icon": "inv_potion_165"
+  },
+  {
+   "id": 250337,
+   "name": "Elixir of the Owl",
+   "quality": 1,
+   "req": 55,
+   "group": "elixir",
+   "line": "Critical strike",
+   "effect": "Drink to increase your Intellect by 25 and chance to critically hit by 2%. Lasts for 30 min.",
+   "source": {
+    "kind": "Crafted",
+    "text": "Alchemy",
+    "link": {
+     "type": "spell",
+     "id": 1250786,
+     "name": "Elixir of the Owl"
+    },
+    "where": null
+   },
+   "mats": [
+    {
+     "id": 13463,
+     "name": "Dreamfoil",
+     "count": 4
+    },
+    {
+     "id": 13465,
+     "name": "Mountain Silversage",
+     "count": 2
+    },
+    {
+     "id": 18256,
+     "name": "Imbued Vial",
+     "count": 1
+    }
+   ],
+   "icon": "inv_potion_164"
+  },
+  {
+   "id": 250348,
+   "name": "Elixir of the Whale",
+   "quality": 1,
+   "req": 55,
+   "group": "elixir",
+   "line": "Critical strike",
+   "effect": "Drink to increase your Spirit by 25 and chance to critically hit by 2%. Lasts for 30 min.",
+   "source": {
+    "kind": "Crafted",
+    "text": "Alchemy",
+    "link": {
+     "type": "spell",
+     "id": 1250797,
+     "name": "Elixir of the Whale"
+    },
+    "where": null
+   },
+   "mats": [
+    {
+     "id": 13463,
+     "name": "Dreamfoil",
+     "count": 3
+    },
+    {
+     "id": 8846,
+     "name": "Gromsblood",
+     "count": 1
+    },
+    {
+     "id": 8925,
+     "name": "Crystal Vial",
+     "count": 1
+    }
+   ],
+   "icon": "inv_potion_163"
+  },
+  {
    "id": 2682,
    "name": "Cooked Crab Claw",
    "quality": 1,
@@ -3899,43 +4373,6 @@
    "icon": "inv_potion_10"
   },
   {
-   "id": 13447,
-   "name": "Elixir of the Sages",
-   "quality": 1,
-   "req": 38,
-   "group": "elixir",
-   "line": "Intellect",
-   "effect": "Increases Intellect and Spirit by 18 for 60 min.",
-   "source": {
-    "kind": "Crafted",
-    "text": "Alchemy",
-    "link": {
-     "type": "spell",
-     "id": 17555,
-     "name": "Elixir of the Sages"
-    },
-    "where": null
-   },
-   "mats": [
-    {
-     "id": 13463,
-     "name": "Dreamfoil",
-     "count": 1
-    },
-    {
-     "id": 13466,
-     "name": "Plaguebloom",
-     "count": 2
-    },
-    {
-     "id": 8925,
-     "name": "Crystal Vial",
-     "count": 1
-    }
-   ],
-   "icon": "inv_potion_29"
-  },
-  {
    "id": 250354,
    "name": "Elixir of Intellect",
    "quality": 1,
@@ -4079,43 +4516,6 @@
    },
    "mats": [],
    "icon": "inv_scroll_01"
-  },
-  {
-   "id": 250337,
-   "name": "Elixir of the Owl",
-   "quality": 1,
-   "req": 55,
-   "group": "elixir",
-   "line": "Intellect",
-   "effect": "Drink to increase your Intellect by 25 and chance to critically hit by 2%. Lasts for 30 min.",
-   "source": {
-    "kind": "Crafted",
-    "text": "Alchemy",
-    "link": {
-     "type": "spell",
-     "id": 1250786,
-     "name": "Elixir of the Owl"
-    },
-    "where": null
-   },
-   "mats": [
-    {
-     "id": 13463,
-     "name": "Dreamfoil",
-     "count": 4
-    },
-    {
-     "id": 13465,
-     "name": "Mountain Silversage",
-     "count": 2
-    },
-    {
-     "id": 18256,
-     "name": "Imbued Vial",
-     "count": 1
-    }
-   ],
-   "icon": "inv_potion_164"
   },
   {
    "id": 11563,
@@ -4287,70 +4687,144 @@
    "icon": "inv_potion_116"
   },
   {
-   "id": 250338,
-   "name": "Elixir of Sages",
+   "id": 3382,
+   "name": "Minor Troll's Blood Elixir",
    "quality": 1,
-   "req": 55,
+   "req": 1,
    "group": "elixir",
-   "line": "Spirit",
-   "effect": "Drink to increase your Spirit by 25 and chance to critically hit by 2%. Lasts for 30 min.",
+   "line": "Health regeneration",
+   "effect": "Regenerate 2 health every 5 sec for 60 min.",
    "source": {
     "kind": "Crafted",
     "text": "Alchemy",
     "link": {
      "type": "spell",
-     "id": 1250787,
-     "name": "Elixir of Sages"
+     "id": 3170,
+     "name": "Minor Troll's Blood Elixir"
     },
     "where": null
    },
    "mats": [
     {
-     "id": 13463,
-     "name": "Dreamfoil",
-     "count": 4
+     "id": 2447,
+     "name": "Peacebloom",
+     "count": 1
     },
     {
-     "id": 13464,
-     "name": "Golden Sansam",
+     "id": 2449,
+     "name": "Earthroot",
      "count": 2
     },
     {
-     "id": 18256,
-     "name": "Imbued Vial",
+     "id": 3371,
+     "name": "Empty Vial",
      "count": 1
     }
    ],
-   "icon": "inv_potion_165"
+   "icon": "inv_potion_78"
   },
   {
-   "id": 250348,
-   "name": "Elixir of the Whale",
+   "id": 3388,
+   "name": "Lesser Troll's Blood Elixir",
    "quality": 1,
-   "req": 55,
+   "req": 15,
    "group": "elixir",
-   "line": "Spirit",
-   "effect": "Drink to increase your Spirit by 25 and chance to critically hit by 2%. Lasts for 30 min.",
+   "line": "Health regeneration",
+   "effect": "Regenerate 6 health every 5 sec for 60 min.",
    "source": {
     "kind": "Crafted",
     "text": "Alchemy",
     "link": {
      "type": "spell",
-     "id": 1250797,
-     "name": "Elixir of the Whale"
+     "id": 3176,
+     "name": "Lesser Troll's Blood Elixir"
     },
     "where": null
    },
    "mats": [
     {
-     "id": 13463,
-     "name": "Dreamfoil",
-     "count": 3
+     "id": 2453,
+     "name": "Bruiseweed",
+     "count": 2
     },
+    {
+     "id": 2450,
+     "name": "Briarthorn",
+     "count": 2
+    },
+    {
+     "id": 3372,
+     "name": "Leaded Vial",
+     "count": 1
+    }
+   ],
+   "icon": "inv_potion_79"
+  },
+  {
+   "id": 3826,
+   "name": "Troll's Blood Elixir",
+   "quality": 1,
+   "req": 26,
+   "group": "elixir",
+   "line": "Health regeneration",
+   "effect": "Regenerate 12 health every 5 sec for 60 min.",
+   "source": {
+    "kind": "Crafted",
+    "text": "Alchemy",
+    "link": {
+     "type": "spell",
+     "id": 3451,
+     "name": "Troll's Blood Elixir"
+    },
+    "where": null
+   },
+   "mats": [
+    {
+     "id": 3357,
+     "name": "Liferoot",
+     "count": 1
+    },
+    {
+     "id": 2453,
+     "name": "Bruiseweed",
+     "count": 1
+    },
+    {
+     "id": 3372,
+     "name": "Leaded Vial",
+     "count": 1
+    }
+   ],
+   "icon": "inv_potion_80"
+  },
+  {
+   "id": 20004,
+   "name": "Major Troll's Blood Elixir",
+   "quality": 1,
+   "req": 53,
+   "group": "elixir",
+   "line": "Health regeneration",
+   "effect": "Regenerate 20 health every 5 sec for 60 min.",
+   "source": {
+    "kind": "Crafted",
+    "text": "Alchemy",
+    "link": {
+     "type": "spell",
+     "id": 24368,
+     "name": "Major Troll's Blood Elixir"
+    },
+    "where": null
+   },
+   "mats": [
     {
      "id": 8846,
      "name": "Gromsblood",
      "count": 1
+    },
+    {
+     "id": 13466,
+     "name": "Plaguebloom",
+     "count": 2
     },
     {
      "id": 8925,
@@ -4358,7 +4832,792 @@
      "count": 1
     }
    ],
-   "icon": "inv_potion_163"
+   "icon": "inv_potion_82"
+  },
+  {
+   "id": 5525,
+   "name": "Boiled Clams",
+   "quality": 1,
+   "req": 1,
+   "group": "food",
+   "line": "Stamina",
+   "effect": "1 Stamina for 15 min",
+   "source": {
+    "kind": "Crafted",
+    "text": "Cooking",
+    "link": {
+     "type": "spell",
+     "id": 6499,
+     "name": "Boiled Clams"
+    },
+    "where": null
+   },
+   "mats": [
+    {
+     "id": 5503,
+     "name": "Clam Meat",
+     "count": 1
+    },
+    {
+     "id": 159,
+     "name": "Refreshing Spring Water",
+     "count": 1
+    }
+   ],
+   "icon": "inv_misc_shell_02"
+  },
+  {
+   "id": 6888,
+   "name": "Herb Baked Egg",
+   "quality": 1,
+   "req": 1,
+   "group": "food",
+   "line": "Stamina",
+   "effect": "1 Stamina for 15 min",
+   "source": {
+    "kind": "Crafted",
+    "text": "Cooking",
+    "link": {
+     "type": "spell",
+     "id": 8604,
+     "name": "Herb Baked Egg"
+    },
+    "where": null
+   },
+   "mats": [
+    {
+     "id": 6889,
+     "name": "Small Egg",
+     "count": 1
+    },
+    {
+     "id": 2678,
+     "name": "Mild Spices",
+     "count": 1
+    }
+   ],
+   "icon": "inv_egg_03"
+  },
+  {
+   "id": 5472,
+   "name": "Kaldorei Spider Kabob",
+   "quality": 1,
+   "req": 1,
+   "group": "food",
+   "line": "Stamina",
+   "effect": "1 Stamina for 15 min",
+   "source": {
+    "kind": "Crafted",
+    "text": "Cooking",
+    "link": {
+     "type": "spell",
+     "id": 6412,
+     "name": "Kaldorei Spider Kabob"
+    },
+    "where": null
+   },
+   "mats": [
+    {
+     "id": 5465,
+     "name": "Small Spider Leg",
+     "count": 1
+    }
+   ],
+   "icon": "inv_misc_food_68"
+  },
+  {
+   "id": 3663,
+   "name": "Murloc Fin Soup",
+   "quality": 1,
+   "req": 1,
+   "group": "food",
+   "line": "Stamina",
+   "effect": "3 Stamina for 15 min",
+   "source": {
+    "kind": "Crafted",
+    "text": "Cooking",
+    "link": {
+     "type": "spell",
+     "id": 3372,
+     "name": "Murloc Fin Soup"
+    },
+    "where": null
+   },
+   "mats": [
+    {
+     "id": 1468,
+     "name": "Murloc Fin",
+     "count": 2
+    },
+    {
+     "id": 2692,
+     "name": "Hot Spices",
+     "count": 1
+    }
+   ],
+   "icon": "inv_misc_bowl_01"
+  },
+  {
+   "id": 5474,
+   "name": "Roasted Kodo Meat",
+   "quality": 1,
+   "req": 1,
+   "group": "food",
+   "line": "Stamina",
+   "effect": "1 Stamina for 15 min",
+   "source": {
+    "kind": "Crafted",
+    "text": "Cooking",
+    "link": {
+     "type": "spell",
+     "id": 6414,
+     "name": "Roasted Kodo Meat"
+    },
+    "where": null
+   },
+   "mats": [
+    {
+     "id": 5467,
+     "name": "Kodo Meat",
+     "count": 1
+    },
+    {
+     "id": 2678,
+     "name": "Mild Spices",
+     "count": 1
+    }
+   ],
+   "icon": "inv_misc_food_60"
+  },
+  {
+   "id": 250080,
+   "name": "Breakfast Omelette",
+   "quality": 1,
+   "req": 5,
+   "group": "food",
+   "line": "Stamina",
+   "effect": "3 Stamina for 15 min",
+   "source": {
+    "kind": "Crafted",
+    "text": "Cooking",
+    "link": {
+     "type": "spell",
+     "id": 1250157,
+     "name": "Breakfast Omelette"
+    },
+    "where": null
+   },
+   "mats": [
+    {
+     "id": 6889,
+     "name": "Small Egg",
+     "count": 1
+    },
+    {
+     "id": 2678,
+     "name": "Mild Spices",
+     "count": 4
+    }
+   ],
+   "icon": "inv_misc_food_cooked_fishcake"
+  },
+  {
+   "id": 12213,
+   "name": "Carrion Surprise",
+   "quality": 1,
+   "req": 5,
+   "group": "food",
+   "line": "Stamina",
+   "effect": "3 Stamina for 15 min",
+   "source": {
+    "kind": "Crafted",
+    "text": "Cooking",
+    "link": {
+     "type": "spell",
+     "id": 15863,
+     "name": "Carrion Surprise"
+    },
+    "where": null
+   },
+   "mats": [
+    {
+     "id": 12037,
+     "name": "Mystery Meat",
+     "count": 1
+    },
+    {
+     "id": 2692,
+     "name": "Hot Spices",
+     "count": 1
+    }
+   ],
+   "icon": "inv_misc_food_49"
+  },
+  {
+   "id": 5526,
+   "name": "Clam Chowder",
+   "quality": 1,
+   "req": 5,
+   "group": "food",
+   "line": "Stamina",
+   "effect": "3 Stamina for 15 min",
+   "source": {
+    "kind": "Crafted",
+    "text": "Cooking",
+    "link": {
+     "type": "spell",
+     "id": 6501,
+     "name": "Clam Chowder"
+    },
+    "where": null
+   },
+   "mats": [
+    {
+     "id": 5503,
+     "name": "Clam Meat",
+     "count": 1
+    },
+    {
+     "id": 1179,
+     "name": "Ice Cold Milk",
+     "count": 1
+    },
+    {
+     "id": 2678,
+     "name": "Mild Spices",
+     "count": 1
+    }
+   ],
+   "icon": "inv_potion_01"
+  },
+  {
+   "id": 5479,
+   "name": "Crispy Lizard Tail",
+   "quality": 1,
+   "req": 5,
+   "group": "food",
+   "line": "Stamina",
+   "effect": "3 Stamina for 15 min",
+   "source": {
+    "kind": "Crafted",
+    "text": "Cooking",
+    "link": {
+     "type": "spell",
+     "id": 6418,
+     "name": "Crispy Lizard Tail"
+    },
+    "where": null
+   },
+   "mats": [
+    {
+     "id": 5470,
+     "name": "Thunder Lizard Tail",
+     "count": 1
+    },
+    {
+     "id": 2692,
+     "name": "Hot Spices",
+     "count": 1
+    }
+   ],
+   "icon": "inv_misc_food_17"
+  },
+  {
+   "id": 268912,
+   "name": "Expiring Crab Cake",
+   "quality": 1,
+   "req": 5,
+   "group": "food",
+   "line": "Stamina",
+   "effect": "3 Stamina for 15 min",
+   "source": {
+    "kind": "World drop",
+    "text": "World drop",
+    "link": null,
+    "where": null
+   },
+   "mats": [],
+   "icon": "inv_misc_food_08"
+  },
+  {
+   "id": 268913,
+   "name": "Expiring Crocolisk Steak",
+   "quality": 1,
+   "req": 5,
+   "group": "food",
+   "line": "Stamina",
+   "effect": "3 Stamina for 15 min",
+   "source": {
+    "kind": "World drop",
+    "text": "World drop",
+    "link": null,
+    "where": null
+   },
+   "mats": [],
+   "icon": "inv_misc_food_47"
+  },
+  {
+   "id": 263509,
+   "name": "Skywall Souffle",
+   "quality": 1,
+   "req": 5,
+   "group": "food",
+   "line": "Stamina",
+   "effect": "1 Stamina for 15 min",
+   "source": {
+    "kind": "Crafted",
+    "text": "Cooking",
+    "link": {
+     "type": "spell",
+     "id": 1270633,
+     "name": "Skywall Souffle"
+    },
+    "where": null
+   },
+   "mats": [
+    {
+     "id": 6889,
+     "name": "Small Egg",
+     "count": 1
+    },
+    {
+     "id": 2678,
+     "name": "Mild Spices",
+     "count": 1
+    }
+   ],
+   "icon": "inv_misc_food_cooked_fishcake"
+  },
+  {
+   "id": 3665,
+   "name": "Curiously Tasty Omelet",
+   "quality": 1,
+   "req": 15,
+   "group": "food",
+   "line": "Stamina",
+   "effect": "5 Stamina for 15 min",
+   "source": {
+    "kind": "Crafted",
+    "text": "Cooking",
+    "link": {
+     "type": "spell",
+     "id": 3376,
+     "name": "Curiously Tasty Omelet"
+    },
+    "where": null
+   },
+   "mats": [
+    {
+     "id": 3685,
+     "name": "Raptor Egg",
+     "count": 1
+    },
+    {
+     "id": 2692,
+     "name": "Hot Spices",
+     "count": 1
+    }
+   ],
+   "icon": "inv_egg_04"
+  },
+  {
+   "id": 5527,
+   "name": "Goblin Deviled Clams",
+   "quality": 1,
+   "req": 15,
+   "group": "food",
+   "line": "Stamina",
+   "effect": "5 Stamina for 15 min",
+   "source": {
+    "kind": "Crafted",
+    "text": "Cooking",
+    "link": {
+     "type": "spell",
+     "id": 6500,
+     "name": "Goblin Deviled Clams"
+    },
+    "where": null
+   },
+   "mats": [
+    {
+     "id": 5504,
+     "name": "Tangy Clam Meat",
+     "count": 1
+    },
+    {
+     "id": 2692,
+     "name": "Hot Spices",
+     "count": 1
+    }
+   ],
+   "icon": "inv_misc_shell_01"
+  },
+  {
+   "id": 3666,
+   "name": "Gooey Spider Cake",
+   "quality": 1,
+   "req": 15,
+   "group": "food",
+   "line": "Stamina",
+   "effect": "5 Stamina for 15 min",
+   "source": {
+    "kind": "Crafted",
+    "text": "Cooking",
+    "link": {
+     "type": "spell",
+     "id": 3377,
+     "name": "Gooey Spider Cake"
+    },
+    "where": null
+   },
+   "mats": [
+    {
+     "id": 2251,
+     "name": "Gooey Spider Leg",
+     "count": 2
+    },
+    {
+     "id": 2692,
+     "name": "Hot Spices",
+     "count": 1
+    }
+   ],
+   "icon": "inv_misc_food_10"
+  },
+  {
+   "id": 12214,
+   "name": "Mystery Stew",
+   "quality": 1,
+   "req": 15,
+   "group": "food",
+   "line": "Stamina",
+   "effect": "5 Stamina for 15 min",
+   "source": {
+    "kind": "Crafted",
+    "text": "Cooking",
+    "link": {
+     "type": "spell",
+     "id": 15865,
+     "name": "Mystery Stew"
+    },
+    "where": null
+   },
+   "mats": [
+    {
+     "id": 12037,
+     "name": "Mystery Meat",
+     "count": 1
+    },
+    {
+     "id": 2596,
+     "name": "Skin of Dwarven Stout",
+     "count": 1
+    }
+   ],
+   "icon": "inv_drink_19"
+  },
+  {
+   "id": 3729,
+   "name": "Soothing Turtle Bisque",
+   "quality": 1,
+   "req": 15,
+   "group": "food",
+   "line": "Stamina",
+   "effect": "5 Stamina for 15 min",
+   "source": {
+    "kind": "Crafted",
+    "text": "Cooking",
+    "link": {
+     "type": "spell",
+     "id": 3400,
+     "name": "Soothing Turtle Bisque"
+    },
+    "where": null
+   },
+   "mats": [
+    {
+     "id": 3712,
+     "name": "Turtle Meat",
+     "count": 1
+    },
+    {
+     "id": 3713,
+     "name": "Soothing Spices",
+     "count": 1
+    }
+   ],
+   "icon": "inv_misc_bowl_01"
+  },
+  {
+   "id": 6038,
+   "name": "Giant Clam Scorcho",
+   "quality": 1,
+   "req": 25,
+   "group": "food",
+   "line": "Stamina",
+   "effect": "10 Stamina for 15 min",
+   "source": {
+    "kind": "Crafted",
+    "text": "Cooking",
+    "link": {
+     "type": "spell",
+     "id": 7213,
+     "name": "Giant Clam Scorcho"
+    },
+    "where": null
+   },
+   "mats": [
+    {
+     "id": 4655,
+     "name": "Giant Clam Meat",
+     "count": 1
+    },
+    {
+     "id": 2692,
+     "name": "Hot Spices",
+     "count": 1
+    }
+   ],
+   "icon": "inv_ammo_firetar"
+  },
+  {
+   "id": 250078,
+   "name": "Giant Scrambled Eggs",
+   "quality": 1,
+   "req": 25,
+   "group": "food",
+   "line": "Stamina",
+   "effect": "10 Stamina for 15 min",
+   "source": {
+    "kind": "Crafted",
+    "text": "Cooking",
+    "link": {
+     "type": "spell",
+     "id": 1250155,
+     "name": "Giant Scrambled Eggs"
+    },
+    "where": null
+   },
+   "mats": [
+    {
+     "id": 12207,
+     "name": "Giant Egg",
+     "count": 2
+    },
+    {
+     "id": 2692,
+     "name": "Hot Spices",
+     "count": 4
+    }
+   ],
+   "icon": "inv_misc_bowl_01"
+  },
+  {
+   "id": 12215,
+   "name": "Heavy Kodo Stew",
+   "quality": 1,
+   "req": 25,
+   "group": "food",
+   "line": "Stamina",
+   "effect": "10 Stamina for 15 min",
+   "source": {
+    "kind": "Crafted",
+    "text": "Cooking",
+    "link": {
+     "type": "spell",
+     "id": 15910,
+     "name": "Heavy Kodo Stew"
+    },
+    "where": null
+   },
+   "mats": [
+    {
+     "id": 12204,
+     "name": "Heavy Kodo Meat",
+     "count": 2
+    },
+    {
+     "id": 3713,
+     "name": "Soothing Spices",
+     "count": 1
+    },
+    {
+     "id": 159,
+     "name": "Refreshing Spring Water",
+     "count": 1
+    }
+   ],
+   "icon": "inv_drink_19"
+  },
+  {
+   "id": 17222,
+   "name": "Spider Sausage",
+   "quality": 1,
+   "req": 35,
+   "group": "food",
+   "line": "Stamina",
+   "effect": "15 Stamina for 15 min",
+   "source": {
+    "kind": "Crafted",
+    "text": "Cooking",
+    "link": {
+     "type": "spell",
+     "id": 21175,
+     "name": "Spider Sausage"
+    },
+    "where": null
+   },
+   "mats": [
+    {
+     "id": 12205,
+     "name": "White Spider Meat",
+     "count": 2
+    }
+   ],
+   "icon": "inv_misc_food_66"
+  },
+  {
+   "id": 16766,
+   "name": "Undermine Clam Chowder",
+   "quality": 1,
+   "req": 35,
+   "group": "food",
+   "line": "Stamina",
+   "effect": "15 Stamina for 15 min",
+   "source": {
+    "kind": "Crafted",
+    "text": "Cooking",
+    "link": {
+     "type": "spell",
+     "id": 20626,
+     "name": "Undermine Clam Chowder"
+    },
+    "where": null
+   },
+   "mats": [
+    {
+     "id": 7974,
+     "name": "Zesty Clam Meat",
+     "count": 2
+    },
+    {
+     "id": 2692,
+     "name": "Hot Spices",
+     "count": 1
+    },
+    {
+     "id": 1179,
+     "name": "Ice Cold Milk",
+     "count": 1
+    }
+   ],
+   "icon": "inv_drink_17"
+  },
+  {
+   "id": 250081,
+   "name": "Clam Linguine",
+   "quality": 1,
+   "req": 45,
+   "group": "food",
+   "line": "Stamina",
+   "effect": "20 Stamina for 15 min",
+   "source": {
+    "kind": "Crafted",
+    "text": "Cooking",
+    "link": {
+     "type": "spell",
+     "id": 1250158,
+     "name": "Clam Linguine"
+    },
+    "where": null
+   },
+   "mats": [
+    {
+     "id": 7974,
+     "name": "Zesty Clam Meat",
+     "count": 3
+    },
+    {
+     "id": 3713,
+     "name": "Soothing Spices",
+     "count": 4
+    }
+   ],
+   "icon": "inv_misc_bowl_01"
+  },
+  {
+   "id": 21023,
+   "name": "Dirge's Kickin' Chimaerok Chops",
+   "quality": 1,
+   "req": 45,
+   "group": "food",
+   "line": "Stamina",
+   "effect": "25 Stamina for 15 min",
+   "source": {
+    "kind": "Crafted",
+    "text": "Cooking",
+    "link": {
+     "type": "spell",
+     "id": 25659,
+     "name": "Dirge's Kickin' Chimaerok Chops"
+    },
+    "where": null
+   },
+   "mats": [
+    {
+     "id": 2692,
+     "name": "Hot Spices",
+     "count": 1
+    },
+    {
+     "id": 9061,
+     "name": "Goblin Rocket Fuel",
+     "count": 1
+    },
+    {
+     "id": 8150,
+     "name": "Deeprock Salt",
+     "count": 1
+    },
+    {
+     "id": 21024,
+     "name": "Chimaerok Tenderloin",
+     "count": 1
+    }
+   ],
+   "icon": "inv_misc_food_65"
+  },
+  {
+   "id": 250068,
+   "name": "Savory Turtle Stew",
+   "quality": 1,
+   "req": 45,
+   "group": "food",
+   "line": "Stamina",
+   "effect": "20 Stamina for 15 min",
+   "source": {
+    "kind": "Crafted",
+    "text": "Cooking",
+    "link": {
+     "type": "spell",
+     "id": 1250145,
+     "name": "Savory Turtle Stew"
+    },
+    "where": null
+   },
+   "mats": [
+    {
+     "id": 3712,
+     "name": "Turtle Meat",
+     "count": 3
+    },
+    {
+     "id": 3713,
+     "name": "Soothing Spices",
+     "count": 3
+    }
+   ],
+   "icon": "inv_misc_food_cooked_braisedturtle"
   },
   {
    "id": 2458,

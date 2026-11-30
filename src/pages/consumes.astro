@@ -3,44 +3,90 @@
 // Fortitude). A buff with several items has a menu: the row shows the one picked, the strongest until you pick, with
 // where it comes from and what a crafted one is made from. scripts/consumes.ts drives the menus and keeps the picks.
 import Layout from '../layouts/Layout.astro';
-import { data, GROUPS, inSection, iconUrl, paint, type Consume } from '../data/consumes';
+import { data, GROUPS, inSection, iconUrl, paint, ZG, ZG_NOTE, type Consume } from '../data/consumes';
 import { wowhead } from '../data/gear';
 import { rich } from '../lib/rich';
 import '../styles/consumes.css';
 
 /** a card's buffs, items weakest first. Where only one of several buffs can be on you (or ready) at a time, MERGE puts
     them in one menu that keeps them apart as sections, `first` first: its strongest is the default. `of` lists the
-    buffs it takes; without it, it takes the whole card. `best` names the default where strongest means nothing (quest buffs) */
-type Merge = { line: string; first: string; of?: string[]; best?: number };
+    buffs it takes; without it, it takes the whole card. `best` names the default where strongest means nothing (quest buffs).
+    `label` names the menu's section that shares the menu's name (Elixirs, unless said) */
+const PROT = ['Fire protection', 'Shadow protection', 'Frost protection', 'Nature protection', 'Arcane protection'];
+type Merge = { line: string; first: string; of?: string[]; best?: number; label?: string };
 const MERGE: Partial<Record<string, Merge[]>> = {
   flask: [{ line: 'Flask', first: 'Spell damage' }],
-  potion: [{ line: 'Potion', first: 'Mana' }],
+  // one buff each, to set which it starts on: Mongoose, the one crit elixir in no other menu (a default in two would
+  // start the rows out of step), and Greater Intellect (+25) before the newer, weaker Elixir of Intellect
+  elixir: [{ line: 'Critical strike', first: 'Critical strike', of: ['Critical strike'], best: 13452 },   // Elixir of the Mongoose
+    { line: 'Intellect', first: 'Intellect', of: ['Intellect'], best: 9179 }],   // Elixir of Greater Intellect
+  // Black Label (+15 Stamina) over Kreeg's Stout Beatdown, whose +25 Spirit costs 5 Intellect
+  food: [{ line: 'Liquor', first: 'Liquor', of: ['Liquor'], best: 21151 }],   // Rumsey Rum Black Label
+  potion: [{ line: 'Spell damage', first: 'Spell damage', of: ['Spell damage', 'Against one kind of enemy'], label: 'All enemies' },
+    { line: 'Protection', first: 'Fire protection', of: PROT }],
   stone: [{ line: 'Healthstone, rune or plant', first: 'Healthstones' }],
   oil: [{ line: 'Weapon oil', first: 'Spell damage', of: ['Against one kind of enemy', 'Spell damage', 'Mana regeneration'] },
     { line: 'Weapon stone', first: 'Spellstone', of: ['Spellstone', 'Firestone'] }],
-  food: [{ line: 'Food', first: 'Spell damage' }],
   eng: [{ line: 'Grenade, bomb or dynamite', first: 'Grenade', of: ['Grenade', 'Bomb', 'Dynamite'], best: 15993 }],   // Thorium Grenade
-  quest: [{ line: 'Blasted Lands or Zanza', first: "Zul'Gurub", of: ['Blasted Lands', "Zul'Gurub"], best: 20079 }],   // Spirit of Zanza
+  quest: [{ line: 'Blasted Lands or Zanza', first: "Zul'Gurub", of: ['Blasted Lands', "Zul'Gurub"], best: 8423 }],   // Cerebral Cortex Compound (Spirit of Zanza once Zul'Gurub is out)
+};
+/** a card's rows in this order, where the data's order isn't the one to read them in */
+const ORDER: Partial<Record<string, string[]>> = {
+  // Intellect and Spirit last: they don't stack with class buffs (see NOTE)
+  elixir: ['Fire damage', 'Shadow damage', 'Spell damage', 'Mana regeneration', 'Critical strike', 'Health regeneration',
+    'Fortitude (maximum health)', 'Defense (armor)', 'Intellect', 'Spirit'],
+  food: ['Spell damage', 'Intellect', 'Critical strike', 'Stamina', 'Liquor'],
+  potion: ['Mana', 'Health', 'Mana and health', 'Spell damage', 'Protection'],
+};
+/** an item that gives two buffs, by id: it's in each one's menu, under `section`, and picking it in one picks it in the
+    other too (scripts/consumes.ts) */
+const BOTH: Record<number, { lines: string[]; section: string }> = {
+  250336: { lines: ['Mana regeneration', 'Health regeneration'], section: 'Health and mana' },   // Elixir of Wicked Regeneration
+  250337: { lines: ['Critical strike', 'Intellect'], section: 'Intellect and crit' },   // Elixir of the Owl
+  250338: { lines: ['Critical strike', 'Spirit'], section: 'Spirit and crit' },   // Elixir of Sages
+  250348: { lines: ['Critical strike', 'Spirit'], section: 'Spirit and crit' },   // Elixir of the Whale
+  250329: { lines: ['Fortitude (maximum health)', 'Defense (armor)'], section: 'Health and armor' },   // Elixir of the Phalanx
+};
+/** the first amount in an item's text: what it gives */
+const amount = (c: Consume) => Number(/\d+/.exec(c.effect)?.[0] ?? 0);
+/** a line under a row's menu, by row key */
+const NOTE: Record<string, string> = {
+  'elixir/Intellect': "Doesn't stack with class buffs.",
+  'elixir/Spirit': "Doesn't stack with class buffs.",
+  'food/Liquor': 'Stacks with food.',
 };
 const buffs = (g: string, rows: Consume[]) => {
-  let by: { line: string; items: Consume[]; best?: number }[] = [...Map.groupBy(rows, (c) => c.line)]
-    .map(([line, items]) => ({ line, items: items.toSorted((a, b) => apart(a) - apart(b)) }));
+  const lines = Map.groupBy(rows, (c) => c.line);
+  for (const c of rows) for (const l of BOTH[c.id]?.lines ?? []) if (l !== c.line) lines.get(l)?.push(c);
+  // elixirs and food weakest first, by the amount they give: by level, the newer Elixir of Intellect (+10, level 45) would sit
+  // after Greater Intellect (+25, level 37)
+  const weak = (a: Consume, b: Consume) => g === 'elixir' || g === 'food' ? amount(a) - amount(b) : 0;
+  let by: { line: string; items: Consume[]; best?: number; label?: string }[] = [...lines]
+    .map(([line, items]) => ({ line, items: items.toSorted((a, b) => apart(a) - apart(b) || weak(a, b)) }));
   for (const m of MERGE[g] ?? []) {
     const takes = (l: { line: string }) => !m.of || m.of.includes(l.line);
     const parts = by.filter(takes).sort((a, b) => +(b.line === m.first) - +(a.line === m.first));
     const at = by.findIndex(takes);
     by = by.filter((l) => !takes(l));
-    by.splice(at, 0, { line: m.line, items: parts.flatMap((l) => l.items).toSorted((a, b) => apart(a) - apart(b)), best: m.best });
+    by.splice(at, 0, { line: m.line, items: parts.flatMap((l) => l.items).toSorted((a, b) => apart(a) - apart(b)), best: m.best, label: m.label });
   }
+  const order = ORDER[g];
+  if (order) by.sort((a, b) => order.indexOf(a.line) - order.indexOf(b.line));
   return by;
 };
-/** the one a buff shows until you pick: the strongest of its first section */
-const best = (items: Consume[]) => items.filter((c) => section(c) === section(items[0])).at(-1)!;
+/** the one a buff shows until you pick: the strongest of its first section, leaving out what isn't out until Zul'Gurub */
+const best = (items: Consume[]) => {
+  const out = items.filter((c) => !ZG.has(c.id));
+  return out.filter((c) => section(c) === section(out[0])).at(-1) ?? items.at(-1)!;
+};
 /** Un'Goro's power crystal buffs, each in the menu of what it's like (Spirit, armor, explosives, heals) */
 const CRYSTAL = new Set([11562, 11563, 11564, 11566]);
-/** a menu's section for an item: its buff, but scrolls and Un'Goro crystals apart, at the end */
-const section = (c: Consume) => (c.group === 'scroll' ? 'Scrolls' : CRYSTAL.has(c.id) ? "Un'Goro crystals" : c.line);
-const apart = (c: Consume) => +(c.group === 'scroll' || CRYSTAL.has(c.id));
+/** a menu's section for an item: its buff, but scrolls, Un'Goro crystals and two-buff items apart, at the end, and one that works against
+    one kind of enemy under that kind (Elementals, Undead) */
+const section = (c: Consume) => (BOTH[c.id]?.section ?? (c.group === 'scroll' ? 'Scrolls' : CRYSTAL.has(c.id) ? "Un'Goro crystals"
+  : c.line === 'Against one kind of enemy' ? enemy(c) : c.line));
+const enemy = (c: Consume) => { const k = /against (\w+)/i.exec(c.effect)![1]; return k[0].toUpperCase() + k.slice(1).toLowerCase(); };
+const apart = (c: Consume) => +(c.group === 'scroll' || CRYSTAL.has(c.id) || c.id in BOTH);
 const from = (c: Consume) => c.source.link
   ? `<a class="link" href="${wowhead(c.source.link.type, c.source.link.id)}" target="_blank" rel="noopener">${c.source.kind === 'Crafted' ? c.source.text : `${c.source.text}: ${c.source.link.name}`}</a>`
   : c.source.text;
@@ -87,9 +133,9 @@ const from = (c: Consume) => c.source.link
           <colgroup><col class="c-item" /><col class="c-what" /><col class="c-from" /></colgroup>
           <tbody>
             {buffs(g, data.items.filter((c) => inSection(g, c))).map((b) => {
-              const top = b.items.find((c) => c.id === b.best) ?? best(b.items), many = b.items.length > 1;
+              const top = b.items.find((c) => c.id === b.best && !ZG.has(c.id)) ?? best(b.items), many = b.items.length > 1;
               return (
-                <tr data-key={many ? `${g}/${b.line}` : undefined} data-best={top.id}>
+                <tr data-key={many ? `${g}/${b.line}` : undefined} data-best={top.id} class={ZG.has(top.id) ? 'cs-zg' : undefined}>
                   <th scope="row" class="cs-item">
                     <span class="cs-buff">{b.line}</span>
                     <span class="cs-row">
@@ -102,16 +148,17 @@ const from = (c: Consume) => c.source.link
                         ? <select aria-label={`${b.line}: which to show`}>
                             <button><selectedcontent></selectedcontent></button>
                             {[...Map.groupBy(b.items, section)].map(([part, items], _, all) => {
-                              const opts = items.map((c) => <option value={c.id} selected={c === top}>{c.icon && <img src={iconUrl(c.icon)} alt="" width="20" height="20" loading="lazy" />}{c.name}</option>);
-                              return all.length > 1 ? <optgroup label={part === b.line ? 'Elixirs' : part}>{opts}</optgroup> : opts;   // a part named as its buff is the elixirs, beside Scrolls or Un'Goro crystals
+                              const opts = items.map((c) => <option value={c.id} selected={c === top} data-both={c.id in BOTH ? '' : undefined} data-zg={ZG.has(c.id) ? '' : undefined}>{c.icon && <img src={iconUrl(c.icon)} alt="" width="20" height="20" loading="lazy" />}{c.name}</option>);
+                              return all.length > 1 ? <optgroup label={part === b.line ? b.label ?? 'Elixirs' : part}>{opts}</optgroup> : opts;   // a part named as its buff is the elixirs (or its label), beside Scrolls, Un'Goro crystals or a kind of enemy
                             })}
                           </select>
                         : <span class="cs-name">{top.name}</span>}
                     </span>
+                    {NOTE[`${g}/${b.line}`] && <span class="cs-note">{NOTE[`${g}/${b.line}`]}</span>}
                   </th>
-                  <td class="cs-what">{b.items.map((c) => <span data-id={c.id} hidden={c !== top} set:html={paint(c.effect)} />)}</td>
+                  <td class="cs-what">{b.items.map((c) => <span data-id={c.id} hidden={c !== top} title={ZG.has(c.id) ? ZG_NOTE : undefined} set:html={paint(c.effect)} />)}</td>
                   <td class="cs-from">{b.items.map((c) => (
-                    <span data-id={c.id} hidden={c !== top}>{c.req && <span class="cs-req">Level {c.req} · </span>}<span set:html={from(c)} />{c.source.where && ` · ${c.source.where}`} · <a class="link" href={wowhead('item', c.id)} target="_blank" rel="noopener">Wowhead</a>{c.mats.length > 0 && <span class="muted cs-mats">{c.mats.map((m) => `${m.count} ${m.name}`).join(', ')}</span>}</span>
+                    <span data-id={c.id} hidden={c !== top} title={ZG.has(c.id) ? ZG_NOTE : undefined}>{c.req && <span class="cs-req">Level {c.req} · </span>}<span set:html={from(c)} />{c.source.where && ` · ${c.source.where}`} · <a class="link" href={wowhead('item', c.id)} target="_blank" rel="noopener">Wowhead</a>{c.mats.length > 0 && <span class="muted cs-mats">{c.mats.map((m) => `${m.count} ${m.name}`).join(', ')}</span>}</span>
                   ))}</td>
                 </tr>
               );

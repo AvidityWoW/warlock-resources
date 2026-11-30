@@ -11,6 +11,7 @@
 .dtable.cs-table :is(th,td){padding:5px 12px;vertical-align:middle}
 .cs-buff{display:block;margin-bottom:3px;color:var(--accent);font-size:.7em;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
 .cs-item{white-space:nowrap;font-weight:400;overflow:hidden}
+.cs-note{display:block;margin-top:2px;color:var(--muted);font-size:.78em;font-weight:500;white-space:normal}
 .cs-row{display:flex;align-items:center;gap:8px;min-width:0}
 .cs-item select{min-width:0;max-width:calc(100% + 8px);overflow:hidden;text-overflow:ellipsis}
 .cs-item selectedcontent img{display:none}   /* the icon is beside the menu already */
@@ -33,6 +34,7 @@
 /* the amounts in a tooltip, coloured by stat */
 .cs-v{font-weight:600}
 .cs-sp{color:var(--arcane)}.cs-fire{color:var(--fire)}.cs-shadow{color:var(--shadow)}.cs-mana{color:var(--frost)}.cs-life{color:var(--good)}.cs-rate{color:var(--gold)}
+.cs-frost{color:var(--frost)}.cs-nature{color:var(--nature)}.cs-arcane{color:var(--arcane)}
 .cs-req{color:var(--muted);white-space:nowrap}
 .cs-mats{display:block;font-size:.9em}
 /* phones: each row stacks (the buff, then the item, what it does and where it's from) */
@@ -61,8 +63,7 @@
 .cs-cols :is(.cs-what,.cs-from){min-width:0;font-size:.88em;overflow-wrap:break-word}
 .cs-cols .cs-from+.cs-from{margin-top:0}
 .cs-cols .cs-from{margin-top:auto;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-/* a row whose job a picked item does better (Defense under Elixir of the Phalanx): greyed out, with a note saying which */
-.cs-table tr.cs-covered>*{opacity:.4}
-.cs-table tr.cs-covered>.cs-item{opacity:1}
-.cs-table tr.cs-covered>.cs-item>*{opacity:.4}
-.cs-table tr.cs-covered>.cs-item::after{content:attr(data-covered-by);display:block;margin-top:2px;font-size:.78em;font-weight:500;color:var(--muted);white-space:normal}
+/* not out until Zul'Gurub (ZG in data/consumes): greyed in the menu and, while picked, in the row; the tooltip says why */
+.cs-item option[data-zg]{opacity:.45}
+.cs-table tr.cs-zg>:is(.cs-what,.cs-from),.cs-table tr.cs-zg .cs-icon,.cs-table tr.cs-zg selectedcontent{opacity:.45}
+.cs-tip-zg{margin:0 0 6px;color:#ff8080;font-size:13px}

@@ -4,7 +4,7 @@
     python3 tools/consumes/gen.py ~/spelldb
 
 Every consumable (item class 0) in the Forever client is read with its use text (spelldb), and sorted into a group by the
-rules in `group_of`: flasks, elixirs, burst potions, mana and health, weapon oils, food, Intellect scrolls and engineering explosives (grenades, bombs, dynamite and the sapper). Mana and health is
+rules in `group_of`: flasks, elixirs, burst potions, protection potions, mana and health, weapon oils, food, Intellect scrolls and engineering explosives (grenades, bombs, dynamite and the sapper). Mana and health is
 then split by shared cooldown (the client's spell category): potions, and the healthstone group (healthstones, runes,
 Felwood's plants), which has a cooldown of its own. Within a group,
 `line_of` names the buff an item gives (Fortitude, Defense, Spell damage), so the page can put like buffs together. Anything that fits none is left out; `EXTRA` adds the few the rules miss: the runes and the
@@ -24,7 +24,7 @@ import os; os.chdir(SPELLDB)
 from spellbook import items                      # noqa: E402
 from spellbook.config import BUILD               # noqa: E402
 
-KIND = {1: 'Crafted', 2: 'Drop', 4: 'Quest', 5: 'Vendor'}   # Wowhead's source ids
+KIND = {1: 'Crafted', 2: 'Drop', 4: 'Quest', 5: 'Vendor', 16: 'Fished'}   # Wowhead's source ids
 LINK = {1: 'npc', 2: 'object', 5: 'quest', 6: 'spell'}      # sourcemore's t
 SKILL = {171: 'Alchemy', 185: 'Cooking', 333: 'Enchanting', 202: 'Engineering', 164: 'Blacksmithing', 165: 'Leatherworking',
          197: 'Tailoring', 129: 'First Aid', 356: 'Fishing', 773: 'Inscription'}
@@ -40,6 +40,10 @@ SPELLSTONE = {5522: 2362, 13602: 17727, 13603: 17728}
 WSTONE = FIRESTONE | SPELLSTONE
 EXTRA.update({i: 'wstone' for i in WSTONE})
 # Un'Goro's power crystal buffs (bind on pickup, filed as quest items): each goes in with what it's like
+# liquor: a buff that stacks with food (Rumsey Rum Light, Rumsey Rum, Dark, Black Label, Gordok Green Grog, Kreeg's
+# Stout Beatdown; some are bind on pickup or not filed as food)
+EXTRA.update({i: 'liquor' for i in (20709, 17048, 21114, 21151, 18269, 18284)})
+EXTRA[13452] = 'elixir'   # Elixir of the Mongoose: Agility, which the elixir rules leave out, but also 2% crit
 EXTRA.update({11563: 'elixir', 11564: 'elixir', 11566: 'boom', 11562: 'stone'})   # Crystal Force (Spirit), Crystal Ward (armor), Crystal Charge, Crystal Restore (a heal off the potion cooldown)
 POTION_CD, STONE_CD = 4, 1153                 # spell categories: each is one shared 2 min cooldown
 # bind-on-pickup buffs handed out by repeatable quests, by place (that place is their heading on the page)
@@ -49,6 +53,8 @@ QUEST = {8423: 'Blasted Lands', 8411: 'Blasted Lands', 8424: 'Blasted Lands',   
 EXTRA.update({i: 'quest' for i in QUEST})
 # where Wowhead's Forever pages give no source: how Classic hands them out
 FALLBACK = {11951: 'Cleansed Whipper Root in Felwood (as in Classic)', 11952: "Cleansed Night Dragon in Felwood (as in Classic)"}
+DROP = {13447}   # Elixir of the Sages: left off the page
+FOOD = r'(?:Spell Damage|Intellect|Critical Strike chance|Stamina)'   # what a Warlock eats for
 OTHER_SCHOOL = re.compile(r'\b(frost|holy|nature|arcane spell)\b', re.I)
 
 
@@ -61,10 +67,12 @@ def group_of(x, text):
     if sub == 'Flasks': return None if re.search(r'turn to stone|dodged', text) else 'flask'
     if sub == 'Elixirs':
         if re.search(r'spell (fire |shadow )?damage|(fire|shadow) spell damage|damage done by magical', text, re.I) and not OTHER_SCHOOL.search(text): return 'elixir'
-        if re.search(r'Intellect|Spirit|mana (every|per)|maximum health|Increases armor', text, re.I) and not re.search(r'Agility', text): return 'elixir'
+        if re.search(r'Intellect|Spirit|(mana|health) (every|per)|maximum health|Increases armor', text, re.I) and not re.search(r'Agility', text): return 'elixir'
         return None
     if sub == 'Potions':
         if re.search(r'Spell Damage', text): return 'burst'
+        if re.search(r'^Absorbs \d+ (fire|shadow|frost|nature|arcane) damage', text): return 'prot'   # not Holy: next to nothing hits a Warlock with it
+        if re.search(r'suffer 75%', text): return None   # Discolored Healing Potions: health now, most of it back as damage after
         if re.search(r'(Restores|heals) [\d%]+ ?(mana|health)|Restores \d+ mana and', text) and 'Battlegrounds' not in text: return 'restore'
         return None
     if re.search(r'mana at the cost|Restores \d+ to \d+ mana', text): return 'restore'
@@ -73,7 +81,7 @@ def group_of(x, text):
         if re.search(r'Explodes when triggered', text): return 'sapper'
         if re.search(r'Inflicts \d+ Fire damage|^Burns \d+ mana', text) and re.search(r'Grenade|Bomb|Dynamite', x['name']): return 'boom'
         return None
-    if sub == 'Food & Drink' and re.search(r'well fed and gain \d+ (Spell Damage|Intellect)', text, re.I): return 'food'
+    if sub == 'Food & Drink' and re.search(rf'well fed and gain \d+%? {FOOD} for', text, re.I): return 'food'   # not "Stamina and Spirit" (holiday sweets)
     return None
 
 
@@ -81,10 +89,12 @@ def group_of(x, text):
 LINES = [('Firestone', r'Imbues your weapon with Fire'), ('Spellstone', r'Imbues your weapon with Shadow'), ('Mount Hyjal', r'While in Mount Hyjal'), 
          ('Grenade', r'(?!)'), ('Bomb', r'(?!)'), ('Dynamite', r'(?!)'),   # explosives go by their name (see BOOM), not their text
          ('Sapper', r'Explodes when triggered'),
-         ('Healthstones', r'instantly restores \d+ life'), ('Runes', r'at the cost of'), ('Health now, damage after', r'suffer 75%'),
+         *[(f'{s.title()} protection', rf'absorbs \d+ {s} damage') for s in ('fire', 'shadow', 'frost', 'nature', 'arcane')],
+         ('Liquor', r'gets you drunk|Smoooooth'),   # before Spirit: Kreeg's Stout Beatdown is liquor first
+         ('Healthstones', r'instantly restores \d+ life'), ('Runes', r'at the cost of'),
          ('Against one kind of enemy', r'against (elementals|undead)'), ('Fire damage', r'fire damage|fire spell'),
          ('Shadow damage', r'shadow damage'), ('Spell damage', r'spell damage|damage done by magical'),
-         ('Mana regeneration', r'mana (every|per) 5|mana to the caster every'), ('Intellect', r'intellect'), ('Spirit', r'spirit'),
+         ('Mana regeneration', r'mana (every|per) 5|mana to the caster every'), ('Critical strike', r'chance to (critically hit|get a critical hit)|critical strike chance'), ('Intellect', r'intellect'), ('Spirit', r'spirit'), ('Health regeneration', r'health every 5'), ('Stamina', r'\bstamina\b'),
          ('Fortitude (maximum health)', r'maximum health'), ('Defense (armor)', r'armor'),
          ('Mana and health', r'mana and (\d+ )?health|health and \d+ mana'), ('Mana', r'mana'), ('Health', r'health|^Heals the target'), ('Other', r'')]
 
@@ -105,7 +115,7 @@ def line_of(text):
 def effect_of(group, text):
     """The use text, trimmed to what it does."""
     if group == 'food':
-        m = re.search(r'gain (\d+ (?:Spell Damage|Intellect)) for (\d+ min)', text, re.I)
+        m = re.search(rf'gain (\d+%? {FOOD}) for (\d+ min)', text, re.I)
         return f'{m.group(1)} for {m.group(2)}'
     t = re.sub(r'\$\?.*$', '', text)
     t = re.sub(r'\s*You can only have the effect of one flask at a time\.', '', t)
@@ -183,14 +193,14 @@ def main():
     for r in csv.DictReader(open('data/csv/ItemSparse.csv', encoding='utf-8')):
         if item.get(r['ID'], {}).get('ClassID') != '0' and int(r['ID']) not in EXTRA: continue
         x = items.item(int(r['ID']))
-        if x['junk'] or items._junk(x['name']): continue
+        if x['junk'] or items._junk(x['name']) or x['id'] in DROP: continue
         text = ' '.join(e['text'] or '' for e in x['effects'] if e['how'].startswith('Use'))
         g = EXTRA.get(x['id']) or group_of(x, text)
         if not g or not x['reqLevel'] and g == 'restore' and x['id'] not in EXTRA: continue
         if g == 'restore':
             g = {POTION_CD: 'potion', STONE_CD: 'stone'}.get(cooldown(x['id']))
             if not g: sys.exit(f"{x['name']}: neither the potion nor the healthstone cooldown")
-        if g == 'burst' and cooldown(x['id']) != POTION_CD: sys.exit(f"{x['name']}: not on the potion cooldown")
+        if g in ('burst', 'prot') and cooldown(x['id']) != POTION_CD: sys.exit(f"{x['name']}: not on the potion cooldown")
         if x['id'] in HEALTHSTONE:
             src, mats = {'kind': 'Other', 'text': 'Conjured', 'link': {'type': 'spell', 'id': HEALTHSTONE[x['id']], 'name': 'Create Healthstone'}, 'where': None}, []
         elif x['id'] in WSTONE:
