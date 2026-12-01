@@ -33,7 +33,7 @@ const total = (d: { per5: number; secs: number }) => Math.round((d.per5 * d.secs
           </div>
         </div>
         <label class="sh-row"><span class="sh-lbl">Drink <small>while not casting</small></span>
-          <select id="sh-drink">
+          <select id="sh-drink"><button><selectedcontent></selectedcontent></button>
             <option value="">None</option>
             {tiers.map((ds) => (
               <optgroup label={`Level ${Math.min(...ds.map((d) => d.level))}+ · ${total(ds[0])} mana over ${ds[0].secs} sec`}>
@@ -43,8 +43,8 @@ const total = (d: { per5: number; secs: number }) => Math.round((d.per5 * d.secs
           </select>
         </label>
         <label class="sh-row"><span class="sh-lbl">Drain Soul <small>its mana cost</small></span>
-          <select id="sh-ds">
-            {DRAIN_SOUL.map((d) => <option value={d.rank} data-cost={d.cost} selected={d.rank === 1}>{`Rank ${d.rank} · ${d.cost} mana`}</option>)}
+          <select id="sh-ds"><button><selectedcontent></selectedcontent></button>
+            {DRAIN_SOUL.map((d) => <option value={d.rank} data-cost={d.cost} selected={d.rank === 1}>{`Rank ${d.rank} · ${d.cost}`}</option>)}
           </select>
         </label>
         <p class="sh-tick muted">Spirit: <strong id="sh-tick">{per5(SPIRIT)}</strong> mana per 5 sec<span id="sh-ins-note" hidden> · <strong id="sh-eff"></strong> with Insight</span></p>

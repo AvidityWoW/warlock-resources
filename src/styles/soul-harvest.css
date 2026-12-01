@@ -84,8 +84,7 @@
 /* the drink menu and the Insight box */
 .sh-lbl{display:flex;flex-direction:column;line-height:1.25}
 .sh-lbl small{color:var(--muted);font-size:.8em}
-.sh-in select{width:100%;min-width:0;height:34px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-.sh-in select selectedcontent{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sh-in select{width:100%;min-width:0;height:34px;padding-inline:10px 8px;gap:6px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .sh-in{grid-template-columns:minmax(0,1fr)}
 .sh-row>.sh-lbl{flex:0 1 auto;min-width:0}
 .sh-check input{width:18px;height:18px;margin:0;accent-color:var(--accent)}
