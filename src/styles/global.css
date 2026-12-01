@@ -222,7 +222,7 @@ main{padding-block:clamp(20px,4vw,40px) 48px}
 /* number boxes: [ − 60 + ] (Hit cap, Coefficients), one box with the buttons built in and the unit inside (src/components/Stepper.astro) */
 .step{display:inline-flex;align-items:stretch;height:34px;border:1px solid var(--line);border-radius:8px;background:var(--bg);overflow:hidden;transition:border-color .15s,box-shadow .15s}
 .step:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
-.step button{display:grid;place-items:center;width:30px;padding:0;border:0;background:none;color:var(--muted);cursor:pointer;transition:color .15s,background .15s}
+.step button{display:grid;place-items:center;width:30px;padding:0;border:0;background:none;color:var(--muted);cursor:pointer;transition:color .15s,background .15s;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .step button:hover:not(:disabled){color:var(--text);background:var(--raised)}
 .step button:active:not(:disabled){background:var(--accent-soft);color:var(--accent)}
 .step button:disabled{opacity:.35;cursor:default}

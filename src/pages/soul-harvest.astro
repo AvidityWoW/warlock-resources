@@ -2,12 +2,12 @@
 // Soul Harvest, in the nav under Info: a calculator for the mana the talent gives after a Drain Soul kill, and a chart of it over time.
 import Layout from '../layouts/Layout.astro';
 import Stepper from '../components/Stepper.astro';
-import { totals, BUFF_SECS, RANKS, per5, INSIGHT, DRAIN_SOUL } from '../lib/soul-harvest';
+import { totals, BUFF_SECS, RANKS, per5, INSIGHT, DRAIN_SOUL, FSR } from '../lib/soul-harvest';
 import drinks from '../data/drinks.json';
 import '../styles/soul-harvest.css';
 
 const SPIRIT = 100;   // starting point (the script redraws from the saved Spirit and rank)
-const h = totals({ spirit: SPIRIT, rank: RANKS, drink: 0, insight: 0 });
+const h = totals({ spirit: SPIRIT, rank: RANKS, drink: 0, insight: 0, fsr: FSR, from: 0 });
 // the Drink menu: a group per strength (drinks with the same mana and length), weakest first
 const tiers = Object.values(Object.groupBy(drinks, (d) => `${d.per5}/${d.secs}`))
   .map((ds) => ds!.sort((a, b) => a.level - b.level || a.name.localeCompare(b.name)));
@@ -23,6 +23,7 @@ const total = (d: { per5: number; secs: number }) => Math.round((d.per5 * d.secs
     <h2 class="card-h" id="sh-calc-h">Calculator</h2>
     <div class="sh master-b">
       <form class="sh-in" id="sh" autocomplete="off" onsubmit="return false">
+        <p class="sh-group-h">Simple</p>
         <div class="sh-row"><label for="sh-spi">Spirit</label><Stepper id="sh-spi" label="Spirit" min={0} max={999} value={SPIRIT} /></div>
         <div class="sh-row"><span class="sh-lbl" id="sh-rank-l">Rank</span>
           <div class="sh-chips" role="group" aria-labelledby="sh-rank-l">
@@ -39,14 +40,16 @@ const total = (d: { per5: number; secs: number }) => Math.round((d.per5 * d.secs
             ))}
           </select>
         </label>
-        <div class="sh-row"><label for="sh-max" class="sh-lbl">Max mana <small>optional</small></label><Stepper id="sh-max" label="max mana" min={100} max={20000} step={100} placeholder="off" /></div>
         <label class="sh-row"><span class="sh-lbl">Drain Soul <small>its mana cost</small></span>
           <select id="sh-ds">
-            {DRAIN_SOUL.map((d) => <option value={d.rank} data-cost={d.cost} selected={d.rank === DRAIN_SOUL.length}>{`Rank ${d.rank} · ${d.cost} mana`}</option>)}
+            {DRAIN_SOUL.map((d) => <option value={d.rank} data-cost={d.cost} selected={d.rank === 1}>{`Rank ${d.rank} · ${d.cost} mana`}</option>)}
           </select>
         </label>
-        <div class="sh-row"><label for="sh-insight" class="sh-lbl">Insight proc <small>sec of it left at the kill</small></label><Stepper id="sh-insight" label="Insight seconds" min={0} max={INSIGHT.secs} value={0} unit="s" /></div>
         <p class="sh-tick muted">Spirit gives <strong id="sh-tick">{per5(SPIRIT)}</strong> mana per 5 sec<span id="sh-ins-note" hidden>, <strong id="sh-eff"></strong> while Insight doubles it for the first <span id="sh-ins-s"></span> sec</span>.</p>
+        <p class="sh-group-h sh-group-h2">Complex</p>
+        <div class="sh-row"><label for="sh-spend" class="sh-lbl">Rule ends <small>five-second rule</small></label><Stepper id="sh-spend" label="five-second rule end" min={-60} max={BUFF_SECS} step={0.5} value={FSR} unit="s" /></div>
+        <div class="sh-row"><label for="sh-insight" class="sh-lbl">Insight proc <small>sec of it left at the kill</small></label><Stepper id="sh-insight" label="Insight seconds" min={0} max={INSIGHT.secs} value={0} unit="s" /></div>
+        <div class="sh-row"><label for="sh-max" class="sh-lbl">Max mana <small>optional</small></label><Stepper id="sh-max" label="max mana" min={100} max={20000} step={100} placeholder="off" /></div>
       </form>
 
       <div class="sh-out" aria-live="polite">
@@ -54,40 +57,40 @@ const total = (d: { per5: number; secs: number }) => Math.round((d.per5 * d.secs
         <div class="sh-c1 sh-big">
           <p class="sh-tag">With Soul Harvest</p>
           <p><span class="sh-n" id="sh-c-sh">+{h.castSH}</span> <span class="muted">mana</span></p>
-          <dl class="sh-split" data-split="castSH"><div><dt title="During the five-second rule">0–5 sec</dt><dd></dd></div><div><dt title="After the five-second rule">5–10 sec</dt><dd></dd></div></dl>
+          <dl class="sh-split" data-split="castSH"><div><dt title="During the five-second rule" data-half="0">0–5 sec</dt><dd></dd></div><div><dt title="After the five-second rule" data-half="1">5–10 sec</dt><dd></dd></div></dl>
           <p class="sh-pct" data-pct="castSH"></p>
           <p class="sh-net" data-net="castSH"></p>
         </div>
         <div class="sh-c2 sh-big">
           <p class="sh-tag">With Soul Harvest</p>
           <p><span class="sh-n" id="sh-i-sh">+{h.idleSH}</span> <span class="muted">mana</span></p>
-          <dl class="sh-split" data-split="idleSH"><div><dt title="During the five-second rule">0–5 sec</dt><dd></dd></div><div><dt title="After the five-second rule">5–10 sec</dt><dd></dd></div></dl>
+          <dl class="sh-split" data-split="idleSH"><div><dt title="During the five-second rule" data-half="0">0–5 sec</dt><dd></dd></div><div><dt title="After the five-second rule" data-half="1">5–10 sec</dt><dd></dd></div></dl>
           <p class="sh-pct" data-pct="idleSH"></p>
           <p class="sh-net" data-net="idleSH"></p>
         </div>
         <div class="sh-c3 sh-big sh-drinks">
           <p class="sh-tag">With Soul Harvest</p>
           <p><span class="sh-n" id="sh-d-sh">–</span> <span class="muted">mana</span></p>
-          <dl class="sh-split" data-split="drinkSH"><div><dt title="During the five-second rule">0–5 sec</dt><dd></dd></div><div><dt title="After the five-second rule">5–10 sec</dt><dd></dd></div></dl>
+          <dl class="sh-split" data-split="drinkSH"><div><dt title="During the five-second rule" data-half="0">0–5 sec</dt><dd></dd></div><div><dt title="After the five-second rule" data-half="1">5–10 sec</dt><dd></dd></div></dl>
           <p class="sh-pct" data-pct="drinkSH"></p>
           <p class="sh-net" data-net="drinkSH"></p>
         </div>
         <div class="sh-c1 sh-big sh-without">
           <p class="sh-tag">Without Soul Harvest</p>
           <p><span class="sh-n" id="sh-c">+{h.cast}</span> <span class="muted">mana</span></p>
-          <dl class="sh-split" data-split="cast"><div><dt title="During the five-second rule">0–5 sec</dt><dd></dd></div><div><dt title="After the five-second rule">5–10 sec</dt><dd></dd></div></dl>
+          <dl class="sh-split" data-split="cast"><div><dt title="During the five-second rule" data-half="0">0–5 sec</dt><dd></dd></div><div><dt title="After the five-second rule" data-half="1">5–10 sec</dt><dd></dd></div></dl>
           <p class="sh-pct" data-pct="cast"></p>
         </div>
         <div class="sh-c2 sh-big sh-without">
           <p class="sh-tag">Without Soul Harvest</p>
           <p><span class="sh-n" id="sh-i">+{h.idle}</span> <span class="muted">mana</span></p>
-          <dl class="sh-split" data-split="idle"><div><dt title="During the five-second rule">0–5 sec</dt><dd></dd></div><div><dt title="After the five-second rule">5–10 sec</dt><dd></dd></div></dl>
+          <dl class="sh-split" data-split="idle"><div><dt title="During the five-second rule" data-half="0">0–5 sec</dt><dd></dd></div><div><dt title="After the five-second rule" data-half="1">5–10 sec</dt><dd></dd></div></dl>
           <p class="sh-pct" data-pct="idle"></p>
         </div>
         <div class="sh-c3 sh-big sh-without sh-drinks">
           <p class="sh-tag">Without Soul Harvest</p>
           <p><span class="sh-n" id="sh-d">–</span> <span class="muted">mana</span></p>
-          <dl class="sh-split" data-split="drink"><div><dt title="During the five-second rule">0–5 sec</dt><dd></dd></div><div><dt title="After the five-second rule">5–10 sec</dt><dd></dd></div></dl>
+          <dl class="sh-split" data-split="drink"><div><dt title="During the five-second rule" data-half="0">0–5 sec</dt><dd></dd></div><div><dt title="After the five-second rule" data-half="1">5–10 sec</dt><dd></dd></div></dl>
           <p class="sh-pct" data-pct="drink"></p>
         </div>
         <p class="sh-c1 sh-diff" title="What Soul Harvest adds, after paying for the Drain Soul"><span class="sh-diff-n" id="sh-c-diff"></span> net after Drain Soul</p>
@@ -97,10 +100,24 @@ const total = (d: { per5: number; secs: number }) => Math.round((d.per5 * d.secs
     </div>
   </section>
 
+  <section class="card full sh-viz sh-bars-card" aria-labelledby="sh-bar-h">
+    <div class="card-h"><h2 id="sh-bar-h">Mana bar</h2></div>
+    <div class="sh-viz-b">
+      <div class="sh-play">
+        <button type="button" class="pill" id="sh-play" aria-pressed="false">Play the {BUFF_SECS} sec</button>
+        <span class="sh-flag sh-flag-pre" id="sh-flag-pre" hidden>Before the kill</span>
+        <span class="sh-flag sh-flag-fsr" id="sh-flag-fsr">Five-second rule</span>
+        <span class="sh-flag sh-flag-ins" id="sh-flag-ins" hidden>Insight</span>
+      </div>
+      <div class="sh-bar-row sh-timer"><span class="sh-bar-l">Time</span><span class="sh-timer-cell" id="sh-timer" role="slider" tabindex="0" aria-label="Time" aria-valuemin="0" aria-valuemax={BUFF_SECS} aria-valuenow={BUFF_SECS}></span><span class="sh-bar-n sh-clock" id="sh-clock" aria-live="off">{BUFF_SECS}.0 sec</span></div>
+      <div class="sh-bars" id="sh-bars"></div>
+    </div>
+  </section>
+
   <section class="card full sh-viz" aria-labelledby="sh-ln-h">
     <div class="card-h"><h2 id="sh-ln-h">Mana over the {BUFF_SECS} sec after a kill</h2></div>
     <div class="sh-viz-b">
-      <p class="sh-viz-p muted">Mana gained over time at your Spirit, rank and drink, taking your Drain Soul as the last mana you spent. If you stop casting, the five-second rule still holds back Spirit for the first 5 sec, unless Soul Harvest is up. Solid lines are with Soul Harvest, dashed without.</p>
+      <p class="sh-viz-p muted">Mana gained over time at your Spirit, rank and drink, with the five-second rule left at the kill. If you stop casting, the rule still holds back Spirit until it runs out, unless Soul Harvest is up. Solid lines are with Soul Harvest, dashed without.</p>
       <ul class="sh-key" id="sh-key" aria-hidden="true"></ul>
       <div class="sh-ln" id="sh-ln" role="img" aria-label="Line chart of mana gained over the 10 sec after a kill, casting and not casting, with and without Soul Harvest; the first 5 sec are under the five-second rule"></div>
     </div>

@@ -38,10 +38,10 @@ const { label, min, max, value, unit, size, wide, step = 1, ...rest } = Astro.pr
     }
   }
 
-  document.addEventListener('click', (e) => {
-    const b = (e.target as Element).closest<HTMLButtonElement>('[data-stepper] [data-step]');
-    const el = b?.closest('[data-stepper]')?.querySelector('input');
-    if (!b || !el) return;
+  /** one step of a box from its − or + button */
+  function step(b: HTMLButtonElement) {
+    const el = b.closest('[data-stepper]')?.querySelector('input');
+    if (!el) return;
     const up = b.dataset.step === '1';
     if (!up && el.placeholder && el.value !== '' && +el.value <= +el.min) el.value = '';   // past the bottom: "off"
     else {
@@ -49,6 +49,40 @@ const { label, min, max, value, unit, size, wide, step = 1, ...rest } = Astro.pr
       if (up) el.stepUp(); else el.stepDown();
     }
     el.dispatchEvent(new Event('input', { bubbles: true }));
+    sync(b.closest('[data-stepper]')!.parentElement!);   // now, so a hold stops at the end of the range
+  }
+
+  // pressing a button steps once; holding it repeats after a pause, faster the longer it's held, until let go, moved off,
+  // or the end of the range (the button greys out)
+  const btnOf = (e: Event) => (e.target as Element).closest?.<HTMLButtonElement>('[data-stepper] [data-step]');
+  let timer = 0, pressed = false;
+  const stop = () => { clearTimeout(timer); timer = 0; };
+  document.addEventListener('pointerdown', (e) => {
+    const b = btnOf(e);
+    if (!b || b.disabled || e.button !== 0) return;
+    e.preventDefault();   // no focus change or text selection while held
+    pressed = true;
+    step(b);
+    let wait = 400, n = 0;
+    const again = () => {
+      if (b.disabled) return stop();
+      step(b);
+      wait = Math.max(30, 90 - n++ * 4);   // 90 ms, speeding up to 30
+      timer = window.setTimeout(again, wait);
+    };
+    stop();
+    timer = window.setTimeout(again, wait);
+  });
+  for (const t of ['pointerup', 'pointercancel', 'blur'] as const) addEventListener(t, () => { stop(); setTimeout(() => { pressed = false; }); });   // after its click, if any
+  document.addEventListener('pointerout', (e) => { if (btnOf(e)) stop(); });
+  // a long press on a phone would otherwise open the context menu
+  document.addEventListener('contextmenu', (e) => { if (btnOf(e)) e.preventDefault(); });
+  // the click that ends a press was already a step; a click with no press first (from a keyboard or a script) steps here
+  document.addEventListener('click', (e) => {
+    const b = btnOf(e);
+    if (!b) return;
+    if (pressed) { pressed = false; return; }
+    step(b);
   });
   // clicking anywhere in the box's middle (beside the %) focuses it
   document.addEventListener('mousedown', (e) => {

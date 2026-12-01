@@ -30,24 +30,33 @@ export const boost = (rank: number) => 1 + 0.5 * rank;
 /** the five-second rule: Spirit regeneration stops for 5 sec after you spend mana. The page takes your last mana as
     spent at the kill (the Drain Soul), so if you stop there, the first 5 sec of the buff are still under it. */
 export const FSR = 5;
+/** the rule's end, in sec after the kill (the moment Spirit mana starts), held inside the buff's 10 sec: 5 if the Drain
+    Soul was the last mana spent, less if mana was spent earlier, more if you cast again after the kill */
+export const ruleEnd = (end: number) => Math.min(BUFF_SECS, Math.max(0, end));
+/** when counting starts: at the kill, or at the rule's end when that was before the kill (say while wanding), so the
+    Spirit mana from then on counts too */
+export const countFrom = (end: number) => Math.min(0, end);
+const ruleLeft = (o: Setup) => Math.min(BUFF_SECS, Math.max(0, o.fsr));
 
 /** the six cases the page compares: casting, not casting and drinking, with Soul Harvest (SH) and without */
 export type Case = 'castSH' | 'idleSH' | 'drinkSH' | 'cast' | 'idle' | 'drink';
 export const CASES: Case[] = ['castSH', 'idleSH', 'drinkSH', 'cast', 'idle', 'drink'];
 /** what a case is worked out from: Spirit, Soul Harvest's rank, the drink's mana over the 10 sec (0 for none), and how
-    many of the 10 sec Insight is up for (it may have procced before the kill, so it covers the start) */
-export interface Setup { spirit: number; rank: number; drink: number; insight: number }
+    many of the 10 sec Insight is up for (it may have procced before the kill, so it covers the start), and when the
+    five-second rule ends, in sec after the kill (ruleEnd), and when counting starts (countFrom, 0 or before the kill) */
+export interface Setup { spirit: number; rank: number; drink: number; insight: number; fsr: number; from: number }
 
-/** mana a second in a case, t sec after the kill */
+/** mana a second in a case, t sec after the kill (before it, t < 0: Spirit alone, the rule over and no buffs) */
 export function rate(c: Case, t: number, o: Setup) {
+  if (t < 0) return perSec(o.spirit);
   const sh = c.endsWith('SH'), rank = sh ? o.rank : 0, more = boost(rank), kept = 0.5 * rank;
   const per = perSec(t < o.insight ? o.spirit * (1 + INSIGHT.pct / 100) : o.spirit);
   if (c.startsWith('cast')) return per * more * kept;   // under the rule the whole time
-  const spirit = t < FSR ? per * more * kept : per * more;   // under the rule for the first 5 sec
+  const spirit = t < ruleLeft(o) ? per * more * kept : per * more;   // under the rule until it runs out
   return spirit + (c.startsWith('drink') ? (o.drink / BUFF_SECS) * more : 0);   // a drink isn't held back by the rule
 }
-/** where a rate can change: the kill, the end of the rule, the end of Insight, the end of the buff */
-export const breaks = (o: Setup) => [...new Set([0, FSR, Math.min(Math.max(o.insight, 0), BUFF_SECS), BUFF_SECS])].sort((a, b) => a - b);
+/** where a rate can change: the start of counting, the kill, the end of the rule, the end of Insight, the end of the buff */
+export const breaks = (o: Setup) => [...new Set([Math.min(0, o.from), 0, ruleLeft(o), Math.min(Math.max(o.insight, 0), BUFF_SECS), BUFF_SECS])].sort((a, b) => a - b);
 /** mana gained in a case between two times (the rate is flat between the breaks, so this is exact) */
 export function gain(c: Case, from: number, to: number, o: Setup) {
   const pts = [from, ...breaks(o).filter((b) => b > from && b < to), to];
@@ -56,11 +65,13 @@ export function gain(c: Case, from: number, to: number, o: Setup) {
   return sum;
 }
 
-/** each case split in two: mana gained during the five-second rule (the first 5 sec) and after it (the next 5) */
+/** each case split in two: up to the end of the rule (or, when it ended before the kill, from then up to the kill), and
+    from there to the end of the buff */
 export function phases(o: Setup) {
-  return Object.fromEntries(CASES.map((c) => [c, [Math.round(gain(c, 0, FSR, o)), Math.round(gain(c, FSR, BUFF_SECS, o))]])) as Record<Case, [number, number]>;
+  const f = ruleLeft(o), from = Math.min(0, o.from);
+  return Object.fromEntries(CASES.map((c) => [c, [Math.round(gain(c, from, f, o)), Math.round(gain(c, f, BUFF_SECS, o))]])) as Record<Case, [number, number]>;
 }
-/** each case's total over the 10 sec (the sum of its halves, so they always add up) */
+/** each case's total from the start of counting to the end of the buff (the sum of its halves, so they always add up) */
 export function totals(o: Setup) {
   const p = phases(o);
   return Object.fromEntries(CASES.map((c) => [c, p[c][0] + p[c][1]])) as Record<Case, number>;

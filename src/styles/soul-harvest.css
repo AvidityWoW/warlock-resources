@@ -70,7 +70,7 @@
 .sh-tip i.sh-dash.sh-r2{color:var(--r2)}.sh-tip i.sh-dash.sh-idle{color:var(--idle)}.sh-tip i.sh-dash.sh-drink{color:var(--drink)}
 .sh-tip i.sh-r2{background:var(--r2)}.sh-tip i.sh-idle{background:var(--idle)}.sh-tip i.sh-drink{background:var(--drink)}
 .sh-tip i{margin-right:6px;vertical-align:middle}
-.sh-tip{position:absolute;z-index:2;padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);
+.sh-tip{position:absolute;z-index:5;padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);
   box-shadow:0 4px 14px rgb(0 0 0 / .35);font-size:.82em;line-height:1.5;white-space:nowrap;pointer-events:none}
 .sh-tip b{font-weight:650}
 /* the drink menu and the Insight box */
@@ -86,3 +86,58 @@
 .sh-band-t{font-weight:650}
 .sh-ins{stroke:var(--text);stroke-width:1;stroke-dasharray:4 3;opacity:.55}
 .sh-ins-t{font-style:italic;fill:var(--text)}
+/* the mana bars: Play fills them over the 10 sec, with the five-second rule and Insight lit while they last */
+.sh-play{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-bottom:14px}
+.sh-clock{min-width:5.5ch;font-weight:650;font-variant-numeric:tabular-nums}
+.sh-flag{padding:2px 10px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:.8em;opacity:.5;transition:opacity .2s,background-color .2s}
+.sh-flag-fsr.on{opacity:1;color:var(--text);background:color-mix(in srgb,var(--warn) 18%,transparent);border-color:color-mix(in srgb,var(--warn) 50%,var(--line))}
+.sh-flag-ins.on{opacity:1;color:var(--text);background:color-mix(in srgb,var(--accent) 22%,transparent);border-color:var(--accent)}
+.sh-bars{display:grid;gap:14px}
+.sh-bar-h{margin:0 0 6px;font-weight:650}
+.sh-bar-row{display:grid;grid-template-columns:11em minmax(0,1fr) 8.5em;align-items:center;gap:10px;margin-top:6px}
+.sh-bar-l{color:var(--muted);font-size:.85em}
+.sh-bar-n{font-weight:650;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+/* a mana bar: dark track, the fill in the case's colour; without Soul Harvest is the same colour, striped */
+.sh-bar-track{position:relative;height:16px;border:1px solid var(--line);border-radius:999px;background:var(--bg);overflow:hidden}
+.sh-bar-fill{position:absolute;inset:0 auto 0 0;width:0;border-radius:inherit}
+.sh-viz .sh-bar-fill.sh-r2{background:var(--r2)}.sh-viz .sh-bar-fill.sh-idle{background:var(--idle)}.sh-viz .sh-bar-fill.sh-drink{background:var(--drink)}
+.sh-viz .sh-bar-fill.sh-bar-without{background-image:repeating-linear-gradient(135deg,rgb(0 0 0 / .35) 0 4px,transparent 4px 8px)}
+.sh-bar-fill.sh-bar-cap{box-shadow:inset 0 0 0 2px var(--text)}
+@media (max-width:560px){.sh-bar-row{grid-template-columns:minmax(0,1fr) auto;gap:2px 10px}.sh-bar-track,.sh-timer-cell{grid-column:1 / -1;grid-row:2}
+  .sh-timer>.sh-bar-l,.sh-timer>.sh-bar-n{margin-top:0}}
+.sh-split.sh-one{grid-template-columns:1fr}.sh-split.sh-one>div:first-child{display:none}
+.sh-split.sh-one-b{grid-template-columns:1fr}.sh-split.sh-one-b>div:last-child{display:none}
+.sh-band-pre{fill:color-mix(in srgb,var(--muted) 10%,transparent)}
+.sh-kill{stroke:var(--text);stroke-width:2;opacity:.75}
+.sh-kill-t{font-weight:650;fill:var(--text)}
+.sh-flag-pre.on{opacity:1;color:var(--text);background:color-mix(in srgb,var(--muted) 20%,transparent)}
+/* the rule's start goes to −60: room for three digits and the minus */
+.sh-in .step-in:has(#sh-spend){width:4.6em}
+.sh-in .step-in:has(#sh-spend) input{width:3.4ch}
+/* the timer bar: the span played, shaded where the rule and Insight run, a line at the kill, and the play's position */
+.sh-timer{margin:0 0 18px;align-items:start}
+.sh-timer>.sh-bar-l,.sh-timer>.sh-bar-n{line-height:16px;margin-top:14px}
+.sh-timer-cell{display:block;min-width:0}
+.sh-timer-track{position:relative;display:block;height:16px;margin-top:14px;border:1px solid var(--line);border-radius:4px;background:color-mix(in srgb,var(--good) 7%,var(--bg))}
+.sh-timer-track>span{position:absolute;top:0;bottom:0}
+.sh-t-pre{background:color-mix(in srgb,var(--muted) 18%,var(--bg))}
+.sh-t-fsr{background:color-mix(in srgb,var(--warn) 22%,var(--bg))}
+.sh-t-ins{top:auto!important;height:4px;background:var(--accent)}
+.sh-t-kill{width:2px;margin-left:-1px;top:-6px!important;bottom:-6px!important;background:var(--text)}
+.sh-t-kill b{position:absolute;bottom:100%;left:4px;font-size:.72em;line-height:1;white-space:nowrap}
+.sh-t-head{width:3px;margin-left:-1.5px;top:-3px!important;bottom:-3px!important;border-radius:2px;background:var(--accent);box-shadow:0 0 0 1px var(--bg)}
+.sh-timer-ends{display:flex;justify-content:space-between;margin-top:3px;color:var(--muted);font-size:.75em;font-variant-numeric:tabular-nums}
+/* on a mana bar: what it had at the kill */
+.sh-bar-kill{position:absolute;top:-2px;bottom:-2px;width:2px;margin-left:-1px;background:var(--text);opacity:.8}
+.sh-bar-kill[hidden]{display:none}
+.sh-bar-track{overflow:visible}
+.sh-bar-fill{overflow:hidden}
+/* the inputs in two groups: simple (set for every case) and complex (situational) */
+.sh-group-h{margin:0;color:var(--accent);font-size:.72em;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.sh-group-h2{margin-top:6px;padding-top:12px;border-top:1px solid var(--line)}
+.sh-timer-cell{position:relative;cursor:pointer;touch-action:none;border-radius:4px}
+.sh-t-hover{width:1px;top:-4px!important;bottom:-4px!important;background:var(--text);opacity:.5;pointer-events:none}
+.sh-t-hover[hidden]{display:none}
+.sh-timer-cell:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.sh-timer-cell .sh-t-head{width:4px;margin-left:-2px;top:-5px!important;bottom:-5px!important}
+.sh-timer-in{display:block}
