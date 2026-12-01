@@ -44,6 +44,7 @@ export const nav: NavGroup[] = [
     pages: [
       // wrack/batched/ (the same page with the 10 ms batch options) stays unlisted, reachable only by its link
       { title: 'Wrack', href: 'wrack/', blurb: 'A tool to demonstrate how Wrack interacts with active dots and their shadow ticks.' },
+      { title: 'Soul Harvest', href: 'soul-harvest/', blurb: 'An explanation of the Soul Harvest talent and a calculator for the mana it gives.' },
       { title: 'Hit cap', href: 'hit-cap/', blurb: 'Simple hit cap calculator to explain how spell hit works in Forever.' },
       { title: 'Glossary', href: 'glossary/', blurb: 'Acronyms and terms, A to Z, with spell names.' },
     ],

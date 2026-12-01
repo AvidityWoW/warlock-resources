@@ -91,7 +91,7 @@
 .cq-buy li:has(input:checked) :is(.cq-qty,.cq-item,.cq-price){opacity:.5}
 .cq-buy li:has(input:checked) .cq-item .link{text-decoration:line-through}
 @media (max-width:900px){
-  .cq-buys ol>li{grid-template-columns:minmax(0,1fr)}
+  .cq-buys ol>li:has(.cq-buy-col){grid-template-columns:minmax(0,1fr)}
   .cq-buy-col{grid-column:1;max-width:420px}
 }
 @media (max-width:640px){

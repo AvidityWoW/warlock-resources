@@ -1,0 +1,87 @@
+/* Soul Harvest page: how the talent works, the calculator (inputs beside the result, stacked on phones), then a chart of mana per proc by Spirit. */
+.sh-how-b{padding:14px 16px 16px;max-width:80ch}
+.sh-how-b h3{margin:16px 0 4px;font-size:1rem}
+.sh-how-b p{margin:0;color:var(--muted)}
+.sh-facts{display:grid;gap:8px;margin:0}
+.sh-facts div{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:12px}
+.sh-facts dt{color:var(--accent);font-size:.8em;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding-top:.2em}
+.sh-facts dd{margin:0}
+@media (max-width:480px){.sh-facts div{grid-template-columns:minmax(0,1fr);gap:0}}
+
+.sh{display:grid;gap:var(--gap);grid-template-columns:minmax(0,1fr)}
+@media (min-width:1200px){.sh{grid-template-columns:minmax(280px,340px) minmax(0,1fr);align-items:start}}
+@media (min-width:641px) and (max-width:1199px){.sh-in{max-width:520px}}
+.sh-in{display:grid;gap:12px;padding:12px 16px 14px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface)}
+.sh-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.sh-chips{display:flex;gap:6px}
+.sh-chips .pill[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+.sh-tick{margin:0;font-size:.9em}
+/* six cards: casting, not casting and drinking across, with Soul Harvest above and without below; under the inputs until
+   there's room for three across beside them */
+.sh-out{display:grid;gap:12px;grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:640px){.sh-out{grid-template-columns:minmax(0,1fr)}}
+.sh-off{opacity:.55}
+.sh-net{margin:8px 0 0!important;font-size:.85em;font-weight:650;color:var(--good)}
+.sh-net.sh-neg{color:var(--warn)}
+.sh-net:empty{display:none}
+.sh-pct{margin:4px 0 0!important;font-size:.85em;color:var(--text)}
+.sh-pct:empty{display:none}
+.sh-max{stroke:var(--text);stroke-width:1;stroke-dasharray:1 3;opacity:.6}
+.sh-max-t{font-weight:650;fill:var(--text)}
+.sh-diff-s{font-size:.85em}
+.sh-diff.sh-neg .sh-diff-n{color:var(--warn)}
+/* the bottom row: what Soul Harvest adds in each column */
+.sh-diff{margin:0;padding:8px 18px;border:1px solid color-mix(in srgb,var(--accent) 40%,var(--line));border-radius:var(--radius);
+  background:var(--accent-soft);color:var(--muted);font-size:.9em}
+.sh-diff-n{margin-right:4px;color:var(--accent);font-size:1.35em;font-weight:700;font-variant-numeric:tabular-nums}
+/* on a phone, each column's three cards stack together: with, without, then the difference */
+@media (max-width:640px){
+  .sh-out>:nth-child(3n+1){order:1}.sh-out>:nth-child(3n+2){order:2}.sh-out>:nth-child(3n){order:3}
+}
+.sh-tag{margin:0 0 6px!important;color:var(--accent);font-size:.72em;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.sh-without .sh-tag{color:var(--muted)}
+.sh-without .sh-n{color:var(--text)}
+.sh-big{padding:14px 18px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface)}
+.sh-big p{margin:0}
+.sh-big>p:first-child{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.sh-n{font-family:var(--title-font);font-size:clamp(2rem,1.6rem + 2vw,2.8rem);line-height:1;color:var(--accent);font-variant-numeric:tabular-nums}
+.sh-sub{margin-top:8px!important;font-size:.85em}
+
+/* the charts: series colours checked for both themes (dataviz validator), so they're their own steps, not the school tokens */
+.sh-viz{--r2:#a070f5;--idle:#e07a0c}
+:root[data-theme="light"] .sh-viz{--r2:#6a3fd6;--idle:#b85500}
+.sh-viz-b{padding:12px 16px 16px}
+.sh-ln{position:relative;width:100%;min-width:0}
+.sh-ln svg{display:block;overflow:visible}
+.sh-viz .sh-r2{fill:var(--r2);stroke:var(--r2)}.sh-viz .sh-idle{fill:var(--idle);stroke:var(--idle)}
+.sh-grid{stroke:var(--line);stroke-width:1}
+.sh-axis{fill:var(--muted);font-size:11px;font-variant-numeric:tabular-nums}
+.sh-hit{fill:transparent;cursor:default}
+.sh-line{stroke-width:2;fill:none}
+.sh-viz .sh-line{fill:none}
+.sh-dash{stroke-dasharray:6 4}
+.sh-viz-p{margin:0 0 10px;font-size:.9em}
+.sh-end-n{font-weight:650;font-variant-numeric:tabular-nums}
+.sh-end{fill:var(--text);font-size:12px}
+.sh-cross{stroke:var(--muted);stroke-width:1}
+.sh-key{display:flex;flex-wrap:wrap;gap:4px 16px;margin:0 0 10px;padding:0;list-style:none;font-size:.82em;color:var(--muted)}
+.sh-key li{display:inline-flex;align-items:center;gap:6px}
+.sh-tip i{display:inline-block;width:12px;height:3px;border-radius:2px}
+.sh-tip i.sh-dash{background:repeating-linear-gradient(90deg,currentColor 0 4px,transparent 4px 6px)!important}
+.sh-tip i.sh-dash.sh-r2{color:var(--r2)}.sh-tip i.sh-dash.sh-idle{color:var(--idle)}
+.sh-tip i.sh-r2{background:var(--r2)}.sh-tip i.sh-idle{background:var(--idle)}
+.sh-tip i{margin-right:6px;vertical-align:middle}
+.sh-tip{position:absolute;z-index:2;padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);
+  box-shadow:0 4px 14px rgb(0 0 0 / .35);font-size:.82em;line-height:1.5;white-space:nowrap;pointer-events:none}
+.sh-tip b{font-weight:650}
+/* the drink menu and the Insight box */
+.sh-lbl{display:flex;flex-direction:column;line-height:1.25}
+.sh-lbl small{color:var(--muted);font-size:.8em}
+.sh-in select{flex:0 1 auto;min-width:0;max-width:60%;height:34px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.sh-in select selectedcontent{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sh-in{grid-template-columns:minmax(0,1fr)}
+.sh-row>.sh-lbl{flex:0 1 auto;min-width:0}
+.sh-check input{width:18px;height:18px;margin:0;accent-color:var(--accent)}
+.sh-band-fsr{fill:color-mix(in srgb,var(--warn) 9%,transparent)}
+.sh-band-free{fill:color-mix(in srgb,var(--good) 7%,transparent)}
+.sh-band-t{font-weight:650}

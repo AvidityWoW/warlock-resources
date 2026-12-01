@@ -1,0 +1,126 @@
+---
+// Soul Harvest, in the nav under Info: what the talent does, then a calculator for the mana one proc gives at your Spirit.
+import Layout from '../layouts/Layout.astro';
+import Stepper from '../components/Stepper.astro';
+import { totals, BUFF_SECS, RANKS, per5, INSIGHT, DRAIN_SOUL } from '../lib/soul-harvest';
+import drinks from '../data/drinks.json';
+import '../styles/soul-harvest.css';
+
+const SPIRIT = 100;   // starting point (the script redraws from the saved Spirit and rank)
+const h = totals(SPIRIT, RANKS);
+// the Drink menu: a group per strength (drinks with the same mana and length), weakest first
+const tiers = Object.values(Object.groupBy(drinks, (d) => `${d.per5}/${d.secs}`))
+  .map((ds) => ds!.sort((a, b) => a.level - b.level || a.name.localeCompare(b.name)));
+const total = (d: { per5: number; secs: number }) => Math.round((d.per5 * d.secs) / 5).toLocaleString('en-US');
+---
+<Layout title="Soul Harvest" description="How the WoW Forever Warlock talent Soul Harvest works: the trigger, the five-second rule, and the mana one proc gives at your Spirit.">
+  <div class="page-head">
+    <h1>Soul Harvest</h1>
+    <p>How the Affliction talent Soul Harvest turns a Drain Soul kill into mana. Set your Spirit and rank to see the mana one proc gives.</p>
+  </div>
+
+  <section class="card full sh-how" aria-labelledby="sh-how-h">
+    <h2 class="card-h" id="sh-how-h">How it works</h2>
+    <div class="sh-how-b">
+      <dl class="sh-facts">
+        <div><dt>Talent</dt><dd>Affliction, third row, 2 points. Needs 5 points in Affliction.</dd></div>
+        <div><dt>Trigger</dt><dd>A target dies while your Drain Soul is on it. The target must give experience or honor, so gray mobs don't count.</dd></div>
+        <div><dt>Buff</dt><dd>Lasts {BUFF_SECS} sec. Your Spirit regeneration is raised by 50% at rank 1 or 100% at rank 2, and 50% or 100% of it keeps going while you cast.</dd></div>
+      </dl>
+      <h3>The five-second rule</h3>
+      <p>Spending mana stops your Spirit regeneration for 5 sec. While you keep casting, Spirit gives you nothing. Soul Harvest lets it run during those 5 sec, so you can go straight into the next pull.</p>
+      <h3>Spirit and mana</h3>
+      <p>Mana comes back continuously. A Warlock regains Spirit ÷ 8 + 6.25 mana a second from Spirit, which the Spirit tooltip in game shows per 5 sec. Mana per 5 sec (MP5) from gear and buffs keeps going while you cast anyway, and Soul Harvest doesn't raise it.</p>
+    </div>
+  </section>
+
+  <section class="master" aria-labelledby="sh-calc-h">
+    <h2 class="card-h" id="sh-calc-h">Calculator</h2>
+    <div class="sh master-b">
+      <form class="sh-in" id="sh" autocomplete="off" onsubmit="return false">
+        <div class="sh-row"><label for="sh-spi">Spirit</label><Stepper id="sh-spi" label="Spirit" min={0} max={999} value={SPIRIT} /></div>
+        <div class="sh-row"><span class="sh-lbl" id="sh-rank-l">Rank</span>
+          <div class="sh-chips" role="group" aria-labelledby="sh-rank-l">
+            {Array.from({ length: RANKS }, (_, i) => <button type="button" class="pill" data-rank={i + 1} aria-pressed={i + 1 === RANKS ? "true" : "false"}>{i + 1}/{RANKS}</button>)}
+          </div>
+        </div>
+        <label class="sh-row"><span class="sh-lbl">Drink <small>while not casting</small></span>
+          <select id="sh-drink">
+            <option value="">None</option>
+            {tiers.map((ds) => (
+              <optgroup label={`Level ${Math.min(...ds.map((d) => d.level))}+ · ${total(ds[0])} mana over ${ds[0].secs} sec`}>
+                {ds.map((d) => <option value={d.id} data-per5={d.per5}>{d.name}</option>)}
+              </optgroup>
+            ))}
+          </select>
+        </label>
+        <div class="sh-row"><label for="sh-max" class="sh-lbl">Max mana <small>optional</small></label><Stepper id="sh-max" label="max mana" min={100} max={20000} step={100} placeholder="off" /></div>
+        <label class="sh-row"><span class="sh-lbl">Drain Soul <small>its mana cost</small></span>
+          <select id="sh-ds">
+            {DRAIN_SOUL.map((d) => <option value={d.rank} data-cost={d.cost} selected={d.rank === DRAIN_SOUL.length}>{`Rank ${d.rank} · ${d.cost} mana`}</option>)}
+          </select>
+        </label>
+        <label class="sh-row sh-check"><span class="sh-lbl">Insight proc <small>weapon enchant: Spirit +{INSIGHT.pct}% for {INSIGHT.secs} sec</small></span>
+          <input type="checkbox" id="sh-insight">
+        </label>
+        <p class="sh-tick muted"><span id="sh-ins-note" hidden>With Insight your Spirit counts as <strong id="sh-eff"></strong>. </span>Spirit gives <strong id="sh-tick">{per5(SPIRIT)}</strong> mana per 5 sec.</p>
+      </form>
+
+      <div class="sh-out" aria-live="polite">
+        <div class="sh-big">
+          <p class="sh-tag">With Soul Harvest</p>
+          <p><span class="sh-n" id="sh-c-sh">+{h.castSH}</span> <span class="muted">mana while casting</span></p>
+          <p class="sh-sub muted">Spirit keeps going while you cast.</p>
+          <p class="sh-pct" data-pct="castSH"></p>
+          <p class="sh-net" data-net="castSH"></p>
+        </div>
+        <div class="sh-big">
+          <p class="sh-tag">With Soul Harvest</p>
+          <p><span class="sh-n" id="sh-i-sh">+{h.idleSH}</span> <span class="muted">mana while not casting</span></p>
+          <p class="sh-sub muted">Spirit runs from the start.</p>
+          <p class="sh-pct" data-pct="idleSH"></p>
+          <p class="sh-net" data-net="idleSH"></p>
+        </div>
+        <div class="sh-big sh-drinks">
+          <p class="sh-tag">With Soul Harvest</p>
+          <p><span class="sh-n" id="sh-d-sh">–</span> <span class="muted">mana while drinking</span></p>
+          <p class="sh-sub muted" id="sh-d-sh-sub">Pick a drink to see it.</p>
+          <p class="sh-pct" data-pct="drinkSH"></p>
+          <p class="sh-net" data-net="drinkSH"></p>
+        </div>
+        <div class="sh-big sh-without">
+          <p class="sh-tag">Without Soul Harvest</p>
+          <p><span class="sh-n" id="sh-c">+{h.cast}</span> <span class="muted">mana while casting</span></p>
+          <p class="sh-sub muted">The five-second rule stops Spirit while you cast.</p>
+          <p class="sh-pct" data-pct="cast"></p>
+        </div>
+        <div class="sh-big sh-without">
+          <p class="sh-tag">Without Soul Harvest</p>
+          <p><span class="sh-n" id="sh-i">+{h.idle}</span> <span class="muted">mana while not casting</span></p>
+          <p class="sh-sub muted">Spirit only starts once the five-second rule ends, at 5 sec.</p>
+          <p class="sh-pct" data-pct="idle"></p>
+        </div>
+        <div class="sh-big sh-without sh-drinks">
+          <p class="sh-tag">Without Soul Harvest</p>
+          <p><span class="sh-n" id="sh-d">–</span> <span class="muted">mana while drinking</span></p>
+          <p class="sh-sub muted" id="sh-d-sub">Pick a drink to see it.</p>
+          <p class="sh-pct" data-pct="drink"></p>
+        </div>
+        <p class="sh-diff"><span class="sh-diff-n" id="sh-c-diff"></span> from Soul Harvest <span class="sh-diff-s">after Drain Soul</span></p>
+        <p class="sh-diff"><span class="sh-diff-n" id="sh-i-diff"></span> from Soul Harvest <span class="sh-diff-s">after Drain Soul</span></p>
+        <p class="sh-diff sh-drinks"><span class="sh-diff-n" id="sh-d-diff">–</span> from Soul Harvest <span class="sh-diff-s">after Drain Soul</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="card full sh-viz" aria-labelledby="sh-ln-h">
+    <div class="card-h"><h2 id="sh-ln-h">Mana over the {BUFF_SECS} sec after a kill</h2></div>
+    <div class="sh-viz-b">
+      <p class="sh-viz-p muted">Mana gained over time at your Spirit, rank and drink, taking your Drain Soul as the last mana you spent. If you stop casting, the five-second rule still holds back Spirit for the first 5 sec, unless Soul Harvest is up. Solid lines are with Soul Harvest, dashed without.</p>
+      <ul class="sh-key" id="sh-key" aria-hidden="true"></ul>
+      <div class="sh-ln" id="sh-ln" role="img" aria-label="Line chart of mana gained over the 10 sec after a kill, casting and not casting, with and without Soul Harvest; the first 5 sec are under the five-second rule"></div>
+    </div>
+  </section>
+
+  <script>import '../scripts/soul-harvest';</script>
+</Layout>
