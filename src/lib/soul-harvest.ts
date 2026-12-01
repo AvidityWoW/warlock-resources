@@ -31,26 +31,37 @@ export const boost = (rank: number) => 1 + 0.5 * rank;
     spent at the kill (the Drain Soul), so if you stop there, the first 5 sec of the buff are still under it. */
 export const FSR = 5;
 
-/** mana a second from Spirit in each case, under the five-second rule (the first 5 sec when you stop at the kill, all
-    10 when you keep casting) and after it; rank 0 is without Soul Harvest */
-export function rates(spirit: number, rank: number) {
-  const per = perSec(spirit), more = boost(rank), kept = 0.5 * rank;
-  return { casting: per * more * kept, stopped: [per * more * kept, per * more] as const };
-}
-/** mana gained by t sec after the kill, at a rate under the rule and one after it */
-export const gained = ([under, after]: readonly [number, number], t: number) => under * Math.min(t, FSR) + after * Math.max(0, t - FSR);
+/** the six cases the page compares: casting, not casting and drinking, with Soul Harvest (SH) and without */
+export type Case = 'castSH' | 'idleSH' | 'drinkSH' | 'cast' | 'idle' | 'drink';
+export const CASES: Case[] = ['castSH', 'idleSH', 'drinkSH', 'cast', 'idle', 'drink'];
+/** what a case is worked out from: Spirit, Soul Harvest's rank, the drink's mana over the 10 sec (0 for none), and how
+    many of the 10 sec Insight is up for (it may have procced before the kill, so it covers the start) */
+export interface Setup { spirit: number; rank: number; drink: number; insight: number }
 
-/** total mana over the buff's 10 sec in each case: casting, not casting, and drinking (drink is the drink's 10 sec of
-    mana), with Soul Harvest at rank or without it. A drink isn't held back by the five-second rule, and Soul Harvest
-    raises it like Spirit. */
-export function totals(spirit: number, rank: number, drink = 0) {
-  const r = rates(spirit, rank), none = rates(spirit, 0);
-  return {
-    castSH: Math.round(r.casting * BUFF_SECS),
-    idleSH: Math.round(gained(r.stopped, BUFF_SECS)),
-    drinkSH: Math.round(gained(r.stopped, BUFF_SECS) + drink * boost(rank)),
-    cast: 0,
-    idle: Math.round(gained(none.stopped, BUFF_SECS)),
-    drink: Math.round(gained(none.stopped, BUFF_SECS) + drink),
-  };
+/** mana a second in a case, t sec after the kill */
+export function rate(c: Case, t: number, o: Setup) {
+  const sh = c.endsWith('SH'), rank = sh ? o.rank : 0, more = boost(rank), kept = 0.5 * rank;
+  const per = perSec(t < o.insight ? o.spirit * (1 + INSIGHT.pct / 100) : o.spirit);
+  if (c.startsWith('cast')) return per * more * kept;   // under the rule the whole time
+  const spirit = t < FSR ? per * more * kept : per * more;   // under the rule for the first 5 sec
+  return spirit + (c.startsWith('drink') ? (o.drink / BUFF_SECS) * more : 0);   // a drink isn't held back by the rule
+}
+/** where a rate can change: the kill, the end of the rule, the end of Insight, the end of the buff */
+export const breaks = (o: Setup) => [...new Set([0, FSR, Math.min(Math.max(o.insight, 0), BUFF_SECS), BUFF_SECS])].sort((a, b) => a - b);
+/** mana gained in a case between two times (the rate is flat between the breaks, so this is exact) */
+export function gain(c: Case, from: number, to: number, o: Setup) {
+  const pts = [from, ...breaks(o).filter((b) => b > from && b < to), to];
+  let sum = 0;
+  for (let i = 1; i < pts.length; i++) sum += rate(c, (pts[i - 1] + pts[i]) / 2, o) * (pts[i] - pts[i - 1]);
+  return sum;
+}
+
+/** each case split in two: mana gained during the five-second rule (the first 5 sec) and after it (the next 5) */
+export function phases(o: Setup) {
+  return Object.fromEntries(CASES.map((c) => [c, [Math.round(gain(c, 0, FSR, o)), Math.round(gain(c, FSR, BUFF_SECS, o))]])) as Record<Case, [number, number]>;
+}
+/** each case's total over the 10 sec (the sum of its halves, so they always add up) */
+export function totals(o: Setup) {
+  const p = phases(o);
+  return Object.fromEntries(CASES.map((c) => [c, p[c][0] + p[c][1]])) as Record<Case, number>;
 }
