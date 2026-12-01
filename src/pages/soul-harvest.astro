@@ -7,7 +7,7 @@ import drinks from '../data/drinks.json';
 import '../styles/soul-harvest.css';
 
 const SPIRIT = 100;   // starting point (the script redraws from the saved Spirit and rank)
-const h = totals({ spirit: SPIRIT, rank: RANKS, drink: 0, insight: 0, fsr: FSR, from: 0 });
+const h = totals({ spirit: SPIRIT, rank: RANKS, drink: 0, insight: null, fsr: FSR, from: 0 });
 // the Drink menu: a group per strength (drinks with the same mana and length), weakest first
 const tiers = Object.values(Object.groupBy(drinks, (d) => `${d.per5}/${d.secs}`))
   .map((ds) => ds!.sort((a, b) => a.level - b.level || a.name.localeCompare(b.name)));
@@ -22,6 +22,8 @@ const total = (d: { per5: number; secs: number }) => Math.round((d.per5 * d.secs
   <section class="master" aria-labelledby="sh-calc-h">
     <h2 class="card-h" id="sh-calc-h">Calculator</h2>
     <div class="sh master-b">
+      <div class="sh-set">
+        <h3 class="sh-col sh-set-h">Settings</h3>
       <form class="sh-in" id="sh" autocomplete="off" onsubmit="return false">
         <p class="sh-group-h">Simple</p>
         <div class="sh-row"><label for="sh-spi">Spirit</label><Stepper id="sh-spi" label="Spirit" min={0} max={999} value={SPIRIT} /></div>
@@ -45,12 +47,13 @@ const total = (d: { per5: number; secs: number }) => Math.round((d.per5 * d.secs
             {DRAIN_SOUL.map((d) => <option value={d.rank} data-cost={d.cost} selected={d.rank === 1}>{`Rank ${d.rank} · ${d.cost} mana`}</option>)}
           </select>
         </label>
-        <p class="sh-tick muted">Spirit gives <strong id="sh-tick">{per5(SPIRIT)}</strong> mana per 5 sec<span id="sh-ins-note" hidden>, <strong id="sh-eff"></strong> while Insight doubles it for the first <span id="sh-ins-s"></span> sec</span>.</p>
+        <p class="sh-tick muted">Spirit: <strong id="sh-tick">{per5(SPIRIT)}</strong> mana per 5 sec<span id="sh-ins-note" hidden> · <strong id="sh-eff"></strong> with Insight</span></p>
         <p class="sh-group-h sh-group-h2">Complex</p>
         <div class="sh-row"><label for="sh-spend" class="sh-lbl">Rule ends <small>five-second rule</small></label><Stepper id="sh-spend" label="five-second rule end" min={-60} max={BUFF_SECS} step={0.5} value={FSR} unit="s" /></div>
-        <div class="sh-row"><label for="sh-insight" class="sh-lbl">Insight proc <small>sec of it left at the kill</small></label><Stepper id="sh-insight" label="Insight seconds" min={0} max={INSIGHT.secs} value={0} unit="s" /></div>
+        <div class="sh-row"><label for="sh-insight" class="sh-lbl">Insight procs <small>sec from kill</small></label><span class="sh-pair"><input type="checkbox" id="sh-ins-on" class="sh-switch" aria-label="Insight on"><Stepper id="sh-insight" label="Insight proc time" min={-60} max={INSIGHT.secs} step={0.5} placeholder="off" data-start="0" unit="s" /></span></div>
         <div class="sh-row"><label for="sh-max" class="sh-lbl">Max mana <small>optional</small></label><Stepper id="sh-max" label="max mana" min={100} max={20000} step={100} placeholder="off" /></div>
       </form>
+      </div>
 
       <div class="sh-out" aria-live="polite">
         <h3 class="sh-col sh-c1">Casting</h3><h3 class="sh-col sh-c2">Not casting</h3><h3 class="sh-col sh-c3 sh-drinks">Drinking</h3>

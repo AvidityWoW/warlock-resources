@@ -2,10 +2,10 @@
 // (soulharvest:v1). Insight doubles the Spirit everything uses; a drink adds its 10 sec of mana to the not-casting case.
 // The chart is an SVG string, redrawn on every change and when its box changes width.
 import { onPage } from '../lib/levelbar';
-import { totals, phases, gain, breaks, ruleEnd, countFrom, DRAIN_SOUL, per5, drinkMana, RANKS, INSIGHT, BUFF_SECS, FSR, type Case, type Setup } from '../lib/soul-harvest';
+import { totals, phases, gain, breaks, insightUp, ruleEnd, countFrom, DRAIN_SOUL, per5, drinkMana, RANKS, INSIGHT, BUFF_SECS, FSR, type Case, type Setup } from '../lib/soul-harvest';
 
 const KEY = 'soulharvest:v1';
-type Saved = { spirit: number; rank: number; drink: string; insight: number | boolean; ds: number; max: number | null; end: number; spend?: number; fsr?: number };
+type Saved = { spirit: number; rank: number; drink: string; insight: number | boolean | null; insightProc?: number | null; insightOn?: boolean; ds: number; max: number | null; end: number; spend?: number; fsr?: number };
 const load = (): Partial<Saved> => { try { return JSON.parse(localStorage.getItem(KEY) ?? '{}') ?? {}; } catch { return {}; } };
 const save = (s: Saved) => { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch { /* private window: fine */ } };
 
@@ -77,8 +77,10 @@ function timeline(host: HTMLElement, key: HTMLElement, o: Setup, max: number | n
   s += `<text class="sh-axis sh-band-t" x="${X((f + BUFF_SECS) / 2)}" y="${m.t - 8}" text-anchor="middle">Rule over</text>`;
   // the kill, at 0 sec, always marked (drawn over the bands)
   s += `<line class="sh-kill" x1="${X(0)}" x2="${X(0)}" y1="${m.t}" y2="${H - m.b}"/><text class="sh-axis sh-kill-t" x="${X(0) + 5}" y="${m.t + 12}">Kill</text>`;
-  // where Insight runs out, when it's up for part of the 10 sec
-  if (o.insight > 0 && o.insight < BUFF_SECS) s += `<line class="sh-ins" x1="${X(o.insight)}" x2="${X(o.insight)}" y1="${m.t}" y2="${H - m.b}"/><text class="sh-axis sh-ins-t" x="${X(o.insight) + 5}" y="${m.t + 28}">Insight ends</text>`;
+  // where Insight procs and runs out, when inside the span
+  const iEnd = o.insight === null ? NaN : o.insight + INSIGHT.secs;
+  if (o.insight !== null && o.insight > o.from && o.insight < BUFF_SECS) s += `<line class="sh-ins" x1="${X(o.insight)}" x2="${X(o.insight)}" y1="${m.t}" y2="${H - m.b}"/><text class="sh-axis sh-ins-t" x="${X(o.insight) + 5}" y="${m.t + 28}">Insight procs</text>`;
+  if (iEnd > o.from && iEnd < BUFF_SECS) s += `<line class="sh-ins" x1="${X(iEnd)}" x2="${X(iEnd)}" y1="${m.t}" y2="${H - m.b}"/><text class="sh-axis sh-ins-t" x="${X(iEnd) + 5}" y="${m.t + 28}">Insight ends</text>`;
   for (let v = 0; v <= yMax; v += yStep) s += `<line class="sh-grid" x1="${m.l}" x2="${W - m.r}" y1="${Y(v)}" y2="${Y(v)}"/><text class="sh-axis" x="${m.l - 8}" y="${Y(v) + 4}" text-anchor="end">${v}</text>`;
   const tStep = Math.max(1, niceStep(span, narrow ? 5 : 10));
   for (let t = Math.ceil(o.from / tStep) * tStep; t <= BUFF_SECS; t += tStep) s += `<text class="sh-axis" x="${X(t)}" y="${H - m.b + 18}" text-anchor="middle">${secs(t)}</text>`;
@@ -145,8 +147,9 @@ function bars(host: HTMLElement, o: Setup, max: number | null, t: number) {
     Insight shaded, a line at the kill (0 sec), and the play's position */
 function timer(host: HTMLElement, o: Setup, t: number) {
   const span = BUFF_SECS - o.from, P = (x: number) => `${((x - o.from) / span) * 100}%`;
-  const f = Math.max(0, o.fsr), ins = Math.min(BUFF_SECS, Math.max(0, o.insight));
-  const sig = [o.from, f, ins].join('|');
+  const f = Math.max(0, o.fsr), inSpan = (x: number) => Math.min(BUFF_SECS, Math.max(o.from, x));
+  const i0 = o.insight === null ? 0 : inSpan(o.insight), i1 = o.insight === null ? 0 : inSpan(o.insight + INSIGHT.secs);
+  const sig = [o.from, f, i0, i1].join('|');
   // drawn into its own box, so a tooltip kept beside it in host survives a redraw
   let box = host.querySelector<HTMLElement>(':scope>.sh-timer-in');
   if (!box) { box = document.createElement('span'); box.className = 'sh-timer-in'; host.prepend(box); }
@@ -155,7 +158,7 @@ function timer(host: HTMLElement, o: Setup, t: number) {
     box.innerHTML = `<span class="sh-timer-track">
         ${o.from < 0 ? `<span class="sh-t-pre" style="left:0;width:${P(0)}"></span>` : ''}
         ${f > 0 ? `<span class="sh-t-fsr" style="left:${P(0)};width:calc(${P(f)} - ${P(0)})"></span>` : ''}
-        ${ins > 0 ? `<span class="sh-t-ins" style="left:${P(0)};width:calc(${P(ins)} - ${P(0)})"></span>` : ''}
+        ${i1 > i0 ? `<span class="sh-t-ins" style="left:${P(i0)};width:calc(${P(i1)} - ${P(i0)})"></span>` : ''}
         <span class="sh-t-kill" style="left:${P(0)}"><b>Kill</b></span>
         <span class="sh-t-head"></span>
         <span class="sh-t-hover" hidden></span>
@@ -164,6 +167,9 @@ function timer(host: HTMLElement, o: Setup, t: number) {
   }
   host.querySelector<HTMLElement>('.sh-t-head')!.style.left = P(t);
 }
+
+/** whether Insight is up at any point in the span counted */
+const insightInSpan = (o: Setup) => o.insight !== null && o.insight + INSIGHT.secs > o.from && o.insight < BUFF_SECS;
 
 onPage('sh', (form, signal) => {
   const $ = (id: string) => document.getElementById(id)!;
@@ -175,7 +181,14 @@ onPage('sh', (form, signal) => {
   let rank = Number.isInteger(s.rank) && s.rank! >= 1 && s.rank! <= RANKS ? s.rank! : RANKS;
   if (typeof s.spirit === 'number') spi.value = String(s.spirit);
   if (s.drink && dsel.querySelector(`option[value="${s.drink}"]`)) dsel.value = s.drink;
-  ins.value = String(s.insight === true ? INSIGHT.secs : typeof s.insight === 'number' ? s.insight : 0);   // was a checkbox: on is all 10 sec
+  // Insight's proc time (blank: off). Earlier versions kept the sec of it left at the kill (a checkbox before that: all
+  // 10), which is a proc that many sec less than 10 before the kill
+  const left = s.insight === true ? INSIGHT.secs : typeof s.insight === 'number' && s.insight > 0 ? s.insight : null;
+  const proc = 'insightProc' in s ? s.insightProc : left === null ? null : left - INSIGHT.secs;
+  ins.value = typeof proc === 'number' ? String(proc) : '';
+  // the on/off box: off keeps the proc time for when it's back on; an older save is on when it has a time
+  const insOn = $('sh-ins-on') as HTMLInputElement;
+  insOn.checked = typeof s.insightOn === 'boolean' ? s.insightOn && ins.value !== '' : ins.value !== '';
   if (DRAIN_SOUL.some((d) => d.rank === s.ds)) ds.value = String(s.ds);
   if (typeof s.max === 'number') mx.value = String(s.max);
   // earlier versions kept when mana was last spent (the rule ends 5 sec later), or how much of the rule was left
@@ -184,7 +197,7 @@ onPage('sh', (form, signal) => {
 
   const spirit = () => { const v = parseFloat(spi.value); return Number.isFinite(v) ? Math.min(+spi.max, Math.max(0, v)) : 0; };
   /** how many of the 10 sec Insight is up for */
-  const insight = () => { const v = parseFloat(ins.value); return Number.isFinite(v) ? Math.min(INSIGHT.secs, Math.max(0, v)) : 0; };
+  const insight = () => { const v = parseFloat(ins.value); return insOn.checked && Number.isFinite(v) ? Math.min(+ins.max, Math.max(+ins.min, v)) : null; };
   const drink = () => {
     const o = dsel.selectedOptions[0];
     return o?.value ? { name: o.textContent!, mana: drinkMana(+o.dataset.per5!) } : null;
@@ -192,8 +205,9 @@ onPage('sh', (form, signal) => {
   /** max mana, when given (blank is off) */
   const maxMana = () => { const v = parseFloat(mx.value); return Number.isFinite(v) && v > 0 ? Math.min(+mx.max, v) : null; };
   /** when the rule ends and mana starts, in sec after the kill (negative before it, as far back as the box goes: wanding
-      a while first; blank counts as at the kill) */
-  const end = () => { const v = parseFloat(spendIn.value); return Number.isFinite(v) ? Math.min(+spendIn.max, Math.max(+spendIn.min, v)) : 0; };
+      a while first; a cleared box is the default, 5 sec after the kill) */
+  const end = () => { const v = parseFloat(spendIn.value); return Number.isFinite(v) ? Math.min(+spendIn.max, Math.max(+spendIn.min, v)) : FSR; };
+  spendIn.addEventListener('change', () => { if (spendIn.value === '') { spendIn.value = String(FSR); spendIn.dispatchEvent(new Event('input', { bubbles: true })); } }, { signal });
   const fsr = () => ruleEnd(end());
   const from = () => countFrom(end());
   const setup = (): Setup => ({ spirit: spirit(), rank, drink: drink()?.mana ?? 0, insight: insight(), fsr: fsr(), from: from() });
@@ -216,8 +230,9 @@ onPage('sh', (form, signal) => {
     fsrFlag.classList.toggle('on', t >= 0 && t < o.fsr);
     preFlag.hidden = o.from >= 0;
     preFlag.classList.toggle('on', t < 0);
-    insFlag.hidden = !o.insight;
-    insFlag.classList.toggle('on', t >= 0 && t < o.insight);
+    // Insight's tag, while it's up anywhere in the span
+    insFlag.hidden = !insightInSpan(o);
+    insFlag.classList.toggle('on', insightUp(o, t));
     if (playing && t >= BUFF_SECS) { playing = false; cur = BUFF_SECS; }
     play.textContent = playing ? 'Pause' : t >= BUFF_SECS ? `Play the ${BUFF_SECS - o.from} sec` : 'Play';
     play.setAttribute('aria-pressed', String(playing));
@@ -276,9 +291,9 @@ onPage('sh', (form, signal) => {
   signal.addEventListener('abort', () => cancelAnimationFrame(raf));
   const draw = () => {
     const o = setup(), d = drink(), h = totals(o);
-    $('sh-ins-note').hidden = !o.insight;
+    $('sh-ins-note').hidden = !insightInSpan(o);
     $('sh-eff').textContent = String(per5(o.spirit * (1 + INSIGHT.pct / 100)));
-    $('sh-ins-s').textContent = String(o.insight);
+
     $('sh-tick').textContent = String(per5(o.spirit));
     $('sh-c-sh').textContent = `+${h.castSH}`;
     $('sh-i-sh').textContent = `+${h.idleSH}`;
@@ -327,13 +342,17 @@ onPage('sh', (form, signal) => {
     diff('sh-d-diff', d ? h.drinkSH - cost - h.drink : null);
     for (const c of chips) c.setAttribute('aria-pressed', String(+c.dataset.rank! === rank));
     charts();
-    save({ spirit: spirit(), rank, drink: dsel.value, insight: insight(), ds: +ds.value, max: maxMana(), end: end() });
+    save({ spirit: spirit(), rank, drink: dsel.value, insight: null, insightProc: ins.value === '' ? null : +ins.value, insightOn: insOn.checked, ds: +ds.value, max: maxMana(), end: end() });
   };
   spi.addEventListener('input', draw, { signal });
   dsel.addEventListener('change', draw, { signal });
   ds.addEventListener('change', draw, { signal });
   mx.addEventListener('input', draw, { signal });
-  ins.addEventListener('input', draw, { signal });
+  // a time typed or stepped turns Insight on (off when the box is cleared); ticking it on with no time starts at the kill
+  ins.addEventListener('input', () => { insOn.checked = ins.value !== ''; paintIns(); draw(); }, { signal });
+  insOn.addEventListener('change', () => { if (insOn.checked && ins.value === '') ins.value = ins.dataset.start ?? '0'; paintIns(); draw(); }, { signal });
+  const paintIns = () => ins.closest('[data-stepper]')!.classList.toggle('sh-dim', !insOn.checked);
+  paintIns();
   spendIn.addEventListener('input', draw, { signal });
   for (const c of chips) c.addEventListener('click', () => { rank = +c.dataset.rank!; draw(); }, { signal });
   let w = 0;

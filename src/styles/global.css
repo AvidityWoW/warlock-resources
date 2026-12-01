@@ -233,6 +233,9 @@ main{padding-block:clamp(20px,4vw,40px) 48px}
 .step input::-webkit-inner-spin-button,.step input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
 /* with a unit, the number sits right against it: "16%" */
 .step-in:has(.step-unit) input{flex:none;width:2.2ch;height:auto;text-align:right}
+/* an optional box that's off shows only "off", not its unit */
+.step-in:has(input:placeholder-shown) .step-unit{display:none}
+.step-in:has(.step-unit):has(input:placeholder-shown) input{width:100%;text-align:center}
 /* the number and its unit sit on one baseline, the pair centred in the box */
 .step-in:has(.step-unit){flex-wrap:wrap;align-items:baseline;align-content:center}
 .step-unit{color:var(--muted);font-weight:600}

@@ -44,6 +44,7 @@ const { label, min, max, value, unit, size, wide, step = 1, ...rest } = Astro.pr
     if (!el) return;
     const up = b.dataset.step === '1';
     if (!up && el.placeholder && el.value !== '' && +el.value <= +el.min) el.value = '';   // past the bottom: "off"
+    else if (el.value === '' && el.dataset.start !== undefined) el.value = el.dataset.start;   // off to its data-start
     else {
       if (el.value === '') el.value = el.min;   // a blank box steps from its min
       if (up) el.stepUp(); else el.stepDown();

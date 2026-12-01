@@ -41,22 +41,31 @@ const ruleLeft = (o: Setup) => Math.min(BUFF_SECS, Math.max(0, o.fsr));
 /** the six cases the page compares: casting, not casting and drinking, with Soul Harvest (SH) and without */
 export type Case = 'castSH' | 'idleSH' | 'drinkSH' | 'cast' | 'idle' | 'drink';
 export const CASES: Case[] = ['castSH', 'idleSH', 'drinkSH', 'cast', 'idle', 'drink'];
-/** what a case is worked out from: Spirit, Soul Harvest's rank, the drink's mana over the 10 sec (0 for none), and how
-    many of the 10 sec Insight is up for (it may have procced before the kill, so it covers the start), and when the
-    five-second rule ends, in sec after the kill (ruleEnd), and when counting starts (countFrom, 0 or before the kill) */
-export interface Setup { spirit: number; rank: number; drink: number; insight: number; fsr: number; from: number }
+/** what a case is worked out from: Spirit, Soul Harvest's rank, the drink's mana over the 10 sec (0 for none), when
+    Insight procced in sec after the kill (negative if before it; it then lasts 10 sec; null for none), when the five-second rule ends (ruleEnd), and when counting starts (countFrom, 0 or
+    before the kill) */
+export interface Setup { spirit: number; rank: number; drink: number; insight: number | null; fsr: number; from: number }
 
-/** mana a second in a case, t sec after the kill (before it, t < 0: Spirit alone, the rule over and no buffs) */
+/** whether Insight is up t sec after the kill */
+export const insightUp = (o: Setup, t: number) => o.insight !== null && t >= o.insight && t < o.insight + INSIGHT.secs;
+
+/** mana a second in a case, t sec after the kill (before it, t < 0: Spirit alone, the rule over and no Soul Harvest, but
+    Insight if it was up) */
 export function rate(c: Case, t: number, o: Setup) {
-  if (t < 0) return perSec(o.spirit);
+  const per = perSec(insightUp(o, t) ? o.spirit * (1 + INSIGHT.pct / 100) : o.spirit);
+  if (t < 0) return per;
   const sh = c.endsWith('SH'), rank = sh ? o.rank : 0, more = boost(rank), kept = 0.5 * rank;
-  const per = perSec(t < o.insight ? o.spirit * (1 + INSIGHT.pct / 100) : o.spirit);
   if (c.startsWith('cast')) return per * more * kept;   // under the rule the whole time
   const spirit = t < ruleLeft(o) ? per * more * kept : per * more;   // under the rule until it runs out
   return spirit + (c.startsWith('drink') ? (o.drink / BUFF_SECS) * more : 0);   // a drink isn't held back by the rule
 }
-/** where a rate can change: the start of counting, the kill, the end of the rule, the end of Insight, the end of the buff */
-export const breaks = (o: Setup) => [...new Set([Math.min(0, o.from), 0, ruleLeft(o), Math.min(Math.max(o.insight, 0), BUFF_SECS), BUFF_SECS])].sort((a, b) => a - b);
+/** where a rate can change: the start of counting, the kill, the end of the rule, Insight's start and end, the end of
+    the buff (all inside the span counted) */
+export const breaks = (o: Setup) => {
+  const lo = Math.min(0, o.from), inSpan = (t: number) => Math.min(BUFF_SECS, Math.max(lo, t));
+  const ins = o.insight === null ? [] : [inSpan(o.insight), inSpan(o.insight + INSIGHT.secs)];
+  return [...new Set([lo, 0, ruleLeft(o), ...ins, BUFF_SECS])].sort((a, b) => a - b);
+};
 /** mana gained in a case between two times (the rate is flat between the breaks, so this is exact) */
 export function gain(c: Case, from: number, to: number, o: Setup) {
   const pts = [from, ...breaks(o).filter((b) => b > from && b < to), to];
