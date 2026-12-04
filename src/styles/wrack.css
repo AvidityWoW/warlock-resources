@@ -159,21 +159,21 @@
 .wr-stat .step-in{width:4.4em}
 /* Wracks: name | start | duration, with the column names once over them */
 .wr-casts{display:grid;grid-template-columns:max-content max-content max-content;justify-content:start;align-items:center;gap:10px 14px}
-/* the heading runs on over the buttons' narrow column; the column names sit centred over their boxes */
-.wr-casts>.wr-ph:first-child{white-space:nowrap;overflow:visible;width:0}
+/* the column names sit centred over their boxes, and stay put while the lines scroll under them */
 .wr-casts>.wr-col{justify-content:center;text-transform:none;letter-spacing:0;font-size:.78rem;font-weight:600}   /* plain, so they don't read on from the heading */
+/* (their background reaches over the gaps around them, so nothing shows through as the lines pass under) */
+.wr-casts>:is(.wr-col,:first-child){position:sticky;top:0;z-index:1;align-self:stretch;background:var(--bg);box-shadow:0 0 0 7px var(--bg),0 4px 0 7px var(--bg)}
 .wr-at{display:contents}
+.wr-at.off{display:none}   /* a Wrack not in use has no line */
+/* the heading, with how many Wracks beside it */
+.wr-casthead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.wr-count{display:inline-flex;align-items:center;gap:10px;font-size:.85rem;color:var(--muted)}
+/* the lines scroll after five */
+.wr-castbox{max-height:calc(26px + 5 * 36px + 5 * 10px);overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--scroll-thumb) transparent}
 
-/* each Wrack's button: its number in a box of its shade, filled while it's on; the line beside it dims while it's off */
-.wr-pick{display:grid;place-items:center;width:34px;height:34px;padding:0;border:1px solid color-mix(in srgb,var(--wc) 55%,var(--line));
-  border-radius:8px;background:transparent;color:var(--wc);font:inherit;font-size:.95rem;font-weight:700;cursor:pointer;
-  transition:background .15s,color .15s,border-color .15s,box-shadow .15s}
-.wr-pick:hover{border-color:var(--wc);background:color-mix(in srgb,var(--wc) 14%,transparent)}
-.wr-pick[aria-pressed="true"]{border-color:var(--wc);background:var(--wc);color:var(--bg);box-shadow:0 0 10px color-mix(in srgb,var(--wc) 45%,transparent)}
-.wr-pick[data-count="1"]{cursor:default}
-.wr-pick:focus-visible{outline:2px solid var(--wc);outline-offset:2px}
-.wr-at .step{transition:opacity .15s}
-.wr-at.off .step{opacity:.35;pointer-events:none}
+/* each Wrack's number, in a box filled with its shade */
+.wr-pick{display:grid;place-items:center;width:34px;height:34px;border-radius:8px;background:var(--wc);color:var(--bg);
+  font-size:.95rem;font-weight:700;box-shadow:0 0 10px color-mix(in srgb,var(--wc) 45%,transparent)}
 /* times to a thousandth of a second ("12.345 s") */
 .wr-casts .step-in{width:6.4em}
 .wr-casts .step-in:has(.step-unit) input{width:6ch}

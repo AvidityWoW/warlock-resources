@@ -5,7 +5,7 @@
 // (Of 107 halfway points inside a channel, 103 ticked; the 4 that didn't were within 0.2 s of the channel's edge, where
 // the server's tick timing blurs it.)
 // The timeline puts the DoTs on one global cooldown apart, in the order picked (Corruption, Siphon Life, Bane of Agony by
-// default, Corruption taken as instant), then up to five Wracks, none overlapping and each at least one GCD after the cast
+// default, Corruption taken as instant), then any number of Wracks, none overlapping and each at least one GCD after the cast
 // before it.
 // Each DoT can be recast any number of times. Recasts in Forever are lossy, with no pandemic or rollover: the one before ends on the spot,
 // its remaining ticks lost, and the new one starts over, its first tick a period later (Agony back at x0.5). A recast is a
@@ -19,7 +19,11 @@ import { cells, rankAt, CAP } from '../scripts/coefficient-detail';
 export const CHANNEL = 6;     // seconds
 export const GCD = 1.5;
 export const WRACK_LEVEL = 40;
-export const MAX_WRACKS = 5;
+/** the most Wracks: as many back-to-back channels as fit before END_MAX */
+export const MAX_WRACKS = 20;
+/** each Wrack's shade, wr-w0 to wr-w4 in wrack.css, round again after the fifth */
+export const SHADES = 5;
+export const shade = (w: number) => `wr-w${w % SHADES}`;
 export const LAST_START = 34; // the latest a Wrack can start on the 40 s timeline (the number boxes' max as the page loads)
 export const MAX_HASTE = 15;  // percent
 /** the server's batch window (seconds), with the options on (/wrack/batched/): a DoT tick in a channel's first 10 ms
@@ -302,7 +306,7 @@ export function timeline(wins: Win[], dots: DotLine[], wrackTick: number, missWh
   };
   // its number, under it
   // (w: the Wrack whose colour it takes, -2 for an added tick in the accent, -1 for a plain one)
-  const label = (cx: number, cy: number, n: number, w: number) => `<text class="wr-num${w !== -1 ? ` on${w >= 0 ? ` wr-w${w}` : ''}` : ''}" x="${f(cx)}" y="${f(cy + 19)}" text-anchor="middle">${n}</text>`;
+  const label = (cx: number, cy: number, n: number, w: number) => `<text class="wr-num${w !== -1 ? ` on${w >= 0 ? ` ${shade(w)}` : ''}` : ''}" x="${f(cx)}" y="${f(cy + 19)}" text-anchor="middle">${n}</text>`;
   const STAGE = ['×0.5', '×1', '×1.5'];
   // each tick gets a bigger, invisible target on top that carries its mouseover label (scripts/wrack.ts shows it)
   const hit = (cx: number, cy: number, tip: string) => { hits += `<circle class="wr-hit" cx="${f(cx)}" cy="${cy}" r="10" data-tip="${tip}"/>`; };
@@ -310,11 +314,11 @@ export function timeline(wins: Win[], dots: DotLine[], wrackTick: number, missWh
   const many = starts.length > 1;
   starts.forEach((start, w) => {
     const wx = x(start), ww = x(wins[w][1]) - x(start), hx = wx + ww / 2;
-    g += `<rect class="wr-window wr-w${w}" data-drag="${w}" x="${f(wx)}" y="${TOP}" width="${f(ww)}" height="${rows * ROW}" rx="6"/>`;
+    g += `<rect class="wr-window ${shade(w)}" data-drag="${w}" x="${f(wx)}" y="${TOP}" width="${f(ww)}" height="${rows * ROW}" rx="6"/>`;
     // its two sides: drag them in or out to change how long it channels (under the tick targets, which win where they meet)
     for (const [side, ex] of [['l', wx], ['r', wx + ww]] as const)
-      g += `<rect class="wr-edge wr-w${w}" data-edge="${w}" data-side="${side}" x="${f(ex - 5)}" y="${TOP}" width="10" height="${rows * ROW}"><title>Drag to ${side === 'l' ? 'start sooner or later' : 'channel longer or shorter'}</title></rect>`;
-    g += `<g class="wr-handle wr-w${w}" data-drag="${w}"><rect class="wr-grab" x="${f(hx - 30)}" y="${TOP - 30}" width="60" height="30"/><rect x="${f(hx - 22)}" y="${TOP - 22}" width="44" height="18" rx="9"/>`
+      g += `<rect class="wr-edge ${shade(w)}" data-edge="${w}" data-side="${side}" x="${f(ex - 5)}" y="${TOP}" width="10" height="${rows * ROW}"><title>Drag to ${side === 'l' ? 'start sooner or later' : 'channel longer or shorter'}</title></rect>`;
+    g += `<g class="wr-handle ${shade(w)}" data-drag="${w}"><rect class="wr-grab" x="${f(hx - 30)}" y="${TOP - 30}" width="60" height="30"/><rect x="${f(hx - 22)}" y="${TOP - 22}" width="44" height="18" rx="9"/>`
       + (many ? `<text x="${f(hx)}" y="${TOP - 9}" text-anchor="middle">${w + 1}</text>`
         : [-5, 0, 5].map((d) => `<line x1="${f(hx + d)}" x2="${f(hx + d)}" y1="${TOP - 17}" y2="${TOP - 9}"/>`).join(''))
       + `<title>Drag to move Wrack${many ? ` ${w + 1}` : ''}</title></g>`;
@@ -334,12 +338,12 @@ export function timeline(wins: Win[], dots: DotLine[], wrackTick: number, missWh
   g += `<text class="wr-name" x="${LABEL - 12}" y="${y(0) + 5}" text-anchor="end">Wrack</text>`;
   starts.forEach((start, w) => {
     const n = ticksIn(wins[w][1] - start);   // a tick each full second of the channel
-    g += `<rect class="wr-chan wr-w${w}" x="${f(x(start))}" y="${y(0) - 7}" width="${f(x(wins[w][1]) - x(start))}" height="14" rx="7"/>`;
+    g += `<rect class="wr-chan ${shade(w)}" x="${f(x(start))}" y="${y(0) - 7}" width="${f(x(wins[w][1]) - x(start))}" height="14" rx="7"/>`;
     // how long it channels, over its tick dots
-    g += `<text class="wr-dur wr-w${w}" x="${f((x(start) + x(wins[w][1])) / 2)}" y="${y(0) - 12}" text-anchor="middle">${+(wins[w][1] - start).toFixed(3)} s</text>`;
+    g += `<text class="wr-dur ${shade(w)}" x="${f((x(start) + x(wins[w][1])) / 2)}" y="${y(0) - 12}" text-anchor="middle">${+(wins[w][1] - start).toFixed(3)} s</text>`;
     for (let k = 1; k <= n; k++) {
       const t = start + k;
-      g += `<circle class="wr-tick wr-own wr-w${w}" cx="${f(x(t))}" cy="${y(0)}" r="2.8"/>` + label(x(t), y(0), k, -1);
+      g += `<circle class="wr-tick wr-own ${shade(w)}" cx="${f(x(t))}" cy="${y(0)}" r="2.8"/>` + label(x(t), y(0), k, -1);
       hit(x(t), y(0), `Wrack${many ? ` ${w + 1}` : ''} · tick ${k} of ${n} · ${secs(t)} · ${wrackTick} damage`);
     }
   });
@@ -396,7 +400,7 @@ export function timeline(wins: Win[], dots: DotLine[], wrackTick: number, missWh
       // inside a channel but missed by the batch: a dotted hollow circle in the shade of the Wrack it fell in
       const late = channelOf(t, wins), why = late >= 0 ? missWhy(t) : undefined;
       if (why) {
-        g += `<circle class="wr-miss wr-w${late}" cx="${f(x(t))}" cy="${yy}" r="5"/>`;
+        g += `<circle class="wr-miss ${shade(late)}" cx="${f(x(t))}" cy="${yy}" r="5"/>`;
         hit(x(t), yy, `${d.name} · missed tick at ${secs(t)}&#10;${why}, so the batch misses it`);
         continue;
       }
@@ -406,7 +410,7 @@ export function timeline(wins: Win[], dots: DotLine[], wrackTick: number, missWh
     d.ticks.forEach((t, k) => {
       if (t.t > SPAN + 1e-9) return;   // a recast's ticks can run past the end of the timeline (they still count in the table)
       // a sub-tick a Wrack switched on is filled, glowing in that Wrack's colour; the DoT's own stay hollow, where they always are
-      const cls = `wr-tick${t.added ? ` wr-fast wr-w${t.channel}` : re(t.t)}`;
+      const cls = `wr-tick${t.added ? ` wr-fast ${shade(t.channel)}` : re(t.t)}`;
       g += mark(x(t.t), yy, t.added ? 5 : 4, cls, t.stage) + label(x(t.t), yy, k + 1, t.added ? t.channel : -1);
       hit(x(t.t), yy, `${d.name} · tick ${k + 1} · ${secs(t.t)} · ${+t.amount.toFixed(1)} damage`
         + `${t.stage !== undefined ? ` (${STAGE[t.stage]} base)` : ''}${t.added ? ` · a sub-tick switched on by Wrack${many ? ` ${t.channel + 1}` : ''}` : ''}`);
@@ -510,7 +514,7 @@ export function wrackView(v: View) {
     + `<td class="num">${x.ticks}</td><td class="num">${n0(x.extra)}</td><td class="num gain">+${n0(x.own + x.extra)}</td></tr>`;
   const takeaway = `<table class="dtable wr-sum wr-boxed"><thead><tr><th>Wrack</th><th class="num">Channels</th><th class="num">Own damage</th>`
     + `<th class="num">Extra ticks</th><th class="num">Extra damage</th><th class="num">Adds</th></tr></thead><tbody>`
-    + each.map((x, i) => line(`<span class="wr-dot wr-w${i}" aria-hidden="true"></span>${i + 1}<span class="wr-rk wr-when">${x.when}</span>`, x)).join('')
+    + each.map((x, i) => line(`<span class="wr-dot ${shade(i)}" aria-hidden="true"></span>${i + 1}<span class="wr-rk wr-when">${x.when}</span>`, x)).join('')
     + (nW > 1 ? line('All', { when: '', own: sumRow('own'), ticks: sumRow('ticks'), extra: sumRow('extra') }, 'tot') : '')
     + `</tbody></table>${extraTicks ? '' : '<p class="muted wr-none">Your DoTs have run out by then, so Wrack only does its own damage.</p>'}`;
   // the other GCD casts, and the channel each one cuts off (one that ends early, right where it's cast)

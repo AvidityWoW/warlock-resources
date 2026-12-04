@@ -2,7 +2,7 @@
 // The Wrack page, drawn by src/pages/wrack.astro and, with the 10 ms batch option, by src/pages/wrack/batched.astro.
 import Layout from '../layouts/Layout.astro';
 import Stepper from './Stepper.astro';
-import { wrackView, CHANNEL, CAP, DEFAULT_STARTS, LAST_START, DOT_KEYS, MIN_DUR, FIRST_START, STEP, MAX_HASTE, RECAST_LAST, GCD_KEYS, MAX_RECASTS, END_MIN, END_MAX } from '../lib/wrack';
+import { wrackView, CHANNEL, CAP, DEFAULT_STARTS, LAST_START, DOT_KEYS, MIN_DUR, FIRST_START, STEP, MAX_HASTE, RECAST_LAST, GCD_KEYS, MAX_RECASTS, MAX_WRACKS, SHADES, END_MIN, END_MAX } from '../lib/wrack';
 import { ranked } from '../data/coefficient-ranks';
 import '../styles/wrack.css';
 
@@ -66,15 +66,21 @@ const patch = [
           </div>
         </div>
         <div class="wr-panel">
+          <div class="wr-casthead">
+            <div class="wr-ph">Wracks</div>
+            <label class="wr-count"><span>How many</span><Stepper id="wr-count" label="number of Wracks" min={1} max={MAX_WRACKS} value={1} /></label>
+          </div>
+          <div class="wr-castbox">
           <div class="wr-casts">
-            <div class="wr-ph">Wracks</div><span class="wr-ph wr-col" aria-hidden="true">Starts at</span><span class="wr-ph wr-col" aria-hidden="true">Channels for</span>
+            <span aria-hidden="true"></span><span class="wr-ph wr-col" aria-hidden="true">Starts at</span><span class="wr-ph wr-col" aria-hidden="true">Channels for</span>
             {DEFAULT_STARTS.map((t, i) => (
-              <div class:list={['wr-at', `wr-w${i}`, { off: i > 0 }]} data-i={i}>
-                <button type="button" class="wr-pick" data-count={i + 1} aria-pressed={i === 0 ? 'true' : 'false'} aria-label={`Wrack ${i + 1}`} title={i ? `Turn Wrack ${i + 1} on or off` : 'Wrack 1 is always on'}>{i + 1}</button>
+              <div class:list={['wr-at', `wr-w${i % SHADES}`, { off: i > 0 }]} data-i={i}>
+                <span class="wr-pick" aria-hidden="true">{i + 1}</span>
                 <Stepper id={`wr-at-${i}`} aria-label={`Wrack ${i + 1} starts at`} label={`Wrack ${i + 1}'s start`} min={FIRST_START} max={LAST_START} step={STEP} value={t} unit="s" />
                 <Stepper id={`wr-for-${i}`} aria-label={`Wrack ${i + 1} channels for`} label={`Wrack ${i + 1}'s duration`} min={MIN_DUR} max={CHANNEL} step={STEP} value={CHANNEL} unit="s" />
               </div>
             ))}
+          </div>
           </div>
         </div>
         <div class="wr-panel">

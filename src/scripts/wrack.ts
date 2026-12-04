@@ -1,6 +1,6 @@
 // Wrack page: the number of Wracks and their start times (boxes, or drag their windows on the timeline), the level, spell
 // power, haste and fight's end, each DoT's recasts and the other GCD casts redraw the timeline and the table.
-import { wrackView, ranFor, settle, lengthen, resizeStart, refit, earliest, latest, longest, gcdAt, defaultStarts, firstStart, placeRecast, refitRecasts, recastTimes, recastsOf, dotTiming, windowsOf, lastStart, recastLast, scaleOf, rcOf, CAP, GEOM, CHANNEL, MAX_HASTE, MIN_DUR, STEP, MAX_RECASTS, END_MIN, END_MAX, DOT_KEYS, type View } from '../lib/wrack';
+import { wrackView, ranFor, settle, lengthen, resizeStart, refit, earliest, latest, longest, gcdAt, defaultStarts, firstStart, placeRecast, refitRecasts, recastTimes, recastsOf, dotTiming, windowsOf, lastStart, recastLast, scaleOf, rcOf, CAP, GEOM, CHANNEL, MAX_HASTE, MIN_DUR, STEP, MAX_RECASTS, MAX_WRACKS, END_MIN, END_MAX, DOT_KEYS, type View } from '../lib/wrack';
 
 document.addEventListener('astro:page-load', () => {
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T | null;
@@ -11,7 +11,8 @@ document.addEventListener('astro:page-load', () => {
   document.addEventListener('astro:before-swap', () => ctl.abort(), { once: true });
 
   // each Wrack's button, down the left of its line: lit in its shade while it's on
-  const counts = [...document.querySelectorAll<HTMLButtonElement>('.wr-casts [data-count]')];
+  // how many Wracks, and the box their lines scroll in (after five)
+  const countBox = $<HTMLInputElement>('wr-count')!, castBox = document.querySelector<HTMLElement>('.wr-castbox')!;
   // each Wrack's line: its start and its duration
   const ats = [...document.querySelectorAll<HTMLElement>('.wr-at')].map((el, i) => ({ el, n: $<HTMLInputElement>(`wr-at-${i}`)!, d: $<HTMLInputElement>(`wr-for-${i}`)! }));
   // level and spell power: a slider and its number box each
@@ -76,9 +77,9 @@ document.addEventListener('astro:page-load', () => {
   const h = () => v.haste / 100;
 
   const render = () => {
-    counts.forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.count! <= v.starts.length)));
+    if (document.activeElement !== countBox) countBox.value = String(v.starts.length);
     ats.forEach(({ el, n, d }, i) => {
-      // a Wrack that's off keeps its line, dimmed, with its boxes blank and shut
+      // a Wrack not in use has no line
       const off = i >= v.starts.length;
       el.classList.toggle('off', off);
       n.disabled = d.disabled = off;
@@ -141,10 +142,11 @@ document.addEventListener('astro:page-load', () => {
     document.dispatchEvent(new Event('change'));
   };
 
-  // how many Wracks: a Wrack's button turns it on, with those before it, or off, with those after it (the first stays
-  // on). A new one goes straight after the last, or they all go back to the defaults if there's no room.
-  for (const b of counts) b.addEventListener('click', () => {
-    const k = +b.dataset.count!, n = k === v.starts.length && k > 1 ? k - 1 : k;
+  // how many Wracks: fewer drops the last ones; a new one goes straight after the last, or they all go back to the defaults
+  // if there's no room (and none is added if even they don't fit before the end)
+  countBox.addEventListener('input', () => {
+    if (countBox.value === '') return;
+    const n = clamp(+countBox.value, 1, MAX_WRACKS), grew = n > v.starts.length;
     const next = [...v.starts.slice(0, n)], durs = [...v.durs.slice(0, n)];
     // a new one goes once the last has ended, and at least a GCD after it was cast
     while (next.length < n) {
@@ -153,12 +155,14 @@ document.addEventListener('astro:page-load', () => {
       durs.push(CHANNEL);
     }
     const fits = next[n - 1] <= last(), d = defaultStarts(h()).slice(0, n);
-    if (!fits && d[n - 1] > last()) return;   // no room for it before the fight's end
+    if (!fits && d[n - 1] > last()) { render(); return; }   // no room for it before the fight's end
     v.starts = fits ? next.map((t) => +t.toFixed(3)) : d;
     v.durs = fits ? durs : Array(n).fill(CHANNEL);
     makeWay();
     render();
+    if (grew) castBox.scrollTop = castBox.scrollHeight;   // the new line in view
   }, on);
+  countBox.addEventListener('change', (e) => { if (e.isTrusted) render(); }, on);
   ats.forEach(({ n, d }, i) => {
     n.addEventListener('input', () => { if (n.value !== '') { v.starts = settle(v.starts, i, +n.value, h(), rt(), last()); render(); } }, on);
     d.addEventListener('input', () => { if (d.value !== '') { v.durs = lengthen(v.starts, v.durs, i, +d.value, cuts()); render(); } }, on);
