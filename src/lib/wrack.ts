@@ -5,21 +5,22 @@
 // (Of 107 halfway points inside a channel, 103 ticked; the 4 that didn't were within 0.2 s of the channel's edge, where
 // the server's tick timing blurs it.)
 // The timeline puts the DoTs on one global cooldown apart, in the order picked (Corruption, Siphon Life, Bane of Agony by
-// default, Corruption taken as instant), then up to four Wracks, none overlapping and each at least one GCD after the cast
+// default, Corruption taken as instant), then up to five Wracks, none overlapping and each at least one GCD after the cast
 // before it.
-// Each DoT can be recast once. Recasts in Forever are lossy, with no pandemic or rollover: the one before ends on the spot,
+// Each DoT can be recast any number of times. Recasts in Forever are lossy, with no pandemic or rollover: the one before ends on the spot,
 // its remaining ticks lost, and the new one starts over, its first tick a period later (Agony back at x0.5). A recast is a
 // cast like any other, a GCD clear of the rest, and one during a channel cuts it off.
 // Up to three other GCD casts (an instant Shadow Bolt from Nightfall, say) go on their own row: like a recast, each is a
 // GCD clear of the rest, and one during a channel cuts it off.
+// With a fixed end (the fight ends then), nothing after it counts: channels stop there, and DoT ticks past it are dropped.
 import { ranked, type Rank } from '../data/coefficient-ranks';
 import { cells, rankAt, CAP } from '../scripts/coefficient-detail';
 
 export const CHANNEL = 6;     // seconds
 export const GCD = 1.5;
 export const WRACK_LEVEL = 40;
-export const MAX_WRACKS = 4;
-export const LAST_START = 34; // the latest a Wrack can start on the timeline (a full channel still fits before 40 s)
+export const MAX_WRACKS = 5;
+export const LAST_START = 34; // the latest a Wrack can start on the 40 s timeline (the number boxes' max as the page loads)
 export const MAX_HASTE = 15;  // percent
 /** the server's batch window (seconds), with the options on (/wrack/batched/): a DoT tick in a channel's first 10 ms
  *  (start), its last (end; Wrack's own last tick still lands), or the 10 ms around a recast straight after the channel
@@ -62,7 +63,9 @@ export interface Tick { t: number; amount: number; boosted: boolean; extra: bool
   /** one of the ticks Wrack adds, halfway between two of the DoT's own (which never move) */
   added?: boolean }
 /** one application of a DoT: cast at on, cut off at off (by a recast), or run out there (off === end) */
-export interface App { on: number; off: number; end: number }
+export interface App { on: number; off: number; end: number;
+  /** a recast's key in Recasts (which ring on the timeline drags it) */
+  key?: string }
 /** one of its own ticks a recast threw away */
 export interface Lost { t: number; amount: number; stage?: number; by: number }
 export interface DotLine {
@@ -102,7 +105,7 @@ export function dotTiming(key: string, level: number) {
 
 /** ons: when it's cast, first and then any recast, in order. missed: a halfway point inside a channel that still doesn't
  *  tick (the 10 ms batch, on /wrack/batched/) */
-export function dotLine(key: string, level: number, sp: number, wins: Win[], ons: number[], missed: (t: number) => boolean = () => false): DotLine {
+export function dotLine(key: string, level: number, sp: number, wins: Win[], ons: number[], missed: (t: number) => boolean = () => false, end = Infinity): DotLine {
   const { s, i, learned } = rankFor(key, level);
   const r = s.forever[i], c = cells(r, level, sp, s.agony);
   const period = (r.period ?? 0) / 1000, duration = (r.dur ?? 0) / 1000, n = r.ticks;
@@ -120,12 +123,13 @@ export function dotLine(key: string, level: number, sp: number, wins: Win[], ons
     for (let k = 1; k <= n; k++) {
       const own = on + k * period, half = on + (k - 0.5) * period;
       // with Wrack: its own ticks, where they always are, and a tick halfway before each one that lands while Wrack channels
-      if (half <= off + 1e-9) {
+      if (half <= off + 1e-9 && half <= end + 1e-9) {
         subs.push(half);
         const channel = channelOf(half, wins);
         if (channel >= 0 && !missed(half))
           ticks.push({ t: half, amount: amount(half, on), boosted: true, channel, added: true, extra: true, ...st(half, on) });
       }
+      if (own > end + 1e-9) continue;   // past the end of the fight
       if (own > off + 1e-9) { lost.push({ t: own, amount: amount(own, on), by: off, ...st(own, on) }); continue; }
       const channel = channelOf(own, wins);
       normalTicks.push({ t: own, amount: amount(own, on) });
@@ -148,10 +152,20 @@ const up = (x: number) => +(Math.ceil(x / STEP - 1e-6) * STEP).toFixed(3), down 
 /** the earliest the first Wrack can go: one GCD after the last DoT is cast */
 export const firstStart = (h = 0) => up(DOT_KEYS.length * gcdAt(h));
 export const FIRST_START = firstStart(0);
+/** the fight's end (seconds), if fixed, sets the timeline's length and the latest each cast can go */
+export const spanOf = (end?: number) => (end != null ? Math.max(10, Math.ceil(end / 5 - 1e-9) * 5) : 40);
+/** the latest the last Wrack can start: with a fixed end, half a second before it; without, a full channel before END_MAX
+ *  (the timeline grows to fit, as it does for the recasts) */
+export const lastStart = (end?: number) => (end != null ? Math.max(FIRST_START, down(end - MIN_DUR)) : down(END_MAX - CHANNEL));
+/** the latest a recast or other GCD cast can go: with a fixed end, before it; without, anywhere up to END_MAX (the
+ *  timeline grows to fit) */
+export const recastLast = (end?: number) => (end != null ? down(end - STEP) : down(END_MAX - STEP));
+/** the shortest and longest fixed end */
+export const END_MIN = 10, END_MAX = 120;
 /** the earliest Wrack i can be cast: one GCD after the one before. Recast during that one's channel, it cuts it off. */
 export const earliest = (starts: number[], i: number, h = 0) => (i ? up(starts[i - 1] + gcdAt(h)) : firstStart(h));
 /** the latest Wrack i can be cast: one GCD before the next (which cuts its channel off if it comes first) */
-export const latest = (starts: number[], i: number, h = 0) => (i < starts.length - 1 ? down(starts[i + 1] - gcdAt(h)) : LAST_START);
+export const latest = (starts: number[], i: number, h = 0, last = LAST_START) => (i < starts.length - 1 ? down(starts[i + 1] - gcdAt(h)) : last);
 /** the longest Wrack i can be set to channel: a full channel, or the gap before the next cast (a Wrack or a recast, cuts) */
 export const longest = (starts: number[], i: number, cuts: number[] = []) =>
   +Math.min(CHANNEL, (i < starts.length - 1 ? starts[i + 1] : Infinity) - starts[i], nextCut(starts[i], cuts) - starts[i]).toFixed(3);
@@ -168,9 +182,9 @@ export function fit(t: number, others: number[], lo: number, hi: number, g: numb
 /** move one Wrack's cast, in 0.001 s steps, at least a GCD after the one before and before the one after (it stops there
  *  rather than pushing them), and a GCD clear of any recast (rec), hopping over one to the other side.
  *  Its own length is kept: a channel the next cast cuts off grows back if it moves away. */
-export function settle(starts: number[], moved: number, to: number, h = 0, rec: number[] = []) {
+export function settle(starts: number[], moved: number, to: number, h = 0, rec: number[] = [], last = LAST_START) {
   const out = [...starts];
-  out[moved] = fit(to, rec, earliest(out, moved, h), latest(out, moved, h), gcdAt(h)) ?? out[moved];
+  out[moved] = fit(to, rec, earliest(out, moved, h), latest(out, moved, h, last), gcdAt(h)) ?? out[moved];
   return out;
 }
 /** change one Wrack's duration, 0.5 s to a full channel in 0.001 s steps, no longer than the gap before the next cast */
@@ -182,11 +196,11 @@ export function lengthen(starts: number[], durs: number[], i: number, to: number
 export const MIN_DUR = 0.5;
 /** drag a Wrack's left side: its cast moves, the end of its channel stays put (so it channels longer or shorter), from a
  *  GCD after the cast before (cutting a Wrack off) to 0.5 s before its end, and no more than 6 s before it */
-export function resizeStart(starts: number[], durs: number[], i: number, to: number, h = 0, rec: number[] = []) {
+export function resizeStart(starts: number[], durs: number[], i: number, to: number, h = 0, rec: number[] = [], last = LAST_START) {
   const g = gcdAt(h), end = windowsOf(starts, durs, rec)[i][1];
   // a GCD clear of the recasts either side of the channel
   const lo = Math.max(earliest(starts, i, h), end - CHANNEL, ...rec.filter((c) => c < end - 1e-9).map((c) => up(c + g)));
-  const hi = Math.min(end - MIN_DUR, latest(starts, i, h), ...rec.filter((c) => c >= end - 1e-9).map((c) => down(c - g)));
+  const hi = Math.min(end - MIN_DUR, latest(starts, i, h, last), ...rec.filter((c) => c >= end - 1e-9).map((c) => down(c - g)));
   const start = Math.min(hi, Math.max(lo, snap(to)));
   const s2 = [...starts], d2 = [...durs];
   s2[i] = +start.toFixed(3); d2[i] = +(end - start).toFixed(3);
@@ -194,31 +208,43 @@ export function resizeStart(starts: number[], durs: number[], i: number, to: num
 }
 /** after the haste changes (from was to h): each Wrack moved later if it's now inside the GCD of the cast before, or all
  *  of them back to their defaults if that pushes the last past the end of the timeline */
-export function refit(starts: number[], h = 0, was = 0) {
+export function refit(starts: number[], h = 0, was = 0, last = LAST_START) {
   const out = [...starts];
   // one cast right after the one before (as early as it could go) stays right after it
   for (let i = 0; i < out.length; i++)
     out[i] = Math.abs(starts[i] - earliest(starts, i, was)) < 1e-6 ? earliest(out, i, h) : Math.max(out[i], earliest(out, i, h));
-  return out[out.length - 1] <= LAST_START ? out : defaultStarts(h).slice(0, out.length);
+  if (out[out.length - 1] <= last) return out;
+  // back to the defaults, and as many of them as fit before the end
+  const d = defaultStarts(h).slice(0, out.length);
+  while (d.length > 1 && d[d.length - 1] > last) d.pop();
+  return d;
 }
 
 /** the other GCD casts, kept with the recasts (by these keys) so the Wracks and recasts make way for them alike */
 export const GCD_KEYS = ['gcd1', 'gcd2', 'gcd3'] as const;
 export const isGcd = (k: string) => (GCD_KEYS as readonly string[]).includes(k);
-/** each DoT's recast, by its key (one each at most), and each other GCD cast, by its GCD_KEYS key; a time, or missing for none */
+/** each DoT's recasts, keyed "<DoT key>#<n>" (any number of them, n just keeps them apart), and each other GCD cast, by its
+ *  GCD_KEYS key; a time, or missing for none */
 export type Recasts = Partial<Record<string, number>>;
-/** the latest a recast can go */
+/** the latest a recast can go on the 40 s timeline (the number boxes' max as the page loads) */
 export const RECAST_LAST = 38;
+/** the most recasts of one DoT */
+export const MAX_RECASTS = 10;
+/** the DoT a recast's key belongs to (none for another GCD cast) */
+export const dotOfKey = (k: string) => (k.includes('#') ? k.slice(0, k.indexOf('#')) : null);
+/** one DoT's recasts, in the order they're cast */
+export const recastsOf = (rec: Recasts | undefined, dot: string) =>
+  Object.entries(rec ?? {}).filter((e): e is [string, number] => e[1] != null && dotOfKey(e[0]) === dot).sort((a, b) => a[1] - b[1]);
 /** put one DoT's recast at t, or as near as it can go: after the opening casts, by RECAST_LAST, a GCD clear of the Wracks
  *  and the other recasts; null if there's no room */
-export const placeRecast = (t: number, starts: number[], rec: Recasts, key: string, h = 0) =>
-  fit(t, [...starts, ...Object.entries(rec).filter(([k, x]) => k !== key && x != null).map(([, x]) => x!)], firstStart(h), RECAST_LAST, gcdAt(h));
+export const placeRecast = (t: number, starts: number[], rec: Recasts, key: string, h = 0, last = RECAST_LAST) =>
+  fit(t, [...starts, ...Object.entries(rec).filter(([k, x]) => k !== key && x != null).map(([, x]) => x!)], firstStart(h), last, gcdAt(h));
 /** after the Wracks move (more of them, or the haste): each recast moved to the nearest place still free, or dropped */
-export function refitRecasts(rec: Recasts, starts: number[], h = 0) {
+export function refitRecasts(rec: Recasts, starts: number[], h = 0, last = RECAST_LAST) {
   const out: Recasts = {};
   for (const [k, t] of Object.entries(rec)) {
     if (t == null) continue;
-    const at = placeRecast(t, starts, out, k, h);
+    const at = placeRecast(t, starts, out, k, h, last);
     if (at != null) out[k] = at;
   }
   return out;
@@ -237,18 +263,32 @@ export { CAP };
 /* ---------- the timeline drawing: one SVG, coloured by classes in wrack.css so it follows the theme ---------- */
 
 const W = 800, LABEL = 172, RIGHT = 38, ROW = 52, TOP = 30, AXIS = 30;
-const SPAN = 40;   // seconds shown
-/** the drawing's layout, for turning a point on it back into a time (dragging the channel) */
-export const GEOM = { W, LABEL, RIGHT, SPAN, ROW };
+/** how many recast colours there are (wr-rc0 and on, in wrack.css); recast j of a DoT takes the (j-1)th, round again
+ *  after the last */
+export const RECAST_COLOURS = 5;
+export const rcOf = (j: number) => `wr-rc${(Math.max(1, j) - 1) % RECAST_COLOURS}`;
+/** the drawing's layout, for turning a point on it back into a time (dragging the channel); the seconds shown are
+ *  spanOf(the fixed end) */
+export const GEOM = { W, LABEL, RIGHT, ROW };
+/** the most seconds the chart's width shows; a longer timeline draws wider at the same scale, and the chart scrolls */
+export const VIEW = 40;
+/** drawing units per second, and the drawing's width, for a timeline span seconds long */
+export const scaleOf = (span: number) => {
+  const px = (W - LABEL - RIGHT) / Math.min(span, VIEW);
+  return { px, width: LABEL + RIGHT + span * px };
+};
 
 /** one of the other GCD casts: which (1 to 3), when, and what it does to a channel (for its label) */
 export interface GcdCast { key: string; n: number; t: number; note: string;
   /** the global cooldown it takes (seconds) */
   len: number }
 
-export function timeline(wins: Win[], dots: DotLine[], wrackTick: number, missWhy: (t: number) => string | undefined = () => undefined, gcds: GcdCast[] = []) {
+export function timeline(wins: Win[], dots: DotLine[], wrackTick: number, missWhy: (t: number) => string | undefined = () => undefined, gcds: GcdCast[] = [], end?: number, span = spanOf(end)) {
+  const SPAN = span, every = 5;   // the grid and axis every 5 s
   const starts = wins.map((w) => w[0]);
-  const x = (t: number) => LABEL + (Math.min(t, SPAN) / SPAN) * (W - LABEL - RIGHT);
+  // past VIEW seconds the drawing grows wider (k times the chart's width) rather than squeezing, and the chart scrolls
+  const { px, width: WD } = scaleOf(SPAN), k = WD / W;
+  const x = (t: number) => LABEL + Math.min(t, SPAN) * px;
   const rows = 1 + dots.length, H = TOP + rows * ROW + AXIS;
   const y = (row: number) => TOP + row * ROW + ROW / 2;
   const f = (n: number) => +n.toFixed(1);
@@ -289,7 +329,7 @@ export function timeline(wins: Win[], dots: DotLine[], wrackTick: number, missWh
       + `<title>Drag to move GCD ${c.n}</title></g>`;
   }
   // grid every 5 s
-  for (let t = 0; t <= SPAN; t += 5) g += `<line class="wr-grid" x1="${f(x(t))}" x2="${f(x(t))}" y1="${TOP}" y2="${TOP + rows * ROW}"/>`;
+  for (let t = 0; t <= SPAN; t += every) g += `<line class="wr-grid" x1="${f(x(t))}" x2="${f(x(t))}" y1="${TOP}" y2="${TOP + rows * ROW}"/>`;
   // Wrack: each channel's bar and its six ticks
   g += `<text class="wr-name" x="${LABEL - 12}" y="${y(0) + 5}" text-anchor="end">Wrack</text>`;
   starts.forEach((start, w) => {
@@ -299,7 +339,7 @@ export function timeline(wins: Win[], dots: DotLine[], wrackTick: number, missWh
     g += `<text class="wr-dur wr-w${w}" x="${f((x(start) + x(wins[w][1])) / 2)}" y="${y(0) - 12}" text-anchor="middle">${+(wins[w][1] - start).toFixed(3)} s</text>`;
     for (let k = 1; k <= n; k++) {
       const t = start + k;
-      g += `<circle class="wr-tick wr-own wr-w${w}" cx="${f(x(t))}" cy="${y(0)}" r="4"/>` + label(x(t), y(0), k, -1);
+      g += `<circle class="wr-tick wr-own wr-w${w}" cx="${f(x(t))}" cy="${y(0)}" r="2.8"/>` + label(x(t), y(0), k, -1);
       hit(x(t), y(0), `Wrack${many ? ` ${w + 1}` : ''} · tick ${k} of ${n} · ${secs(t)} · ${wrackTick} damage`);
     }
   });
@@ -319,15 +359,17 @@ export function timeline(wins: Win[], dots: DotLine[], wrackTick: number, missWh
       + `<text class="wr-name" x="${LABEL - 12}" y="${yy + 5}" text-anchor="end">${d.name}</text></g>`;
     // what a recast cut off goes in a faint lane just above the row, clear of the new one's ticks
     const ghost = yy - 14;
-    // the recast's whole run is in the recast colour: its line, own ticks, notches and end (a tick on the recast's very
-    // moment still belongs to the one before)
-    const reOn = d.apps[1]?.on ?? Infinity, re = (t: number) => (t > reOn + 1e-9 ? ' wr-rerun' : '');
+    // each recast's whole run is in its own colour (recast 1, 2, 3 ... each different, so they stand apart): its line, own
+    // ticks, notches and end (a tick on a recast's very moment still belongs to the one before)
+    const appAt = (t: number) => d.apps.reduce((n, a, j) => (a.on < t - 1e-9 ? j : n), 0);
+    const re = (t: number) => { const j = appAt(t); return j ? ` wr-rerun ${rcOf(j)}` : ''; };
     d.apps.forEach((a, j) => {
       // its line while it runs; cut off by a recast, the rest it would have run is dashed, up in the lane
-      g += `<line class="wr-run${j ? ' wr-rerun' : ''}" x1="${f(x(a.on))}" x2="${f(x(a.off))}" y1="${yy}" y2="${yy}"/>`;
-      if (a.off < a.end - 1e-9) g += `<path class="wr-run wr-cut" d="M${f(x(a.off))} ${yy - 6}V${ghost}H${f(x(a.end))}"/>`;
+      g += `<line class="wr-run${j ? ` wr-rerun ${rcOf(j)}` : ''}" x1="${f(x(a.on))}" x2="${f(x(a.off))}" y1="${yy}" y2="${yy}"/>`;
+      // (the dashed rest in the colour of the recast that cut it off)
+      if (a.off < a.end - 1e-9) g += `<path class="wr-run wr-cut ${rcOf(j + 1)}" d="M${f(x(a.off))} ${yy - 6}V${ghost}H${f(x(a.end))}"/>`;
       // where it runs out, under its last tick (unless that's past the end of the timeline)
-      else if (a.end <= SPAN + 1e-9) g += `<line class="wr-endmark${j ? ' wr-rerun' : ''}" x1="${f(x(a.end))}" x2="${f(x(a.end))}" y1="${yy - 9}" y2="${yy + 9}"/>`;
+      else if (a.end <= SPAN + 1e-9) g += `<line class="wr-endmark${j ? ` wr-rerun ${rcOf(j)}` : ''}" x1="${f(x(a.end))}" x2="${f(x(a.end))}" y1="${yy - 9}" y2="${yy + 9}"/>`;
       if (!j) {
         g += `<circle class="wr-cast" cx="${f(x(a.on))}" cy="${yy}" r="3"/>`;
         hit(x(a.on), yy, `${d.name} · cast at ${secs(a.on)} · runs ${secs(d.duration)}, to ${secs(a.end)}`);
@@ -335,16 +377,16 @@ export function timeline(wins: Win[], dots: DotLine[], wrackTick: number, missWh
       }
       // the recast: a ring to drag along the row
       const cut = d.lost.filter((l) => Math.abs(l.by - a.on) < 1e-9), was = d.apps[j - 1];
-      g += `<g class="wr-recast" data-recast="${d.key}"><circle class="wr-grab" cx="${f(x(a.on))}" cy="${yy}" r="12"/>`
+      g += `<g class="wr-recast ${rcOf(j)}" data-recast="${a.key}"><circle class="wr-grab" cx="${f(x(a.on))}" cy="${yy}" r="12"/>`
         + `<circle cx="${f(x(a.on))}" cy="${yy}" r="6"/><circle class="wr-recast-in" cx="${f(x(a.on))}" cy="${yy}" r="2"/></g>`;
-      hit(x(a.on), yy, `${d.name} · recast at ${secs(a.on)} · runs to ${secs(a.end)}&#10;`
+      hit(x(a.on), yy, `${d.name} · recast${d.apps.length > 2 ? ` ${j}` : ''} at ${secs(a.on)} · runs to ${secs(a.end)}&#10;`
         + (cut.length ? `Cuts the one before off ${secs(was.end - a.on)} early: ${cut.length} tick${cut.length > 1 ? 's' : ''} lost (${+cut.reduce((s, l) => s + l.amount, 0).toFixed(1)} damage)`
           : 'Nothing lost: the one before had run out') + '&#10;Drag to move it');
     });
     // the ticks a recast threw away: faded, dashed, where they would have landed
     for (const l of d.lost) {
       if (l.t > SPAN + 1e-9) continue;
-      g += mark(x(l.t), ghost, 3.2, 'wr-tick wr-lost', l.stage);
+      g += mark(x(l.t), ghost, 3.2, `wr-tick wr-lost ${rcOf(d.apps.findIndex((a) => Math.abs(a.on - l.by) < 1e-9))}`, l.stage);
       hit(x(l.t), ghost,`${d.name} · lost tick · would have landed at ${secs(l.t)} for ${+l.amount.toFixed(1)} damage&#10;Cut off by the recast at ${secs(l.by)}`);
     }
     // its sub-ticks, halfway between its own: dormant notches, unless a Wrack channels over one and switches it on
@@ -372,9 +414,16 @@ export function timeline(wins: Win[], dots: DotLine[], wrackTick: number, missWh
   });
   // the time axis
   const ay = TOP + rows * ROW + 18;
-  for (let t = 0; t <= SPAN; t += 5) g += `<text class="wr-axis" x="${f(x(t))}" y="${ay}" text-anchor="middle">${t} s</text>`;
+  for (let t = 0; t <= SPAN; t += every) g += `<text class="wr-axis" x="${f(x(t))}" y="${ay}" text-anchor="middle">${t} s</text>`;
+  // the fixed end: a line, and everything after it dimmed (none of it counts)
+  if (end != null) {
+    const ex = x(end);
+    if (end < SPAN - 1e-9) g += `<rect class="wr-after" x="${f(ex)}" y="${TOP - 4}" width="${f(x(SPAN) - ex + RIGHT - 4)}" height="${rows * ROW + 8}"/>`;
+    g += `<line class="wr-endline" x1="${f(ex)}" x2="${f(ex)}" y1="${TOP - 4}" y2="${TOP + rows * ROW + 4}"/>`
+      + `<text class="wr-endlbl" x="${f(ex + 5)}" y="${TOP + 12}">End</text>`;
+  }
   g += hits;
-  return `<svg class="wr-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Timeline: your DoTs one GCD apart, Wrack channeled from ${starts.map((a) => `${a} s`).join(', ')}, and the ticks">${g}</svg>`;
+  return `<svg class="wr-svg" viewBox="0 0 ${f(WD)} ${H}"${k > 1 ? ` style="width:${f(k * 100)}%;min-width:${f(k * 560)}px"` : ''} role="img" aria-label="Timeline: your DoTs one GCD apart, Wrack channeled from ${starts.map((a) => `${a} s`).join(', ')}, and the ticks">${g}</svg>`;
 }
 
 /* ---------- the numbers under the timeline ---------- */
@@ -386,8 +435,10 @@ const n0 = (n: number) => String(Math.round(n));
 export interface View { starts: number[]; durs: number[]; level: number; sp: number; order: string[];
   /** haste, in percent */
   haste: number;
-  /** each DoT's recast, by its key */
+  /** each DoT's recasts and the other GCD casts (see Recasts) */
   recasts?: Recasts;
+  /** a fixed end (seconds): the fight ends then, and nothing after it counts */
+  end?: number;
   /** the 10 ms batch: a channel's first 10 ms (start), last 10 ms (end), the 10 ms around a back-to-back recast (between),
    *  any of them, don't switch on DoT ticks */
   batch?: Batch }
@@ -410,18 +461,24 @@ function zonesOf(wins: Win[], batch: Batch | undefined): Zone[] {
 
 /** everything the page draws for a view: the timeline, the table rows and the summary of what each Wrack adds */
 export function wrackView(v: View) {
-  const h = v.haste / 100, rec = v.recasts ?? {}, wins = windowsOf(v.starts, v.durs, recastTimes(rec));
+  // the end cuts a channel off like a cast would
+  const h = v.haste / 100, rec = v.recasts ?? {}, end = v.end ?? Infinity;
+  const wins = windowsOf(v.starts, v.durs, [...recastTimes(rec), ...(v.end != null ? [v.end] : [])]);
   // the batch's zones, where a halfway point inside a channel still doesn't tick (Wrack's own ticks aren't touched)
   const zones = zonesOf(wins, v.batch);
   const missWhy = (t: number) => zones.find((z) => t >= z.a - 1e-9 && t < z.b - 1e-9)?.why;
-  const dots = v.order.map((k, i) => dotLine(k, v.level, v.sp, wins, [+(i * gcdAt(h)).toFixed(3), ...(rec[k] != null ? [rec[k]!] : [])], (t) => !!missWhy(t)));
+  const dots = v.order.map((k, i) => {
+    const re = recastsOf(rec, k), d = dotLine(k, v.level, v.sp, wins, [+(i * gcdAt(h)).toFixed(3), ...re.map(([, t]) => t)], (t) => !!missWhy(t), end);
+    d.apps.forEach((a, j) => { if (j) a.key = re[j - 1][0]; });
+    return d;
+  });
   const w = wrackLine(v.level, v.sp), nW = v.starts.length;
   const wTicks = wins.reduce((a, [p, q]) => a + ticksIn(q - p), 0), wTotal = wTicks * w.perTick;
   const rows = dots.map((d) => {
     const later = d.learned ? '' : `<span class="wr-rk">rank 1, learned at ${ranked.find((x) => x.key === d.key)!.forever[0].learn}</span>`;
     // a recast: when, and what it threw away (in both columns, with Wrack and without)
-    const re = d.apps[1], lostDmg = d.lost.reduce((a, l) => a + l.amount, 0);
-    const recast = re ? `<span class="wr-rk wr-rk-re">recast at ${re.on.toFixed(3)} s${d.lost.length ? ` · ${d.lost.length} tick${d.lost.length > 1 ? 's' : ''} lost (${n0(lostDmg)})` : ''}</span>` : '';
+    const nRe = d.apps.length - 1, lostDmg = d.lost.reduce((a, l) => a + l.amount, 0);
+    const recast = nRe ? `<span class="wr-rk wr-rk-re">${nRe > 1 ? `recast ×${nRe}` : `recast at ${d.apps[1].on.toFixed(3)} s`}${d.lost.length ? ` · ${d.lost.length} tick${d.lost.length > 1 ? 's' : ''} lost (${n0(lostDmg)})` : ''}</span>` : '';
     const extra = d.totalWrack - d.totalNormal;
     return `<tr><th scope="row">${esc(d.name)}${later}${recast}</th>`
       + `<td class="num"><span class="wr-was">${d.ticksNormal} →</span> <b>${d.ticksWrack}</b></td>`
@@ -467,5 +524,9 @@ export function wrackView(v: View) {
       : `Cuts Wrack${nW > 1 ? ` ${i + 1}` : ''} off ${+(full[i][1] - t).toFixed(3)} s early${cut ? `: ${cut} Wrack tick${cut > 1 ? 's' : ''} lost` : ''}`;
     return [{ key, n: j + 1, t, note, len: gcdAt(h) }];
   });
-  return { svg: timeline(wins, dots, w.perTick, missWhy, gcds), rows: rows + wrackRow + totalRow, takeaway };
+  // the seconds shown: up to the fixed end, or without one, 40 s or more to take in every cast and channel and the last
+  // run of each DoT
+  const reach = Math.max(...dots.map((d) => d.apps[d.apps.length - 1].end), ...wins.map((x) => x[1]), ...gcds.map((c) => c.t + c.len));
+  const span = v.end != null ? spanOf(v.end) : Math.min(END_MAX, Math.max(40, Math.ceil(reach / 5 - 1e-9) * 5));
+  return { span, svg: timeline(wins, dots, w.perTick, missWhy, gcds, v.end, span), rows: rows + wrackRow + totalRow, takeaway };
 }

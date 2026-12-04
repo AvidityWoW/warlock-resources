@@ -2,7 +2,7 @@
 // The Wrack page, drawn by src/pages/wrack.astro and, with the 10 ms batch option, by src/pages/wrack/batched.astro.
 import Layout from '../layouts/Layout.astro';
 import Stepper from './Stepper.astro';
-import { wrackView, CHANNEL, CAP, DEFAULT_STARTS, LAST_START, DOT_KEYS, MIN_DUR, FIRST_START, STEP, MAX_HASTE, RECAST_LAST, GCD_KEYS } from '../lib/wrack';
+import { wrackView, CHANNEL, CAP, DEFAULT_STARTS, LAST_START, DOT_KEYS, MIN_DUR, FIRST_START, STEP, MAX_HASTE, RECAST_LAST, GCD_KEYS, MAX_RECASTS, END_MIN, END_MAX } from '../lib/wrack';
 import { ranked } from '../data/coefficient-ranks';
 import '../styles/wrack.css';
 
@@ -50,6 +50,11 @@ const patch = [
                 <Stepper id={`${x.id}-n`} label={x.name.toLowerCase()} min={x.min} max={x.max} value={x.value} unit={x.unit} />
               </div>
             ))}
+            <div class="wr-stat">
+              <label for="wr-end">Fight ends</label>
+              <span class="wr-stat-note muted">Nothing after it counts</span>
+              <Stepper id="wr-end" label="fight's end" min={END_MIN} max={END_MAX} step={0.01} placeholder="off" data-start="30" unit="s" title="A fixed end: the fight ends then, and nothing after it counts. Off for none." />
+            </div>
             {batched && <div class="wr-stat">
               <span class="wr-stat-name" id="wr-batch-l">10 ms batch</span>
               <span class="wr-batch" role="group" aria-labelledby="wr-batch-l">
@@ -73,16 +78,17 @@ const patch = [
           </div>
         </div>
         <div class="wr-panel">
-          <div class="wr-recasts">
-            <div class="wr-ph">Recasts</div><span class="wr-ph wr-col" aria-hidden="true">Recast at</span>
+          <div class="wr-recasts wr-redots">
+            <div class="wr-ph">Recasts</div><span class="wr-ph wr-col" aria-hidden="true">How many</span><span class="wr-ph wr-col wr-col-at" aria-hidden="true">At</span>
             {DOT_KEYS.map((k, i) => {
               const name = ranked.find((x) => x.key === k)!.name;
-              return (
-                <div class="wr-re off" data-key={k}>
-                  <button type="button" class="wr-bt" aria-pressed="false" title={`Recast ${name} or not. A recast cuts the one before off: its remaining ticks are lost.`}>{name}</button>
-                  <Stepper id={`wr-re-${i}`} aria-label={`${name} recast at`} label={`${name}'s recast`} min={FIRST_START} max={RECAST_LAST} step={STEP} unit="s" disabled />
+              return (<>
+                <div class="wr-rd" data-key={k}>
+                  <label class="wr-rname" for={`wr-rn-${i}`} title={`How many times to recast ${name}. A recast cuts the one before off: its remaining ticks are lost.`}>{name}</label>
+                  <Stepper id={`wr-rn-${i}`} label={`${name}'s recasts`} min={0} max={MAX_RECASTS} value={0} />
+                  <div class="wr-rlist"></div>
                 </div>
-              );
+              </>);
             })}
           </div>
         </div>
@@ -107,8 +113,8 @@ const patch = [
         <li><span class="k k-tick"></span>Tick</li>
         <li><span class="k k-fast"></span>Extra tick</li>
         <li><span class="k k-sub"></span>Halfway point, no channel</li>
-        <li><span class="k k-recast"></span>Recast</li>
-        <li><span class="k k-lost"></span>Tick lost to a recast</li>
+        <li><span class="wr-ks">{[0, 1, 2].map((i) => <span class={`k k-recast wr-rc${i}`}></span>)}</span>Recast 1, 2, 3…</li>
+        <li><span class="wr-ks">{[0, 1, 2].map((i) => <span class={`k k-lost wr-rc${i}`}></span>)}</span>Tick lost to a recast</li>
         <li class="wr-lg-gcd" hidden><span class="k k-gcd"></span>Other GCD cast</li>
         {batched && <li class="wr-lg-miss" hidden><span class="k k-miss"></span>Missed tick (batch)</li>}
         <li>Agony <span class="k k-s0"></span>×0.5 <span class="k k-s1"></span>×1 <span class="k k-s2"></span>×1.5</li>

@@ -2,11 +2,12 @@
 .wr-body{padding:16px}
 .wr-chart{overflow-x:auto;scrollbar-width:thin;scrollbar-color:var(--scroll-thumb) transparent}   /* on a phone the timeline scrolls sideways */
 .wr-svg{display:block;width:100%;min-width:560px;height:auto;font-family:inherit}
-/* each Wrack's shade (--wc): the site's purple, then a pinker, a bluer and a greener one; its window, handle, bar and the ticks it speeds up */
+/* each Wrack's shade (--wc): the site's purple, then a pinker, a bluer, a greener and an oranger one; its window, handle, bar and the ticks it speeds up */
 .wr-w0{--wc:var(--accent)}
 .wr-w1{--wc:color-mix(in srgb,var(--accent) 50%,var(--arcane))}
 .wr-w2{--wc:color-mix(in srgb,var(--accent) 50%,var(--frost))}
 .wr-w3{--wc:color-mix(in srgb,var(--accent) 25%,var(--nature))}
+.wr-w4{--wc:color-mix(in srgb,var(--accent) 40%,var(--fire))}
 .wr-window{fill:color-mix(in srgb,var(--wc) 14%,transparent);cursor:grab}   /* a finger swiping across it scrolls the chart */
 .wr-handle{cursor:grab;touch-action:none}
 .wr-handle rect{fill:var(--raised);stroke:color-mix(in srgb,var(--wc) 50%,var(--line));stroke-width:1}
@@ -24,7 +25,7 @@
 .wr-run{stroke:color-mix(in srgb,var(--shadow) 55%,transparent);stroke-width:3;stroke-linecap:round}
 .wr-endmark{stroke:var(--shadow);stroke-width:2;stroke-linecap:round}
 .wr-tick{fill:var(--surface);stroke:var(--shadow);stroke-width:2}
-.wr-own{fill:var(--wc);stroke:var(--wc);filter:drop-shadow(0 0 3px color-mix(in srgb,var(--wc) 60%,transparent))}
+.wr-own{fill:var(--wc);stroke:var(--wc);stroke-width:1;filter:drop-shadow(0 0 2px color-mix(in srgb,var(--wc) 60%,transparent))}   /* small, so a channel's six stay apart at 40 s across */
 .wr-hit{fill:transparent;cursor:default}
 .wr-hit:hover{fill:color-mix(in srgb,var(--accent) 14%,transparent)}
 .wr-fast{fill:var(--wc);stroke:var(--wc);filter:drop-shadow(0 0 3px color-mix(in srgb,var(--wc) 60%,transparent))}
@@ -204,8 +205,15 @@
 .wr-legend li[hidden]{display:none}
 
 /* a DoT recast: a ring on its row to drag; the rest of the one it cut off dashed, and the ticks that cost hollow and faded */
-/* recasts take their own colour (--rc, the fire orange), apart from the DoTs' shadow purple and the Wracks' shades */
-.wr-svg,.wr-legend,.wr-recasts{--rc:var(--fire)}
+/* recasts take their own colours (--rc), apart from the DoTs' shadow purple and the Wracks' shades: recast 1, 2, 3 ... of
+   a DoT each a different one (rcOf in lib/wrack.ts, round again after the fifth), so they stand apart on the timeline */
+.wr-svg,.wr-legend,.wr-recasts{--rc:var(--frost)}
+.wr-rc0{--rc:var(--frost)}
+.wr-rc1{--rc:var(--fire)}
+.wr-rc2{--rc:var(--nature)}
+.wr-rc3{--rc:var(--arcane)}
+.wr-rc4{--rc:var(--physical)}
+.wr-ks{display:inline-flex;gap:3px}
 .wr-recast{cursor:grab;touch-action:none}
 .wr-recast circle{fill:var(--surface);stroke:var(--rc);stroke-width:2.2;filter:drop-shadow(0 0 3px color-mix(in srgb,var(--rc) 50%,transparent))}
 .wr-recast circle.wr-recast-in{fill:var(--rc);stroke:none;filter:none}
@@ -222,7 +230,7 @@
 .wr-recasts .wr-bt:hover{border-color:var(--rc);background:color-mix(in srgb,var(--rc) 14%,transparent)}
 .wr-recasts .wr-bt[aria-pressed="true"]{border-color:var(--rc);background:var(--rc);color:var(--bg);box-shadow:0 0 10px color-mix(in srgb,var(--rc) 45%,transparent)}
 .wr-recasts .wr-bt:focus-visible{outline-color:var(--rc)}
-.wr-rk-re{color:var(--fire)}
+.wr-rk-re{color:var(--frost)}
 /* the recast's run, from the ring to where it runs out: line, own ticks, notches and end mark */
 .wr-run.wr-rerun{stroke:color-mix(in srgb,var(--rc) 55%,transparent)}
 .wr-tick.wr-rerun{stroke:var(--rc)}
@@ -258,3 +266,36 @@
 .wr-gcd text{fill:var(--gc);font-size:10.5px;font-weight:700;pointer-events:none}
 .k-gcd{width:14px;height:10px;border-radius:3px;border:1px solid var(--gc);background:color-mix(in srgb,var(--gc) 35%,transparent)}
 .wr-gcds{--rc:var(--gc)}
+
+/* Recasts: each DoT on one line, its name, how many times it's recast, then each recast's time side by side (the line
+   scrolls sideways when there are more than fit) */
+.wr-redots{grid-template-columns:max-content max-content minmax(0,1fr)}
+.wr-redots>.wr-col-at{justify-content:start}
+.wr-rd{display:contents}
+.wr-rname{font-size:.9rem;font-weight:700;color:var(--rc);white-space:nowrap}
+.wr-rd .step-in{width:3em}
+.wr-rlist{display:flex;gap:6px;min-width:0;overflow-x:auto;scrollbar-width:thin;scrollbar-color:var(--scroll-thumb) transparent}
+.wr-ri{display:inline-flex;flex:none;align-items:center;gap:1px;height:34px;padding:0 8px;border:1px solid color-mix(in srgb,var(--rc) 45%,var(--line));
+  border-radius:8px;background:var(--bg);color:var(--muted);font-size:.85rem;cursor:text}
+.wr-ri:focus-within{border-color:var(--rc)}
+.wr-ri input{width:6ch;padding:0;border:0;background:none;color:var(--text);font:inherit;font-weight:650;font-variant-numeric:tabular-nums;text-align:right;outline:none;-moz-appearance:textfield;appearance:textfield}
+.wr-ri input::-webkit-inner-spin-button,.wr-ri input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+
+/* the fight's end: a note in the slider's column, then its box */
+.wr-stat-note{font-size:.8rem}
+/* on the timeline: a line, and what comes after it dimmed (none of it counts) */
+.wr-after{fill:color-mix(in srgb,var(--surface) 72%,transparent);pointer-events:none}
+.wr-endline{stroke:var(--warn);stroke-width:2;pointer-events:none}
+.wr-endlbl{fill:var(--warn);font-size:11px;font-weight:700;pointer-events:none}
+@media (max-width:640px){
+  .wr-redots .step{display:inline-flex;width:auto}
+  .wr-redots .step-in{flex:none;width:2.6em}
+}
+/* a timeline longer than the chart: drag its empty space or the axis to slide along it */
+.wr-chart.pannable .wr-svg{cursor:grab}
+.wr-chart.panning,.wr-chart.panning *{cursor:grabbing!important}
+.wr-chart.panning{user-select:none}
+/* the fight's end, to a hundredth of a second ("120.00 s"): a wider box than the level's */
+.wr-stat .step:has(#wr-end) .step-in{width:6.4em}
+.wr-stat .step:has(#wr-end) .step-in:has(.step-unit) input{width:6ch}
+@media (max-width:640px){.wr-stat .step:has(#wr-end) .step-in{width:5.6em}.wr-stat .step:has(#wr-end) .step-in:has(.step-unit) input{width:5.6ch}}
