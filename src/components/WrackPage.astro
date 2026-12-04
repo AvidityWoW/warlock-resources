@@ -2,7 +2,7 @@
 // The Wrack page, drawn by src/pages/wrack.astro and, with the 10 ms batch option, by src/pages/wrack/batched.astro.
 import Layout from '../layouts/Layout.astro';
 import Stepper from './Stepper.astro';
-import { wrackView, CHANNEL, CAP, DEFAULT_STARTS, LAST_START, DOT_KEYS, MIN_DUR, FIRST_START, STEP, MAX_HASTE, RECAST_LAST } from '../lib/wrack';
+import { wrackView, CHANNEL, CAP, DEFAULT_STARTS, LAST_START, DOT_KEYS, MIN_DUR, FIRST_START, STEP, MAX_HASTE, RECAST_LAST, GCD_KEYS } from '../lib/wrack';
 import { ranked } from '../data/coefficient-ranks';
 import '../styles/wrack.css';
 
@@ -86,8 +86,19 @@ const patch = [
             })}
           </div>
         </div>
+        <div class="wr-panel">
+          <div class="wr-recasts wr-gcds">
+            <div class="wr-ph">GCDs</div><span class="wr-ph wr-col" aria-hidden="true">Cast at</span>
+            {GCD_KEYS.map((k, i) => (
+              <div class="wr-re off" data-key={k}>
+                <button type="button" class="wr-bt" aria-pressed="false" title="Another cast on the global cooldown, such as a Shadow Bolt from Nightfall. Cast during a channel, it cuts Wrack off.">GCD {i + 1}</button>
+                <Stepper id={`wr-gcd-${i}`} aria-label={`GCD ${i + 1} cast at`} label={`GCD ${i + 1}'s cast`} min={FIRST_START} max={RECAST_LAST} step={STEP} unit="s" disabled />
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
-      <p class="ctlbar-note muted wr-hint">Drag a DoT's name to change the cast order, a Wrack's <span class="wr-mouse">window</span><span class="wr-touch">handle</span> to move it, and its edges to change its channel length. Drag a recast's ring along its row to move it.<span class="wr-touch"> Swipe to scroll the chart, and tap a tick for its numbers.</span></p>
+      <p class="ctlbar-note muted wr-hint">Drag a DoT's name to change the cast order, a Wrack's <span class="wr-mouse">window</span><span class="wr-touch">handle</span> to move it, and its edges to change its channel length. Drag a recast's ring along its row, or a GCD's section, to move it.<span class="wr-touch"> Swipe to scroll the chart, and tap a tick for its numbers.</span></p>
     </div>
     <div class="wr-body">
       <div class="wr-chartbox"><div class="wr-chart" id="wr-chart" set:html={view.svg}></div><div class="wr-tip" id="wr-tip" role="tooltip" hidden></div></div>
@@ -98,6 +109,7 @@ const patch = [
         <li><span class="k k-sub"></span>Halfway point, no channel</li>
         <li><span class="k k-recast"></span>Recast</li>
         <li><span class="k k-lost"></span>Tick lost to a recast</li>
+        <li class="wr-lg-gcd" hidden><span class="k k-gcd"></span>Other GCD cast</li>
         {batched && <li class="wr-lg-miss" hidden><span class="k k-miss"></span>Missed tick (batch)</li>}
         <li>Agony <span class="k k-s0"></span>×0.5 <span class="k k-s1"></span>×1 <span class="k k-s2"></span>×1.5</li>
       </ul>

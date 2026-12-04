@@ -244,3 +244,17 @@
   .wr-recasts .step button{width:28px}
   .wr-recasts .step-in{flex:1;width:auto;min-width:0}
 }
+
+/* the other GCD casts (a Nightfall Shadow Bolt, say): a gold section as long as the GCD, shaded down the chart like a
+   Wrack's window, with a bar on the Wrack row and a handle on top level with the Wracks' */
+.wr-svg,.wr-legend,.wr-gcds{--gc:var(--gold)}
+.wr-gcdwin{fill:color-mix(in srgb,var(--gc) 18%,transparent);cursor:grab}
+.wr-gcdwin:hover,.recasting .wr-gcdwin{fill:color-mix(in srgb,var(--gc) 24%,transparent)}
+.wr-gcdbar{fill:color-mix(in srgb,var(--gc) 35%,transparent);stroke:var(--gc);stroke-width:1;pointer-events:none}
+.wr-gcd{cursor:grab;touch-action:none}
+.wr-gcd rect{fill:var(--raised);stroke:color-mix(in srgb,var(--gc) 60%,var(--line));stroke-width:1}
+.wr-gcd rect.wr-grab{fill:transparent;stroke:none}
+.wr-gcd:hover rect:not(.wr-grab),.recasting .wr-gcd rect:not(.wr-grab){stroke:var(--gc)}
+.wr-gcd text{fill:var(--gc);font-size:10.5px;font-weight:700;pointer-events:none}
+.k-gcd{width:14px;height:10px;border-radius:3px;border:1px solid var(--gc);background:color-mix(in srgb,var(--gc) 35%,transparent)}
+.wr-gcds{--rc:var(--gc)}

@@ -1,6 +1,6 @@
 // Wrack page: the number of Wracks and their start times (boxes, or drag their windows on the timeline), the level, spell
 // power and haste redraw the timeline and the table.
-import { wrackView, ranFor, settle, lengthen, resizeStart, refit, earliest, latest, longest, gcdAt, defaultStarts, firstStart, placeRecast, refitRecasts, recastTimes, dotTiming, CAP, GEOM, CHANNEL, LAST_START, MAX_HASTE, MIN_DUR, STEP, DOT_KEYS, RECAST_LAST, type View } from '../lib/wrack';
+import { wrackView, ranFor, settle, lengthen, resizeStart, refit, earliest, latest, longest, gcdAt, defaultStarts, firstStart, placeRecast, refitRecasts, recastTimes, dotTiming, windowsOf, isGcd, CAP, GEOM, CHANNEL, LAST_START, MAX_HASTE, MIN_DUR, STEP, DOT_KEYS, RECAST_LAST, type View } from '../lib/wrack';
 
 document.addEventListener('astro:page-load', () => {
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T | null;
@@ -24,7 +24,7 @@ document.addEventListener('astro:page-load', () => {
   const clamp = (x: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, Math.round(x) || 0));
   const v: View = { starts: defaultStarts().slice(0, 1), durs: [CHANNEL], level: clamp(+pairs.level.r.value, 1, CAP),
     sp: clamp(+pairs.sp.r.value, 0, 9999), haste: clamp(+pairs.haste.r.value, 0, MAX_HASTE), order: [...DOT_KEYS], recasts: {} };
-  // each DoT's recast: its button (on or off) and its time
+  // each DoT's recast, and each other GCD cast: its button (on or off) and its time
   const res = [...document.querySelectorAll<HTMLElement>('.wr-re')].map((el) => ({ el, k: el.dataset.key!, b: el.querySelector('button')!, n: el.querySelector('input')! }));
   /** the recasts' times, which the Wracks steer around and are cut off by */
   const rt = () => recastTimes(v.recasts);
@@ -38,6 +38,8 @@ document.addEventListener('astro:page-load', () => {
   const bStart = $<HTMLButtonElement>('wr-batch-start'), bEnd = $<HTMLButtonElement>('wr-batch-end'), bMid = $<HTMLButtonElement>('wr-batch-between');
   const pressed = (b: HTMLButtonElement | null) => b?.getAttribute('aria-pressed') === 'true';
   const missKey = document.querySelector<HTMLElement>('.wr-lg-miss');
+  // the other GCD casts' legend entry, shown while any is on
+  const gcdKey = document.querySelector<HTMLElement>('.wr-lg-gcd');
   const setBatch = () => {
     v.batch = { start: pressed(bStart), end: pressed(bEnd), between: pressed(bMid) };
     if (missKey) missKey.hidden = !v.batch.start && !v.batch.end && !v.batch.between;
@@ -75,6 +77,7 @@ document.addEventListener('astro:page-load', () => {
       if (off) n.value = '';
       else if (document.activeElement !== n) n.value = t.toFixed(3);
     }
+    if (gcdKey) gcdKey.hidden = !res.some(({ k }) => isGcd(k) && v.recasts![k] != null);
     for (const k of Object.keys(pairs) as K[]) {
       const p = pairs[k];
       p.n.value = String(v[k]);
@@ -116,11 +119,12 @@ document.addEventListener('astro:page-load', () => {
     for (const x of [n, d]) x.addEventListener('change', (e) => { if (e.isTrusted) render(); }, on);   // an emptied box goes back to the value shown
   });
   // a recast's button: on, it goes as the DoT runs out (nothing lost yet; move it sooner to see what clipping costs), or
-  // as near to that as there's room for
+  // as near to that as there's room for. Another GCD cast goes as the last Wrack ends (or as near as there's room for).
+  const lastEnd = () => windowsOf(v.starts, v.durs, rt()).at(-1)![1];
   for (const { k, b, n } of res) {
     b.addEventListener('click', () => {
       if (v.recasts![k] != null) { const { [k]: _, ...rest } = v.recasts!; v.recasts = rest; }
-      else setRecast(k, Math.min(RECAST_LAST, v.order.indexOf(k) * gcdAt(h()) + dotTiming(k, v.level).duration));
+      else setRecast(k, Math.min(RECAST_LAST, isGcd(k) ? lastEnd() : v.order.indexOf(k) * gcdAt(h()) + dotTiming(k, v.level).duration));
       render();
     }, on);
     n.addEventListener('input', () => { if (n.value !== '' && v.recasts![k] != null) { setRecast(k, +n.value); render(); } }, on);
@@ -190,7 +194,7 @@ document.addEventListener('astro:page-load', () => {
   const grabbed = (e: { target: EventTarget | null; clientX: number; clientY: number }, touch: boolean) => {
     const t = e.target as Element, at = (sel: string) => t.closest(sel)
       ?? (t.classList.contains('wr-hit') ? document.elementsFromPoint(e.clientX, e.clientY).find((x) => x.closest(sel))?.closest(sel) ?? null : null);
-    const recast = at('[data-recast]'), edge = recast ? null : at('[data-edge]');
+    const recast = at(touch ? '.wr-gcd[data-recast], .wr-recast[data-recast]' : '[data-recast]'), edge = recast ? null : at('[data-edge]');
     return { recast, edge, el: recast ?? edge ?? at(touch ? '.wr-handle[data-drag]' : '[data-drag]') };
   };
   // on a touch screen, a finger on a handle, a side or a DoT's name drags it instead of scrolling the page or the chart

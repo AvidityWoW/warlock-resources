@@ -10,6 +10,8 @@
 // Each DoT can be recast once. Recasts in Forever are lossy, with no pandemic or rollover: the one before ends on the spot,
 // its remaining ticks lost, and the new one starts over, its first tick a period later (Agony back at x0.5). A recast is a
 // cast like any other, a GCD clear of the rest, and one during a channel cuts it off.
+// Up to three other GCD casts (an instant Shadow Bolt from Nightfall, say) go on their own row: like a recast, each is a
+// GCD clear of the rest, and one during a channel cuts it off.
 import { ranked, type Rank } from '../data/coefficient-ranks';
 import { cells, rankAt, CAP } from '../scripts/coefficient-detail';
 
@@ -200,7 +202,10 @@ export function refit(starts: number[], h = 0, was = 0) {
   return out[out.length - 1] <= LAST_START ? out : defaultStarts(h).slice(0, out.length);
 }
 
-/** each DoT's recast, by its key (one each at most); a time, or missing for none */
+/** the other GCD casts, kept with the recasts (by these keys) so the Wracks and recasts make way for them alike */
+export const GCD_KEYS = ['gcd1', 'gcd2', 'gcd3'] as const;
+export const isGcd = (k: string) => (GCD_KEYS as readonly string[]).includes(k);
+/** each DoT's recast, by its key (one each at most), and each other GCD cast, by its GCD_KEYS key; a time, or missing for none */
 export type Recasts = Partial<Record<string, number>>;
 /** the latest a recast can go */
 export const RECAST_LAST = 38;
@@ -236,7 +241,12 @@ const SPAN = 40;   // seconds shown
 /** the drawing's layout, for turning a point on it back into a time (dragging the channel) */
 export const GEOM = { W, LABEL, RIGHT, SPAN, ROW };
 
-export function timeline(wins: Win[], dots: DotLine[], wrackTick: number, missWhy: (t: number) => string | undefined = () => undefined) {
+/** one of the other GCD casts: which (1 to 3), when, and what it does to a channel (for its label) */
+export interface GcdCast { key: string; n: number; t: number; note: string;
+  /** the global cooldown it takes (seconds) */
+  len: number }
+
+export function timeline(wins: Win[], dots: DotLine[], wrackTick: number, missWhy: (t: number) => string | undefined = () => undefined, gcds: GcdCast[] = []) {
   const starts = wins.map((w) => w[0]);
   const x = (t: number) => LABEL + (Math.min(t, SPAN) / SPAN) * (W - LABEL - RIGHT);
   const rows = 1 + dots.length, H = TOP + rows * ROW + AXIS;
@@ -269,6 +279,15 @@ export function timeline(wins: Win[], dots: DotLine[], wrackTick: number, missWh
         : [-5, 0, 5].map((d) => `<line x1="${f(hx + d)}" x2="${f(hx + d)}" y1="${TOP - 17}" y2="${TOP - 9}"/>`).join(''))
       + `<title>Drag to move Wrack${many ? ` ${w + 1}` : ''}</title></g>`;
   });
+  // the other GCD casts: a gold section as long as the GCD, shaded down every row like a Wrack's window, with a handle on
+  // top level with the Wracks' (the drag goes by data-recast, as a recast's does; a finger takes only the handle)
+  for (const c of gcds) {
+    const gx = x(c.t), gw = x(c.t + c.len) - gx, hx = gx + gw / 2;
+    g += `<rect class="wr-gcdwin" data-recast="${c.key}" x="${f(gx)}" y="${TOP}" width="${f(gw)}" height="${rows * ROW}" rx="4"/>`
+      + `<g class="wr-gcd" data-recast="${c.key}"><rect class="wr-grab" x="${f(hx - 16)}" y="${TOP - 30}" width="32" height="30"/>`
+      + `<rect x="${f(hx - 13)}" y="${TOP - 22}" width="26" height="18" rx="9"/><text x="${f(hx)}" y="${TOP - 9}" text-anchor="middle">G${c.n}</text>`
+      + `<title>Drag to move GCD ${c.n}</title></g>`;
+  }
   // grid every 5 s
   for (let t = 0; t <= SPAN; t += 5) g += `<line class="wr-grid" x1="${f(x(t))}" x2="${f(x(t))}" y1="${TOP}" y2="${TOP + rows * ROW}"/>`;
   // Wrack: each channel's bar and its six ticks
@@ -284,6 +303,12 @@ export function timeline(wins: Win[], dots: DotLine[], wrackTick: number, missWh
       hit(x(t), y(0), `Wrack${many ? ` ${w + 1}` : ''} · tick ${k} of ${n} · ${secs(t)} · ${wrackTick} damage`);
     }
   });
+  // each GCD cast's bar on the Wrack row, beside the channels it cuts off
+  for (const c of gcds) {
+    const gx = x(c.t), gw = x(c.t + c.len) - gx;
+    g += `<rect class="wr-gcdbar" x="${f(gx)}" y="${y(0) - 7}" width="${f(gw)}" height="14" rx="4"/>`;
+    hit(gx + gw / 2, y(0), `GCD ${c.n} · cast at ${secs(c.t)} · ${secs(c.len)} GCD&#10;${c.note}&#10;Drag to move it`);
+  }
   dots.forEach((d, i) => {
     const row = i + 1, yy = y(row);
     // the name, with its cast number and a grip: drag the row up or down (or use the arrow keys on it) to cast it sooner or later
@@ -431,5 +456,16 @@ export function wrackView(v: View) {
     + each.map((x, i) => line(`<span class="wr-dot wr-w${i}" aria-hidden="true"></span>${i + 1}<span class="wr-rk wr-when">${x.when}</span>`, x)).join('')
     + (nW > 1 ? line('All', { when: '', own: sumRow('own'), ticks: sumRow('ticks'), extra: sumRow('extra') }, 'tot') : '')
     + `</tbody></table>${extraTicks ? '' : '<p class="muted wr-none">Your DoTs have run out by then, so Wrack only does its own damage.</p>'}`;
-  return { svg: timeline(wins, dots, w.perTick, missWhy), rows: rows + wrackRow + totalRow, takeaway };
+  // the other GCD casts, and the channel each one cuts off (one that ends early, right where it's cast)
+  const full = windowsOf(v.starts, v.durs);
+  const gcds: GcdCast[] = GCD_KEYS.flatMap((key, j) => {
+    const t = rec[key];
+    if (t == null) return [];
+    const i = wins.findIndex(([, b], k) => Math.abs(b - t) < 1e-6 && full[k][1] > t + 1e-6);
+    const cut = i < 0 ? 0 : ticksIn(full[i][1] - full[i][0]) - ticksIn(wins[i][1] - wins[i][0]);
+    const note = i < 0 ? 'Clear of the channels'
+      : `Cuts Wrack${nW > 1 ? ` ${i + 1}` : ''} off ${+(full[i][1] - t).toFixed(3)} s early${cut ? `: ${cut} Wrack tick${cut > 1 ? 's' : ''} lost` : ''}`;
+    return [{ key, n: j + 1, t, note, len: gcdAt(h) }];
+  });
+  return { svg: timeline(wins, dots, w.perTick, missWhy, gcds), rows: rows + wrackRow + totalRow, takeaway };
 }
