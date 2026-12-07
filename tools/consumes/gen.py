@@ -4,7 +4,7 @@
     python3 tools/consumes/gen.py ~/spelldb
 
 Every consumable (item class 0) in the Forever client is read with its use text (spelldb), and sorted into a group by the
-rules in `group_of`: flasks, elixirs, burst potions, protection potions, mana and health, weapon oils, food, Intellect scrolls and engineering explosives (grenades, bombs, dynamite and the sapper). Mana and health is
+rules in `group_of`: flasks, elixirs, burst potions, protection potions, mana and health, weapon oils, food, Intellect scrolls and engineering explosives (grenades, bombs, dynamite and the sapper), and the target dummies. Mana and health is
 then split by shared cooldown (the client's spell category): potions, and the healthstone group (healthstones, runes,
 Felwood's plants), which has a cooldown of its own. Within a group,
 `line_of` names the buff an item gives (Fortitude, Defense, Spell damage), so the page can put like buffs together. Anything that fits none is left out; `EXTRA` adds the few the rules miss: the runes and the
@@ -44,7 +44,9 @@ EXTRA.update({i: 'wstone' for i in WSTONE})
 # Stout Beatdown; some are bind on pickup or not filed as food)
 EXTRA.update({i: 'liquor' for i in (20709, 17048, 21114, 21151, 18269, 18284)})
 EXTRA[13452] = 'elixir'   # Elixir of the Mongoose: Agility, which the elixir rules leave out, but also 2% crit
+EXTRA[250351] = 'elixir'  # Elixir of the Grizzly: Strength and 2% crit; no use for the Strength, but it may be the cheaper crit
 EXTRA.update({11563: 'elixir', 11564: 'elixir', 11566: 'boom', 11562: 'stone'})   # Crystal Force (Spirit), Crystal Ward (armor), Crystal Charge, Crystal Restore (a heal off the potion cooldown)
+EXTRA.update({i: 'dummy' for i in (4366, 4392, 16023)})   # Target Dummy, Advanced and Masterwork: Engineering, they pull monsters off you
 POTION_CD, STONE_CD = 4, 1153                 # spell categories: each is one shared 2 min cooldown
 # bind-on-pickup buffs handed out by repeatable quests, by place (that place is their heading on the page)
 QUEST = {8423: 'Blasted Lands', 8411: 'Blasted Lands', 8424: 'Blasted Lands',      # Cerebral Cortex Compound, Lung Juice Cocktail, Gizzard Gum
@@ -53,7 +55,10 @@ QUEST = {8423: 'Blasted Lands', 8411: 'Blasted Lands', 8424: 'Blasted Lands',   
 EXTRA.update({i: 'quest' for i in QUEST})
 # where Wowhead's Forever pages give no source: how Classic hands them out
 FALLBACK = {11951: 'Cleansed Whipper Root in Felwood (as in Classic)', 11952: "Cleansed Night Dragon in Felwood (as in Classic)"}
-DROP = {13447}   # Elixir of the Sages: left off the page
+DROP = {13447,    # Elixir of the Sages: left off the page
+        21023,    # Dirge's Kickin' Chimaerok Chops: not in this phase
+        23123,    # Blessed Wizard Oil: from the Scourge Invasion event only
+        12451, 12460, 12450, 12459}   # Juju Power, Might, Flurry and Escape: melee and dodge, none for a caster
 FOOD = r'(?:Spell Damage|Intellect|Critical Strike chance|Stamina)'   # what a Warlock eats for
 OTHER_SCHOOL = re.compile(r'\b(frost|holy|nature|arcane spell)\b', re.I)
 
@@ -89,6 +94,7 @@ def group_of(x, text):
 LINES = [('Firestone', r'Imbues your weapon with Fire'), ('Spellstone', r'Imbues your weapon with Shadow'), ('Mount Hyjal', r'While in Mount Hyjal'), 
          ('Grenade', r'(?!)'), ('Bomb', r'(?!)'), ('Dynamite', r'(?!)'),   # explosives go by their name (see BOOM), not their text
          ('Sapper', r'Explodes when triggered'),
+         ('Target dummy', r'target dummy'),
          *[(f'{s.title()} protection', rf'absorbs \d+ {s} damage') for s in ('fire', 'shadow', 'frost', 'nature', 'arcane')],
          ('Liquor', r'gets you drunk|Smoooooth'),   # before Spirit: Kreeg's Stout Beatdown is liquor first
          ('Healthstones', r'instantly restores \d+ life'), ('Runes', r'at the cost of'),
@@ -179,7 +185,7 @@ def main():
                 if var <= 0 or base <= 0: continue
                 half_up = lambda v: int(v + 0.5 + 1e-3)   # Wildvine's top is 1499.4999…, which Wowhead shows as 1500
                 lo, hi = max(1, half_up(base * (1 - var / 2))), half_up(base * (1 + var / 2))
-                text = re.sub(rf'\b{int(base)}\b(?! to)', f'{lo} to {hi}', text, count=1)
+                text = re.sub(rf'(?<!to )\b{int(base)}\b(?! to)', f'{lo} to {hi}', text, count=1)
         return text
 
     def cooldown(i):

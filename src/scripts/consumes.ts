@@ -3,6 +3,8 @@
 // tooltip pinned to the menu's right edge, and pointing at an option in the open list shows that one's.
 import { onPage } from '../lib/levelbar';
 import { ZG, ZG_NOTE } from '../data/consumes';
+import { imageButtons } from '../lib/image';
+import { draw } from './consumes-image';
 
 const PICKS = 'consumes:picks:v1';
 const readPicks = (): Record<string, string> => { try { return JSON.parse(localStorage.getItem(PICKS) ?? '{}') ?? {}; } catch { return {}; } };
@@ -47,24 +49,52 @@ function tooltip(signal: AbortSignal) {
 onPage('cs-toc', (_, signal) => {
   const picks = readPicks();
   const tip = tooltip(signal);
-  const rows = [...document.querySelectorAll<HTMLTableRowElement>('.cs-table tr[data-key]')];
+  // compact lines open on a click (or Enter or Space) to show what the pick does and where it's from; the menu, links
+  // and the open details themselves don't toggle it
+  for (const li of document.querySelectorAll<HTMLElement>('.cs-mini-list li[tabindex]')) {
+    const flip = () => li.setAttribute('aria-expanded', String(li.getAttribute('aria-expanded') !== 'true'));
+    li.addEventListener('click', (e) => { if (!(e.target as Element).closest('select, a, button, .cs-more')) flip(); }, { signal });
+    li.addEventListener('keydown', (e) => {
+      if (e.target === li && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); flip(); }
+    }, { signal });
+  }
+  // a menu's line; picks are kept by key
+  const rows = [...document.querySelectorAll<HTMLElement>('[data-key]')];
   /** show a row's pick, and keep it (or forget it, back on the default) */
-  const pick = (row: HTMLTableRowElement, id: string) => {
-    const sel = row.querySelector('select')!, key = row.dataset.key!;
-    sel.value = id;
-    for (const el of row.querySelectorAll<HTMLElement>('[data-id]')) el.hidden = el.dataset.id !== id;
-    row.classList.toggle('cs-zg', ZG.has(+id));
+  const pick = (row: HTMLElement, id: string) => {
+    const key = row.dataset.key!;
+    for (const r of rows) {
+      if (r.dataset.key !== key) continue;
+      r.querySelector('select')!.value = id;
+      for (const el of r.querySelectorAll<HTMLElement>('[data-id]')) el.hidden = el.dataset.id !== id;
+      r.classList.toggle('cs-zg', ZG.has(+id));
+    }
+    // details kept outside the menu's own element (food and water share a line): named for the menu by data-for
+    for (const el of document.querySelectorAll<HTMLElement>(`[data-for="${key}"][data-id]`)) el.hidden = el.dataset.id !== id;
     if (id === row.dataset.best) delete picks[key]; else picks[key] = id;
   };
-  const both = (row: HTMLTableRowElement, id: string) => !!row.querySelector(`option[value="${id}"][data-both]`);
+  /** compact cards: an item shown in two lines (one that gives two buffs) is one line, named for both */
+  const dupes = () => {
+    for (const list of document.querySelectorAll('.cs-mini-list')) {
+      const first = new Map<string, HTMLElement>();
+      for (const li of list.querySelectorAll<HTMLElement>('li[data-line]')) {
+        const id = li.querySelector('select')?.value ?? '', at = id && first.get(id);
+        li.toggleAttribute('data-dupe', !!at);
+        li.querySelector('.cs-buff')!.textContent = li.dataset.line!;
+        if (at) at.querySelector('.cs-buff')!.textContent += ` · ${li.dataset.line}`;
+        else if (id) first.set(id, li);
+      }
+    }
+  };
+  const both = (row: HTMLElement, id: string) => !!row.querySelector(`option[value="${id}"][data-both]`);
   /** pick an item in a row, and keep the rows agreeing: an item that gives two buffs is in both menus, so picking it
       picks it in the other too, and picking away from it puts the other back on its default (and so on, through rows
       it changes: from the Owl to Sages in Critical strike takes Intellect back off the Owl) */
-  const choose = (row: HTMLTableRowElement, id: string) => {
+  const choose = (row: HTMLElement, id: string) => {
     const was = row.querySelector('select')!.value;
     pick(row, id);
     for (const other of rows) {
-      if (other === row) continue;
+      if (other.dataset.key === row.dataset.key) continue;
       const now = other.querySelector('select')!.value;
       if (both(other, id) && now !== id) choose(other, id);
       else if (was !== id && both(other, was) && now === was) choose(other, other.dataset.best!);
@@ -81,6 +111,7 @@ onPage('cs-toc', (_, signal) => {
       was = id;
       for (const r of rows) if (r !== row) r.dispatchEvent(new Event('cs-sync'));
       writePicks(picks);
+      dupes();
       tip.hide();
     }, { signal });
     // pointing at the menu: its item; at an option in the open list: that option's
@@ -103,4 +134,6 @@ onPage('cs-toc', (_, signal) => {
     }
   }
   writePicks(picks);
+  dupes();
+  imageButtons(document.querySelector('#cs-copy')!, document.querySelector('#cs-save')!, draw, 'warlock-consumes.png', signal);
 });

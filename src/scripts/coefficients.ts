@@ -2,6 +2,7 @@
 // page title, build and site link, so it can be pasted into Discord or saved as a PNG.
 import { coefficients, COEFF_BUILD, LIFE_TAP } from '../data/coefficients';
 import { SITE } from '../data/site';
+import { imageButtons, siteUrl } from '../lib/image';
 import { ranked } from '../data/coefficient-ranks';
 import { detailBody, CAP, SP_MAX, type View } from './coefficient-detail';
 import { utilityBody, rankCount, SPI_MAX } from './utility-detail';
@@ -104,20 +105,8 @@ function draw(): HTMLCanvasElement {
   g.fillStyle = c.fire; g.fillText('◆ Fire', PAD, fy);
   g.fillStyle = c.shadow; g.fillText('● Shadow', PAD + width(F.foot, '◆ Fire') + 14, fy);
   g.fillStyle = c.muted; g.textAlign = 'right';
-  // the published address, even when the image is made from a local copy
-  const url = new URL('coefficients/', new URL(import.meta.env.BASE_URL.replace(/\/?$/, '/'), import.meta.env.SITE ?? location.origin));
-  g.fillText(`${SITE} · ${url.host}${url.pathname}`, W - PAD, fy);
+  g.fillText(`${SITE} · ${siteUrl('coefficients/')}`, W - PAD, fy);
   return cv;
-}
-
-const blob = (cv: HTMLCanvasElement) => new Promise<Blob>((ok, no) => cv.toBlob((b) => (b ? ok(b) : no(new Error('no image'))), 'image/png'));
-
-// flips the button to its second label ("Copied") for a moment; a failed copy says so in that slot instead
-function flash(btn: HTMLButtonElement, failed = '') {
-  const b = btn.querySelector<HTMLElement>('.labels>.b')!, was = (btn.dataset.done ??= b.textContent!);
-  b.textContent = failed || was;
-  btn.classList.add('done');
-  setTimeout(() => btn.classList.remove('done'), 1600);
 }
 
 document.addEventListener('astro:page-load', () => {
@@ -125,25 +114,7 @@ document.addEventListener('astro:page-load', () => {
   if (!copy || !save) return;   // not the coefficients page
   const ctl = new AbortController();
   document.addEventListener('astro:before-swap', () => ctl.abort(), { once: true });
-  const ready = () => document.fonts.ready.then(draw);
-
-  // Copy needs ClipboardItem (all current browsers); without it, the button is hidden and Save is the way
-  if (!('ClipboardItem' in window) || !navigator.clipboard?.write) copy.hidden = true;
-  copy.addEventListener('click', async () => {
-    try {
-      // hand the clipboard a promise, so Safari still counts it as part of the click
-      await navigator.clipboard.write([new ClipboardItem({ 'image/png': ready().then(blob) })]);
-      flash(copy);
-    } catch { flash(copy, 'Use Save'); }
-  }, { signal: ctl.signal });
-
-  save.addEventListener('click', async () => {
-    const url = URL.createObjectURL(await blob(await ready()));
-    const a = Object.assign(document.createElement('a'), { href: url, download: 'warlock-coefficients.png' });
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-    flash(save);
-  }, { signal: ctl.signal });
+  imageButtons(copy, save, draw, 'warlock-coefficients.png', ctl.signal);
 });
 
 // Full detail and Utility spells: each has a level slider and a second one (spell power, or Spirit), each with a number box,

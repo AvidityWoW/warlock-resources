@@ -3,7 +3,7 @@
 import raw from './consumes.json';
 import type { Source } from './gear';
 
-export type Group = 'flask' | 'elixir' | 'burst' | 'prot' | 'potion' | 'stone' | 'oil' | 'food' | 'liquor' | 'scroll' | 'quest' | 'wstone' | 'boom' | 'sapper';
+export type Group = 'flask' | 'elixir' | 'burst' | 'prot' | 'potion' | 'stone' | 'oil' | 'food' | 'liquor' | 'scroll' | 'quest' | 'wstone' | 'boom' | 'sapper' | 'dummy';
 export interface Consume {
   id: number;
   name: string;
@@ -32,7 +32,7 @@ export const inSection = (s: Section, c: Consume) => (s === 'juju' ? c.group ===
   : s === 'elixir' ? c.group === 'elixir' || c.group === 'scroll'
   : s === 'oil' ? c.group === 'oil' || c.group === 'wstone'
   : s === 'food' ? c.group === 'food' || c.group === 'liquor'
-  : s === 'eng' ? c.group === 'boom' || c.group === 'sapper'
+  : s === 'eng' ? c.group === 'boom' || c.group === 'sapper' || c.group === 'dummy'
   : s === 'quest' ? c.group === 'quest' && c.line !== 'Winterspring'
   : c.group === s);
 /** what needs Zandalar Tribe reputation, so isn't out until Zul'Gurub is: what's made from the recipes Rin'wosho sells
@@ -41,6 +41,23 @@ export const inSection = (s: Section, c: Consume) => (s === 'juju' ? c.group ===
     them out but still lets you pick them */
 export const ZG = new Set([20002, 20748, 20004, 20749, 20007, 20079, 20080, 20081]);
 export const ZG_NOTE = 'Not available until Zul\'Gurub';
+/** the page's three parts, each with a card per kind in it: what adds damage, what adds it by way of mana (mana, and the
+    Intellect and Spirit that give it), and what keeps you alive. [use, heading, what it means] */
+export type Use = 'damage' | 'indirect' | 'defensive';
+export const USES: [Use, string, string][] = [
+  ['damage', 'Damage', ''],
+  ['indirect', 'Indirect damage', 'Mana, and the Intellect and Spirit that give it.'],
+  ['defensive', 'Defensives', ''],
+];
+const DAMAGE = new Set(['Spell damage', 'Fire damage', 'Shadow damage', 'Critical strike', 'Against one kind of enemy', 'Mount Hyjal',
+  'Grenade', 'Bomb', 'Dynamite', 'Sapper', 'Spellstone', 'Firestone']);
+const INDIRECT = new Set(['Mana', 'Mana regeneration', 'Intellect', 'Spirit', 'Mana and health', 'Runes']);
+/** items whose buff heading doesn't say which part they're in: the quest buffs and liquor that give Intellect or Spirit
+    (the rest give Stamina, run speed or spell reflection, so are defensives) */
+const INDIRECT_IDS = new Set([8423, 8424, 20079, 12458, 18284]);   // Cerebral Cortex Compound, Gizzard Gum, Spirit of Zanza, Juju Guile, Kreeg's Stout Beatdown
+/** which part an item goes in, under a buff heading (`line`): its own, or the other buff of an item that gives two */
+export const use = (c: Consume, line = c.line): Use => (line === c.line && INDIRECT_IDS.has(c.id) ? 'indirect'
+  : DAMAGE.has(line) ? 'damage' : INDIRECT.has(line) ? 'indirect' : 'defensive');
 /** an item's icon from Wowhead's image server */
 export const iconUrl = (icon: string) => `https://wow.zamimg.com/images/wow/icons/medium/${icon}.jpg`;
 export const GROUPS: [Section, string, string][] = [

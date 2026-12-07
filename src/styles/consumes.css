@@ -1,14 +1,10 @@
-/* Consumes page: a card per kind of consumable, a row per buff: the item under the buff's name (a menu when there's a choice), what
-   it does and where it's from. Kept tight: one line per row where the screen allows. */
-.cs-toc{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+/* Consumes page: a card per kind of consumable, a line per buff: its name, the item (a menu when there's a choice) and
+   beside it its equals or next best. A click on a line opens what it does and where it's from. */
+/* the kinds, and the image buttons on the right */
+.cs-bar{display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px 16px;margin-top:14px}
+.cs-toc{display:flex;flex-wrap:wrap;gap:6px;flex:1 1 0;min-width:min(100%,20rem)}
+.cs-bar .acts{display:flex;gap:6px}
 .cs-toc .pill{text-decoration:none}
-.cs-card{margin-top:14px;scroll-margin-top:120px}
-.cs-card .card-h{min-height:0;padding:8px 14px;font-size:1.1rem}
-.cs-card .card-h>.muted{font-size:.72em}
-/* every card's table has the same column widths, so the columns line up down the page */
-.cs-table{width:100%;table-layout:fixed}
-.cs-table .c-item{width:max(24%,17rem)}.cs-table .c-what{width:46%}.cs-table .c-from{width:30%}
-.dtable.cs-table :is(th,td){padding:5px 12px;vertical-align:middle}
 .cs-buff{display:block;margin-bottom:3px;color:var(--accent);font-size:.7em;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
 .cs-item{white-space:nowrap;font-weight:400;overflow:hidden}
 .cs-note{display:block;margin-top:2px;color:var(--muted);font-size:.78em;font-weight:500;white-space:normal}
@@ -30,19 +26,12 @@
 .cs-item option img{flex:none;width:20px;height:20px;border-radius:4px}
 @supports (appearance:base-select){.cs-item select{padding-right:8px}}
 [data-id][hidden]{display:none!important}
-.cs-table :is(.cs-what,.cs-from){white-space:normal;font-size:.92em}
 /* the amounts in a tooltip, coloured by stat */
 .cs-v{font-weight:600}
 .cs-sp{color:var(--arcane)}.cs-fire{color:var(--fire)}.cs-shadow{color:var(--shadow)}.cs-mana{color:var(--frost)}.cs-life{color:var(--good)}.cs-rate{color:var(--gold)}
 .cs-frost{color:var(--frost)}.cs-nature{color:var(--nature)}.cs-arcane{color:var(--arcane)}
 .cs-req{color:var(--muted);white-space:nowrap}
 .cs-mats{display:block;font-size:.9em}
-/* phones: each row stacks (the buff, then the item, what it does and where it's from) */
-@media (max-width:640px){
-  .cs-table,.cs-table tbody{display:block}
-  .cs-table tr{display:grid;gap:4px;padding:8px 12px}
-  .dtable.cs-table :is(th,td){display:block;padding:0;border:0;min-width:0;width:auto;white-space:normal}
-}
 /* a menu's Wowhead tooltip (desktop): pinned beside the menu, in Wowhead's own colours whatever the theme */
 .cs-tip{position:fixed;inset:auto;margin:0;display:none;gap:8px;align-items:flex-start;max-width:320px;padding:0;border:0;background:none;
   color:#fff;font:12px/1.5 Verdana,"Open Sans",Arial,sans-serif;pointer-events:none;overflow:visible}
@@ -54,16 +43,60 @@
 .cs-tip b.q1,.cs-tip .q1{color:#fff}.cs-tip .q0{color:#9d9d9d}.cs-tip .q2{color:#1eff00}.cs-tip .q3{color:#0070dd}.cs-tip .q4{color:#a335ee}.cs-tip .q{color:#ffd100}
 .cs-tip b{font-size:14px;font-weight:400}
 .cs-tip .whtt-extra{display:none}
-/* the Jujus: all stack, so a column each */
-.cs-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin:0;padding:0;list-style:none}
-.cs-cols li{display:flex;flex-direction:column;gap:6px;min-width:0;padding:10px 12px;border-left:1px solid var(--line)}
-.cs-cols li:nth-child(odd){background:var(--row-odd)}.cs-cols li:nth-child(even){background:var(--row-even)}
-.cs-cols li:first-child{border-left:0}
-.cs-cols p{margin:0}
-.cs-cols :is(.cs-what,.cs-from){min-width:0;font-size:.88em;overflow-wrap:break-word}
-.cs-cols .cs-from+.cs-from{margin-top:0}
-.cs-cols .cs-from{margin-top:auto;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* not out until Zul'Gurub (ZG in data/consumes): greyed in the menu and, while picked, in the row; the tooltip says why */
 .cs-item option[data-zg]{opacity:.45}
-.cs-table tr.cs-zg>:is(.cs-what,.cs-from),.cs-table tr.cs-zg .cs-icon,.cs-table tr.cs-zg selectedcontent{opacity:.45}
 .cs-tip-zg{margin:0 0 6px;color:#ff8080;font-size:13px}
+/* the cards, two side by side where there's room */
+.cs-compact{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:stretch;margin-top:22px}
+.cs-col{display:flex;flex-direction:column;gap:14px;min-width:0}
+.cs-col>.cs-mini:last-child{flex-grow:1}
+.cs-mini{width:auto;margin:0;scroll-margin-top:120px}
+/* narrower screens: the cards flow down two columns, then one */
+@media (max-width:1100px){
+  .cs-compact{display:block;columns:2 20rem;column-gap:14px}
+  .cs-col{display:contents}
+  .cs-mini{break-inside:avoid;margin-bottom:14px}
+}
+.cs-mini .card-h{position:static;min-height:0;padding:8px 14px;font-size:1.1rem}
+.cs-mini .card-h>.muted{flex-basis:100%;font-size:.72em}
+.cs-mini-list{margin:0;padding:0;list-style:none}
+.cs-mini-list li{padding:5px 14px}
+.cs-mini-list li:nth-child(odd of :not([data-dupe],.cs-sub)){background:var(--row-odd)}.cs-mini-list li:nth-child(even of :not([data-dupe],.cs-sub)){background:var(--row-even)}
+.cs-mini-list li.cs-zg :is(.cs-icon,selectedcontent){opacity:.45}
+/* a line per buff: its name as a small header over the pick, and under the pick, smaller and fainter, its equals or
+   next best (or a protection potion's lesser one) */
+.cs-mini-list li{display:grid;grid-template-columns:minmax(0,1fr);row-gap:1px;padding:5px 14px 6px}
+.cs-mini-list .cs-buff{margin:0;white-space:normal;line-height:1.2;font-size:.64em}
+.cs-mini-list .cs-buff:empty{display:none}
+.cs-mini-list .cs-note{margin:0 0 2px}
+.cs-set{flex-wrap:wrap;gap:4px 16px}
+.cs-side{display:flex;flex-direction:column;gap:2px;min-width:0;margin:-1px 0 2px 34px}
+.cs-side:empty{display:none}
+:is(.cs-same,.cs-next){display:flex;align-items:center;gap:6px;min-width:0;color:var(--muted);font-size:.8em;line-height:1.2}
+.cs-same{display:block}
+:is(.cs-same,.cs-next) .link{color:inherit}
+.cs-next .cs-icon{width:18px;height:18px;border-radius:4px;opacity:.85}
+.cs-next{flex-wrap:wrap;column-gap:8px}   /* several: each (icon and name) kept whole, the next on a new line if it doesn't fit */
+.cs-next>.cs-row{gap:6px;min-width:0}
+.cs-also{flex-wrap:wrap;gap:2px 16px}
+.cs-also .cs-row{gap:6px}
+/* a part of a card (the potions card's potions, protection potions, and what has a cooldown of its own): a small heading */
+.cs-mini-list li.cs-sub{display:block;padding:9px 14px 4px;border-top:1px solid var(--line);color:var(--text);font-size:.8rem;font-weight:650}
+.cs-mini-list li.cs-sub:first-child{border-top:0}
+/* food and water: two menus side by side, the second under the first where there's no room */
+.cs-meals{display:flex;flex-wrap:wrap;gap:2px 20px;min-width:0}
+.cs-meal{min-width:0}
+/* the protection rows after the first: no line between them and the first, so the five read as one group */
+.cs-mini-list li.cs-prot-more{border-top:0}
+/* an item picked in two lines (one that gives two buffs) shows once, in the first, named for both */
+.cs-mini-list li[data-dupe]{display:none}
+/* a click on a line opens it: what the pick does and where it's from, under it */
+.cs-mini-list li[tabindex]{cursor:pointer}
+.cs-mini-list li[tabindex]:focus-visible{outline:1px solid var(--accent);outline-offset:-1px}
+.cs-more{display:none;grid-column:1/-1;margin:4px 0 4px;padding:6px 0 2px;border-top:1px solid var(--line);white-space:normal;font-size:.88em;cursor:auto}
+.cs-mini-list li[aria-expanded="true"] .cs-more{display:grid;gap:8px}
+.cs-more p{margin:0}
+.cs-more>div:not([hidden]){display:grid;gap:8px}
+.cs-more .cs-from{margin-top:2px;color:var(--muted)}
+.cs-more-name{font-weight:600;color:var(--text)}
+.cs-mini-list li.cs-zg .cs-more{opacity:.6}

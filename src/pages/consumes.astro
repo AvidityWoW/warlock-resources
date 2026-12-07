@@ -1,19 +1,25 @@
 ---
-// Consumes: flasks, elixirs, potions, oils, food and quest buffs for a caster, a card per kind and a row per buff (Intellect,
-// Fortitude). A buff with several items has a menu: the row shows the one picked, the strongest until you pick, with
-// where it comes from and what a crafted one is made from. scripts/consumes.ts drives the menus and keeps the picks.
+// Consumes: flasks, elixirs, potions, oils, food and quest buffs for a caster, a card per kind (like kinds together:
+// healthstones with potions) and a line per buff (Intellect, Fortitude). A buff with several items has a menu:
+// the line shows the one picked, the strongest until you pick, and beside it its equals or next best; a click on the line
+// opens what it does, where it comes from and what a crafted one is made from. The data is worked out per part of the game's
+// use (damage, indirect damage, defensives; see USES) and then gathered into the cards. scripts/consumes.ts drives the
+// menus and keeps the picks.
 import Layout from '../layouts/Layout.astro';
-import { data, GROUPS, inSection, iconUrl, paint, ZG, ZG_NOTE, type Consume } from '../data/consumes';
+import { data, GROUPS, USES, inSection, iconUrl, paint, use, ZG, ZG_NOTE, type Consume, type Use } from '../data/consumes';
 import { wowhead } from '../data/gear';
 import { rich } from '../lib/rich';
+import ConsumePick from '../components/ConsumePick.astro';
+import meals from '../data/meals.json';
 import '../styles/consumes.css';
 
 /** a card's buffs, items weakest first. Where only one of several buffs can be on you (or ready) at a time, MERGE puts
     them in one menu that keeps them apart as sections, `first` first: its strongest is the default. `of` lists the
     buffs it takes; without it, it takes the whole card. `best` names the default where strongest means nothing (quest buffs).
-    `label` names the menu's section that shares the menu's name (Elixirs, unless said) */
+    `label` names the menu's section that shares the menu's name (Elixirs, unless said). `names` renames the menu in a
+    part of the page that has only some of what it takes */
 const PROT = ['Fire protection', 'Shadow protection', 'Frost protection', 'Nature protection', 'Arcane protection'];
-type Merge = { line: string; first: string; of?: string[]; best?: number; label?: string };
+type Merge = { line: string; first: string; of?: string[]; best?: number; label?: string; names?: Partial<Record<Use, string>> };
 const MERGE: Partial<Record<string, Merge[]>> = {
   flask: [{ line: 'Flask', first: 'Spell damage' }],
   // one buff each, to set which it starts on: Mongoose, the one crit elixir in no other menu (a default in two would
@@ -21,10 +27,15 @@ const MERGE: Partial<Record<string, Merge[]>> = {
   elixir: [{ line: 'Critical strike', first: 'Critical strike', of: ['Critical strike'], best: 13452 },   // Elixir of the Mongoose
     { line: 'Intellect', first: 'Intellect', of: ['Intellect'], best: 9179 }],   // Elixir of Greater Intellect
   // Black Label (+15 Stamina) over Kreeg's Stout Beatdown, whose +25 Spirit costs 5 Intellect
-  food: [{ line: 'Liquor', first: 'Liquor', of: ['Liquor'], best: 21151 }],   // Rumsey Rum Black Label
+  food: [{ line: 'Liquor', first: 'Liquor', of: ['Liquor'], best: 21151 },   // Rumsey Rum Black Label
+    // one well-fed buff at a time: the buff foods in one menu, spell damage first (its strongest, Lobster Stew, the default)
+    { line: 'Food', first: 'Spell damage', of: ['Spell damage', 'Intellect', 'Critical strike', 'Stamina'] }],
   potion: [{ line: 'Spell damage', first: 'Spell damage', of: ['Spell damage', 'Against one kind of enemy'], label: 'All enemies' },
     { line: 'Protection', first: 'Fire protection', of: PROT }],
-  stone: [{ line: 'Healthstone, rune or plant', first: 'Healthstones' }],
+  // a line for each trade: life for mana (runes), both back (Night Dragon's Breath), life back (healthstones and plants)
+  stone: [{ line: 'Health > mana', first: 'Runes', of: ['Runes'] },
+    { line: 'Health / mana', first: 'Mana and health', of: ['Mana and health'] },
+    { line: 'Health', first: 'Healthstones', of: ['Healthstones', 'Health'], label: 'Plants' }],
   oil: [{ line: 'Weapon oil', first: 'Spell damage', of: ['Against one kind of enemy', 'Spell damage', 'Mana regeneration'] },
     { line: 'Weapon stone', first: 'Spellstone', of: ['Spellstone', 'Firestone'] }],
   eng: [{ line: 'Grenade, bomb or dynamite', first: 'Grenade', of: ['Grenade', 'Bomb', 'Dynamite'], best: 15993 }],   // Thorium Grenade
@@ -35,7 +46,7 @@ const ORDER: Partial<Record<string, string[]>> = {
   // Intellect and Spirit last: they don't stack with class buffs (see NOTE)
   elixir: ['Fire damage', 'Shadow damage', 'Spell damage', 'Mana regeneration', 'Critical strike', 'Health regeneration',
     'Fortitude (maximum health)', 'Defense (armor)', 'Intellect', 'Spirit'],
-  food: ['Spell damage', 'Intellect', 'Critical strike', 'Stamina', 'Liquor'],
+  food: ['Food', 'Spell damage', 'Intellect', 'Critical strike', 'Stamina', 'Liquor'],
   potion: ['Mana', 'Health', 'Mana and health', 'Spell damage', 'Protection'],
 };
 /** an item that gives two buffs, by id: it's in each one's menu, under `section`, and picking it in one picks it in the
@@ -55,20 +66,24 @@ const NOTE: Record<string, string> = {
   'elixir/Spirit': "Doesn't stack with class buffs.",
   'food/Liquor': 'Stacks with food.',
 };
-const buffs = (g: string, rows: Consume[]) => {
-  const lines = Map.groupBy(rows, (c) => c.line);
-  for (const c of rows) for (const l of BOTH[c.id]?.lines ?? []) if (l !== c.line) lines.get(l)?.push(c);
+/** a card's rows in one part of the page: each buff, with the items in that part (an item that gives two buffs can be in
+    two parts) */
+const buffs = (g: string, rows: Consume[], u: Use) => {
+  const all = Map.groupBy(rows, (c) => c.line);
+  for (const c of rows) for (const l of BOTH[c.id]?.lines ?? []) if (l !== c.line) all.get(l)?.push(c);
+  const lines = new Map([...all].map(([l, items]) => [l, items.filter((c) => use(c, l) === u)] as const).filter(([, items]) => items.length));
   // elixirs and food weakest first, by the amount they give: by level, the newer Elixir of Intellect (+10, level 45) would sit
   // after Greater Intellect (+25, level 37)
   const weak = (a: Consume, b: Consume) => g === 'elixir' || g === 'food' ? amount(a) - amount(b) : 0;
-  let by: { line: string; items: Consume[]; best?: number; label?: string }[] = [...lines]
+  let by: { line: string; canon?: string; items: Consume[]; best?: number; label?: string }[] = [...lines]
     .map(([line, items]) => ({ line, items: items.toSorted((a, b) => apart(a) - apart(b) || weak(a, b)) }));
   for (const m of MERGE[g] ?? []) {
     const takes = (l: { line: string }) => !m.of || m.of.includes(l.line);
     const parts = by.filter(takes).sort((a, b) => +(b.line === m.first) - +(a.line === m.first));
+    if (!parts.length) continue;   // none of it in this part of the page
     const at = by.findIndex(takes);
     by = by.filter((l) => !takes(l));
-    by.splice(at, 0, { line: m.line, items: parts.flatMap((l) => l.items).toSorted((a, b) => apart(a) - apart(b)), best: m.best, label: m.label });
+    by.splice(at, 0, { line: m.names?.[u] ?? m.line, canon: m.line, items: parts.flatMap((l) => l.items).toSorted((a, b) => apart(a) - apart(b)), best: m.best, label: m.label });
   }
   const order = ORDER[g];
   if (order) by.sort((a, b) => order.indexOf(a.line) - order.indexOf(b.line));
@@ -87,9 +102,167 @@ const section = (c: Consume) => (BOTH[c.id]?.section ?? (c.group === 'scroll' ? 
   : c.line === 'Against one kind of enemy' ? enemy(c) : c.line));
 const enemy = (c: Consume) => { const k = /against (\w+)/i.exec(c.effect)![1]; return k[0].toUpperCase() + k.slice(1).toLowerCase(); };
 const apart = (c: Consume) => +(c.group === 'scroll' || CRYSTAL.has(c.id) || c.id in BOTH);
+/** a menu's kept-pick key: its card and buff, and its part of the page where the same menu is in two */
+const keys = new Set<string>();
+const keyOf = (g: string, line: string, u: Use) => {
+  const k = keys.has(`${g}/${line}`) ? `${g}/${line}@${u}` : `${g}/${line}`;
+  keys.add(k);
+  return k;
+};
 const from = (c: Consume) => c.source.link
   ? `<a class="link" href="${wowhead(c.source.link.type, c.source.link.id)}" target="_blank" rel="noopener">${c.source.kind === 'Crafted' ? c.source.text : `${c.source.text}: ${c.source.link.name}`}</a>`
   : c.source.text;
+/** an item's source line, as the full view's third column has it: level, where it comes from, Wowhead, materials */
+const sourceLine = (c: Consume) => `${c.req ? `<span class="cs-req">Level ${c.req} · </span>` : ''}${c.source.text || c.source.link ? `${from(c)} · ` : ''}${c.source.where ? `${c.source.where} · ` : ''}<a class="link" href="${wowhead('item', c.id)}" target="_blank" rel="noopener">Wowhead</a>${c.mats.length ? `<span class="muted cs-mats">${c.mats.map((m) => `${m.count} ${m.name}`).join(', ')}</span>` : ''}`;
+/** what each part of the page shows, worked out once (the menus' keys depend on the order they're made in): per part, per
+    card, its buffs with the item each shows first and its menu's sections, and the card's Jujus */
+const plan = USES.map(([u, heading, means]) => ({ u, heading, means, cards: GROUPS.map(([g, title, blurb]) => {
+  const rows = data.items.filter((c) => inSection(g, c));
+  return { g, title, blurb, juju: g === 'juju' ? rows.filter((c) => use(c) === u) : [], lines: g === 'juju' ? [] : buffs(g, rows, u).map((b) => {
+    const top = b.items.find((c) => c.id === b.best && !ZG.has(c.id)) ?? best(b.items);
+    const parts = [...Map.groupBy(b.items, section)].map(([part, items]) => [part === b.line ? b.label ?? 'Elixirs' : part, items] as [string, Consume[]]);   // a part named as its buff is the elixirs (or its label), beside Scrolls, Un'Goro crystals or a kind of enemy
+    return { ...b, top, parts, key: b.items.length > 1 ? keyOf(g, b.line, u) : undefined, note: NOTE[`${g}/${b.line}`] };
+  }) };
+}).filter((k) => k.juju.length || k.lines.length) }));
+const BOTH_IDS = new Set(Object.keys(BOTH).map(Number));
+/** the compact view: no effects or sources, and like kinds in one card. [id, heading, note, the full view's cards it takes] */
+const COMPACT: [string, string, string, string[]][] = [
+  ['flasks', 'Flasks', '', ['flask']],
+  ['elixirs', 'Elixirs', '', ['elixir']],
+  ['potions', 'Potions and cooldowns', 'Potions share a two-minute cooldown; healthstones, runes and plants have their own.', ['potion', 'stone']],
+  ['weapon', 'Weapon oils and stones', '', ['oil']],
+  ['food', 'Food and drink', '', ['food']],
+  ['engineering', 'Engineering', '', ['eng']],
+  ['quest', 'Quest buffs', "Jujus need the [Cache of Mau'ari](item:12384) in your bags.", ['quest', 'juju']],
+];
+/** a compact card's buffs: one line per buff, whichever parts of the page it's in. A buff in several parts (a flask for
+    each) is one menu of all their items, its sections joined by name, on the first part's pick until you choose; it has
+    its own kept pick, as the full view has no menu like it. Lines run in the card's order (ORDER) where it has one */
+type Line = (typeof plan)[number]['cards'][number]['lines'][number];
+/** the Blasted Lands buffs: on their quest buffs line, the two not picked are always shown under the pick, as its
+    alternatives */
+const BLASTED = [8423, 8411, 8424];   // Cerebral Cortex Compound, Lung Juice Cocktail, Gizzard Gum
+/** a merged line's name, where the menu's own is long (its key keeps the menu's name) */
+const NAME: Record<string, string> = { 'Blasted Lands or Zanza': 'Blasted Lands' };
+/** the cards in three columns, balanced in height (within about 10px), the last in each stretched so they end level:
+    flasks, elixirs and engineering; potions and cooldowns; food, weapon oils, quest buffs and, last, what doesn't stack
+    with class buffs. Narrower screens flow them down two columns */
+const COLUMNS = [['flasks', 'elixirs', 'engineering'], ['potions'], ['food', 'weapon', 'quest', 'class']];
+/** a buff's name in the narrow column on the left, where the menu's own is long */
+const SHORT: Record<string, string> = {
+  'Fortitude (maximum health)': 'Max health', 'Defense (armor)': 'Armor', 'Health regeneration': 'Health regen',
+  'Mana regeneration': 'Mana regen', 'Grenade, bomb or dynamite': 'Explosive',
+};
+const short = (line: string) => SHORT[line] ?? line;
+const compact = COMPACT.map(([id, title, blurb, gs]) => {
+  const cards = plan.flatMap((p) => p.cards.map((k) => ({ ...k, u: p.u }))).filter((k) => gs.includes(k.g));
+  const same = new Map<string, { g: string; of: Line[] }>();
+  for (const g of gs) for (const k of cards) if (k.g === g) for (const b of k.lines) {
+    const at = `${g}/${b.canon ?? b.line}`;
+    if (!same.has(at)) same.set(at, { g, of: [] });
+    same.get(at)!.of.push(b);
+  }
+  const rank = (g: string, l: string) => { const i = ORDER[g]?.indexOf(l) ?? -1; return i < 0 ? Infinity : i; };
+  const lines = [...same.values()].map(({ g, of: [first, ...rest] }) => {
+    if (!rest.length) return { g, ...first };
+    const all = [first, ...rest], line = first.canon ?? first.line;
+    const parts = new Map<string, Consume[]>();
+    for (const b of all) for (const [part, items] of b.parts) parts.set(part, [...parts.get(part) ?? [], ...items.filter((c) => !parts.get(part)?.includes(c))]);
+    // the menu's first section first (Healthstones before runes), and its default as in the full view: the one named, or
+    // the strongest of that section
+    const m = MERGE[g]?.find((m) => m.line === line), want = all.find((b) => b.best)?.best;
+    const sorted = [...parts].sort(([a], [b]) => +(b === m?.first) - +(a === m?.first)), items = sorted.flatMap(([, its]) => its);
+    const top = items.find((c) => c.id === want && !ZG.has(c.id)) ?? best(items);
+    return { ...first, g, line: NAME[line] ?? line, items, parts: sorted, top, key: `compact:${g}/${line}`, note: all.find((b) => b.note)?.note };
+  }).sort((a, b) => (a.g === b.g ? rank(a.g, a.line) - rank(b.g, b.line) : gs.indexOf(a.g) - gs.indexOf(b.g)));
+  return { id, title, blurb, lines, juju: cards.flatMap((k) => k.juju) };
+});
+/** what doesn't stack with class buffs (Arcane Intellect, Divine Spirit): the Intellect and Spirit elixirs and Juju Guile,
+    out of their cards and on their own at the end */
+const CLASS = new Set(['elixir/Intellect', 'elixir/Spirit']), GUILE = 12458;
+const classed = compact.flatMap((k) => k.lines.filter((b) => CLASS.has(`${b.g}/${b.line}`)));
+// Juju Guile, also Intellect, joins the Intellect elixirs' menu in a section of its own (the elixir stays the default)
+const guile = compact.flatMap((k) => k.juju).filter((c) => c.id === GUILE);
+compact.push({ id: 'class', title: 'Class buffs', blurb: "Don't stack with class buffs. Juju Guile needs the [Cache of Mau'ari](item:12384) in your bags.",
+  lines: classed.map((b) => ({ ...b, note: "", ...(b.line === 'Intellect' && { items: [...b.items, ...guile], parts: [...b.parts, ['Juju', guile] as [string, Consume[]]] }) })),
+  juju: [] });
+for (const k of compact.slice(0, -1)) {
+  k.lines = k.lines.filter((b) => !classed.includes(b));
+  k.juju = k.juju.filter((c) => c.id !== GUILE);
+}
+/** what's as good as an item: the others in its menu that do exactly the same (Baked Salmon and Lobster Stew) */
+const equal = (c: Consume, items: Consume[]) => c.group === 'dummy' ? [] : items.filter((o) => o !== c && o.effect === c.effect);
+/** the second best to an item: the strongest below it in its section of the menu (each runs weakest first) that doesn't
+    do the same (those are its equals). An item that gives two buffs with nothing below it (the Phalanx) has the strongest
+    of each buff on its own instead. Shown for potions and elixirs */
+const NEXT = new Set(['potion', 'elixir']);   // and the target dummies (SECOND)
+/** next bests chosen by hand, by item, in place of the one below it */
+const SECOND: Record<number, number[]> = {
+  20002: [12190, 18253],   // Greater Dreamless Sleep Potion: Dreamless Sleep Potion or Major Rejuvenation Potion
+  18253: [12190],          // Major Rejuvenation Potion: Dreamless Sleep Potion (not the Wildvine below it)
+  12458: [9179],           // Juju Guile (30 Intellect): Elixir of Greater Intellect
+  16023: [4392], 4392: [4366],   // the target dummies, which read the same but aren't: Masterwork, Advanced, Target Dummy
+};
+const next = (c: Consume, parts: [string, Consume[]][]): Consume[] => {
+  const chosen = SECOND[c.id]?.map((id) => data.items.find((o) => o.id === id)).filter((o) => o !== undefined);
+  if (chosen?.length) return chosen;
+  const its = parts.find(([, its]) => its.includes(c))?.[1] ?? [];
+  const below = its.slice(0, its.indexOf(c)).findLast((o) => o.effect !== c.effect);
+  if (below) return [below];
+  return (BOTH[c.id]?.lines ?? []).flatMap((l) => {
+    const alone = data.items.filter((o) => o.group === c.group && o.line === l && !(o.id in BOTH) && !CRYSTAL.has(o.id) && !ZG.has(o.id))
+      .toSorted((a, b) => amount(a) - amount(b));
+    return alone.length ? [alone.at(-1)!] : [];
+  });
+};
+/** what a line shows under its pick, to open with it: the other Blasted Lands buffs, its equals, and for potions,
+    elixirs and the target dummies its next best */
+const alts = (c: Consume, b: { g: string; items: Consume[]; parts: [string, Consume[]][] }) => [...new Set([
+  ...(b.items.some((o) => BLASTED.includes(o.id)) ? b.items.filter((o) => BLASTED.includes(o.id) && o !== c) : []),
+  ...equal(c, b.items),
+  ...(NEXT.has(b.g) || b.items.some((o) => o.group === 'dummy') ? next(c, b.parts) : []),
+])];
+/** a compact card's lines as drawn: a menu each, except where every item counts and they're all shown side by side: the
+    protection potions (the strongest of each school, named by school) and the Jujus */
+type Shown = { c: Consume; short: string; lesser?: Consume[] };
+/** regular food and water, for between fights: what restores health or mana while seated (tools/meals/gen.py), from
+    level 35 (the rest is for levelling), weakest first; two menus on one line, each starting on the strongest */
+type Meal = { id: number; name: string; level: number; icon: string | null; health: number; mana: number; secs: number };
+const mealOf = (m: Meal): Consume => ({ id: m.id, name: m.name, quality: 1, req: m.level || null, group: 'food', line: '', icon: m.icon, mats: [],
+  effect: `Restores ${[m.health && `${m.health} health`, m.mana && `${m.mana} mana`].filter(Boolean).join(' and ')} over ${m.secs} sec.`,
+  source: { kind: 'Other', text: '', link: null, where: null } });
+const meal = (key: string, name: string, of: (m: Meal) => number) => {
+  const items = (meals as Meal[]).filter((m) => of(m) > 0 && m.level >= 35).sort((a, b) => of(a) - of(b)).map(mealOf);
+  return { key, name, items, top: items.at(-1)! };
+};
+const MEALS = [meal('meal/food', 'Food', (m) => m.health), meal('meal/water', 'Water', (m) => m.mana)];
+const rows = (k: (typeof compact)[number]) => [
+  ...k.lines.map((b) => ({ ...b, set: b.g === 'potion' && b.line === 'Protection'
+    ? b.parts.map(([part, its]): Shown => ({ c: its.at(-1)!, short: part.replace(/ protection$/, ''),
+      lesser: its.slice(0, -1).filter((o) => !ZG.has(o.id)).reverse() })) : undefined, prot: b.g === 'potion' && b.line === 'Protection' })),
+  ...(k.juju.length ? [{ line: k.juju.length > 1 ? 'Jujus' : 'Juju', set: k.juju.map((c): Shown => ({ c, short: c.name })), prot: true }] : []),   // a row each, as the protection potions
+  ...(k.id === 'food' ? [{ line: 'Food and water', meals: MEALS }] : []),
+];
+/** cards in parts, each under a small heading: the potions card's potions, protection potions, and what's on a cooldown
+    of its own. A line in no part is left out */
+type Part = [string, ((b: { g?: string; line: string }) => boolean) | string[]];
+/** cards in parts, each under a small heading: elixirs for damage and for staying up; the potions card's potions,
+    protection potions, and what's on a cooldown of its own. A part given as buffs shows them in that order. A line in no
+    part is left out */
+const SECTIONS: Record<string, Part[]> = {
+  elixirs: [['Damage', ['Fire damage', 'Shadow damage', 'Spell damage', 'Critical strike']],
+    ['Sustain', ['Health regeneration', 'Fortitude (maximum health)', 'Defense (armor)', 'Mana regeneration']]],
+  potions: [['Potions', (b) => b.g === 'potion' && b.line !== 'Protection'], ['Protection potions', (b) => b.line === 'Protection'],
+    ['Healthstones, runes and plants', (b) => b.g === 'stone']],
+};
+const groups = (k: (typeof compact)[number]) => {
+  const all = rows(k), parts = SECTIONS[k.id];
+  if (!parts) return [{ sub: '', rows: all }];
+  const of = (b: (typeof all)[number]) => b as { g?: string; line: string };
+  return parts.map(([sub, test]) => ({ sub, rows: Array.isArray(test)
+    ? all.filter((b) => test.includes(of(b).line)).sort((a, b) => test.indexOf(of(a).line) - test.indexOf(of(b).line))
+    : all.filter((b) => test(of(b))) })).filter((p) => p.rows.length);
+};
 ---
 <Layout title="Consumes" description="Consumables for Warlocks in WoW Forever: flasks, spell damage elixirs, potions, weapon oils and food, with what each is made from.">
   <Fragment slot="head">
@@ -102,73 +275,118 @@ const from = (c: Consume) => c.source.link
     <p>Flasks, elixirs, potions, weapon oils, food and quest buffs for Warlocks.</p>
   </div>
 
-  <nav class="cs-toc" id="cs-toc" aria-label="Kinds">
-    {GROUPS.map(([g, title]) => <a class="pill" href={`#${g}`}>{title}</a>)}
-  </nav>
+  <div class="cs-bar">
+    <nav class="cs-toc" id="cs-toc" aria-label="Parts">
+      {COLUMNS.flat().map((cid) => compact.find((k) => k.id === cid)!).map(({ id, title }) => <a class="pill" href={`#c-${id}`}>{title}</a>)}
+    </nav>
+    <div class="acts">
+      <button type="button" class="pill" id="cs-copy" title="Copy the items shown (your picks, each with the second best) as an image, to paste into Discord"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg><span class="labels"><span class="a">Copy image</span><span class="b" aria-hidden="true">Copied</span></span></button>
+      <button type="button" class="pill" id="cs-save" title="Save the items shown (your picks, each with the second best) as a PNG"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v3h16v-3"/></svg><span class="labels"><span class="a">Save image</span><span class="b" aria-hidden="true">Saved</span></span></button>
+    </div>
+  </div>
 
-  {GROUPS.map(([g, title, blurb]) => (
-    <section class="card full cs-card" id={g} aria-labelledby={`cs-${g}`}>
-      <h2 class="card-h" id={`cs-${g}`}>{title} {blurb && <span class="muted" set:html={rich(blurb)} />}</h2>
-      {g === 'juju' ? (
-        <ul class="cs-cols">
-          {data.items.filter((c) => inSection(g, c)).map((c) => (
-            <li>
-              <p class="cs-row">
+  <div class="cs-compact">
+    {COLUMNS.map((ids) => <div class="cs-col">{ids.map((cid) => compact.find((k) => k.id === cid)!).map(({ id, title, blurb, lines, juju }) => (
+      <section class="card cs-mini" id={`c-${id}`} aria-labelledby={`cs-c-${id}`}>
+        <h2 class="card-h" id={`cs-c-${id}`}>{title} {blurb && <span class="muted" set:html={rich(blurb)} />}</h2>
+        <ul class="cs-mini-list">
+          {groups({ id, title, blurb, lines, juju }).map(({ sub, rows: rs }) => <Fragment>
+          {sub && <li class="cs-sub">{sub}</li>}
+          {rs.map((b) => 'g' in b && !b.set ? (
+            <li data-key={b.key} data-best={b.top.id} data-line={short(b.line)} class:list={['cs-item', { 'cs-zg': ZG.has(b.top.id) }]} tabindex="0" aria-expanded="false">
+              <ConsumePick line={short(b.line)} items={b.items} top={b.top} parts={b.parts} both={BOTH_IDS} note={b.note} />
+              <span class="cs-side">   {/* beside the pick: its equals, or for potions and elixirs the next best, or the other Blasted Lands buffs */}
+                {b.items.some((c) => BLASTED.includes(c.id)) && b.items.map((c) => (
+                  <span class="cs-next cs-also" data-id={c.id} hidden={c !== b.top}>
+                    {b.items.filter((o) => BLASTED.includes(o.id) && o !== c).map((o) => <span class="cs-row">
+                      <a class="cs-icon" href={wowhead('item', o.id)} target="_blank" rel="noopener" aria-label={`${o.name} on Wowhead`}>{o.icon && <img src={iconUrl(o.icon)} alt="" width="18" height="18" loading="lazy" />}</a>
+                      <a class="link" href={wowhead('item', o.id)} target="_blank" rel="noopener">{o.name}</a></span>)}
+                  </span>
+                ))}
+                {b.items.map((c) => equal(c, b.items).length > 0 && (
+                  <span class="cs-same" data-id={c.id} hidden={c !== b.top}>or {equal(c, b.items).map((o, i) => <Fragment>{i > 0 && ', '}<a class="link" href={wowhead('item', o.id)} target="_blank" rel="noopener">{o.name}</a></Fragment>)}</span>
+                ))}
+                {(NEXT.has(b.g) || b.items.some((c) => c.group === 'dummy')) && b.items.map((c) => { const ns = next(c, b.parts); return ns.length > 0 && (
+                  <span class="cs-next" data-id={c.id} hidden={c !== b.top} title="Next best">
+                    {/* "or" after each but the last, so a wrapped one lines up; "and" where a two-buff item stands in for one of each */}
+                    {ns.map((n, i) => <span class="cs-row">
+                      <a class="cs-icon" href={wowhead('item', n.id)} target="_blank" rel="noopener" aria-label={`${n.name} on Wowhead`}>{n.icon && <img src={iconUrl(n.icon)} alt="" width="18" height="18" loading="lazy" />}</a>
+                      <a class="link" href={wowhead('item', n.id)} target="_blank" rel="noopener">{n.name}</a>
+                      {i < ns.length - 1 && <span>{c.id in BOTH && !SECOND[c.id] ? 'and' : 'or'}</span>}</span>)}</span>
+                ); })}
+              </span>
+              <div class="cs-more">{b.items.map((c) => { const also = alts(c, b); return (   /* opened by a click on the line: what the pick does and where it's from, and the same for each alternative shown under it */
+                <div data-id={c.id} hidden={c !== b.top}>{[c, ...also].map((o) => (
+                  <div title={ZG.has(o.id) ? ZG_NOTE : undefined}>{also.length > 0 && <p class="cs-more-name">{o.name}</p>}<p class="cs-what" set:html={paint(o.effect)} /><p class="cs-from" set:html={sourceLine(o)} /></div>
+                ))}</div>
+              ); })}</div>
+            </li>
+          ) : 'prot' in b && b.prot ? b.set!.map(({ c, lesser }, i) => (   /* a row each, named once: per school the strongest protection potion and under it the lesser one (Arcane has none); the Jujus */
+            <li class:list={['cs-item', { 'cs-prot-more': i > 0 }]} tabindex="0" aria-expanded="false">
+              <span class="cs-buff">{i === 0 && b.line}</span>
+              <span class="cs-row">
                 <a class="cs-icon" href={wowhead('item', c.id)} target="_blank" rel="noopener" aria-label={`${c.name} on Wowhead`}>
                   {c.icon && <img src={iconUrl(c.icon)} alt="" width="26" height="26" loading="lazy" />}
                 </a>
                 <span class="cs-name">{c.name}</span>
-              </p>
-              <p class="cs-what" set:html={paint(c.effect)} />
-              <p class="cs-from">{c.source.link   /* the quest alone: the card says they're quest rewards */
-                ? <a class="link" href={wowhead(c.source.link.type, c.source.link.id)} target="_blank" rel="noopener">{c.source.link.name}</a>
-                : c.source.text}</p>
-              <p class="cs-from"><a class="link" href={wowhead('item', c.id)} target="_blank" rel="noopener">Wowhead</a></p>
+              </span>
+              <span class="cs-side">{lesser?.map((o) => (
+                <span class="cs-next">
+                  <a class="cs-icon" href={wowhead('item', o.id)} target="_blank" rel="noopener" aria-label={`${o.name} on Wowhead`}>
+                    {o.icon && <img src={iconUrl(o.icon)} alt="" width="18" height="18" loading="lazy" />}
+                  </a>
+                  <a class="link" href={wowhead('item', o.id)} target="_blank" rel="noopener">{o.name}</a>
+                </span>
+              ))}</span>
+              <div class="cs-more">{[c, ...(lesser ?? [])].map((o) => (
+                <div><p class="cs-more-name">{o.name}</p><p class="cs-what" set:html={paint(o.effect)} /><p class="cs-from" set:html={sourceLine(o)} /></div>
+              ))}</div>
+            </li>
+          )) : 'meals' in b && b.meals ? (   /* food and water: a menu each, side by side */
+            <li class="cs-item" tabindex="0" aria-expanded="false">
+              <span class="cs-buff">{b.line}</span>
+              <span class="cs-meals">
+                {b.meals.map((m) => (
+                  <span class="cs-row cs-meal" data-key={m.key} data-best={m.top.id}>
+                    {m.items.map((c) => (
+                      <a class="cs-icon" data-id={c.id} hidden={c !== m.top} href={wowhead('item', c.id)} target="_blank" rel="noopener" aria-label={`${c.name} on Wowhead`}>
+                        {c.icon && <img src={iconUrl(c.icon)} alt="" width="26" height="26" loading="lazy" />}
+                      </a>
+                    ))}
+                    <select aria-label={`${m.name}: which to show`}>
+                      <button><selectedcontent></selectedcontent></button>
+                      {m.items.map((c) => <option value={c.id} selected={c === m.top}>{c.icon && <img src={iconUrl(c.icon)} alt="" width="20" height="20" loading="lazy" />}{c.name}</option>)}
+                    </select>
+                  </span>
+                ))}
+              </span>
+              <div class="cs-more">{b.meals.flatMap((m) => m.items.map((c) => (
+                <div data-for={m.key} data-id={c.id} hidden={c !== m.top}><p class="cs-more-name">{c.name}</p><p class="cs-what" set:html={paint(c.effect)} /><p class="cs-from" set:html={sourceLine(c)} /></div>
+              )))}</div>
+            </li>
+          ) : b.set && (   /* all of them at once, side by side */
+            <li class="cs-item" tabindex="0" aria-expanded="false">
+              <span class="cs-buff">{b.line}</span>
+              <span class="cs-row cs-set">
+                {b.set.map(({ c, short }) => (
+                  <span class="cs-row">
+                    <a class="cs-icon" href={wowhead('item', c.id)} target="_blank" rel="noopener" aria-label={`${c.name} on Wowhead`}>
+                      {c.icon && <img src={iconUrl(c.icon)} alt="" width="26" height="26" loading="lazy" />}
+                    </a>
+                    <span class="cs-name">{short}</span>
+                  </span>
+                ))}
+              </span>
+              <div class="cs-more">{b.set.map(({ c }) => (
+                <div><p class="cs-more-name">{c.name}</p><p class="cs-what" set:html={paint(c.effect)} /><p class="cs-from" set:html={sourceLine(c)} /></div>
+              ))}</div>
             </li>
           ))}
+          </Fragment>)}
         </ul>
-      ) : (
-      <div class="tscroll">
-        <table class="dtable cs-table">
-          <colgroup><col class="c-item" /><col class="c-what" /><col class="c-from" /></colgroup>
-          <tbody>
-            {buffs(g, data.items.filter((c) => inSection(g, c))).map((b) => {
-              const top = b.items.find((c) => c.id === b.best && !ZG.has(c.id)) ?? best(b.items), many = b.items.length > 1;
-              return (
-                <tr data-key={many ? `${g}/${b.line}` : undefined} data-best={top.id} class={ZG.has(top.id) ? 'cs-zg' : undefined}>
-                  <th scope="row" class="cs-item">
-                    <span class="cs-buff">{b.line}</span>
-                    <span class="cs-row">
-                      {b.items.map((c) => (
-                        <a class="cs-icon" data-id={c.id} hidden={c !== top} href={wowhead('item', c.id)} target="_blank" rel="noopener" aria-label={`${c.name} on Wowhead`}>
-                          {c.icon && <img src={iconUrl(c.icon)} alt="" width="26" height="26" loading="lazy" />}
-                        </a>
-                      ))}
-                      {many
-                        ? <select aria-label={`${b.line}: which to show`}>
-                            <button><selectedcontent></selectedcontent></button>
-                            {[...Map.groupBy(b.items, section)].map(([part, items], _, all) => {
-                              const opts = items.map((c) => <option value={c.id} selected={c === top} data-both={c.id in BOTH ? '' : undefined} data-zg={ZG.has(c.id) ? '' : undefined}>{c.icon && <img src={iconUrl(c.icon)} alt="" width="20" height="20" loading="lazy" />}{c.name}</option>);
-                              return all.length > 1 ? <optgroup label={part === b.line ? b.label ?? 'Elixirs' : part}>{opts}</optgroup> : opts;   // a part named as its buff is the elixirs (or its label), beside Scrolls, Un'Goro crystals or a kind of enemy
-                            })}
-                          </select>
-                        : <span class="cs-name">{top.name}</span>}
-                    </span>
-                    {NOTE[`${g}/${b.line}`] && <span class="cs-note">{NOTE[`${g}/${b.line}`]}</span>}
-                  </th>
-                  <td class="cs-what">{b.items.map((c) => <span data-id={c.id} hidden={c !== top} title={ZG.has(c.id) ? ZG_NOTE : undefined} set:html={paint(c.effect)} />)}</td>
-                  <td class="cs-from">{b.items.map((c) => (
-                    <span data-id={c.id} hidden={c !== top} title={ZG.has(c.id) ? ZG_NOTE : undefined}>{c.req && <span class="cs-req">Level {c.req} · </span>}<span set:html={from(c)} />{c.source.where && ` · ${c.source.where}`} · <a class="link" href={wowhead('item', c.id)} target="_blank" rel="noopener">Wowhead</a>{c.mats.length > 0 && <span class="muted cs-mats">{c.mats.map((m) => `${m.count} ${m.name}`).join(', ')}</span>}</span>
-                  ))}</td>
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
-      </div>
-      )}
-    </section>
-  ))}
+      </section>
+    ))}</div>)}
+  </div>
 
   <script>import '../scripts/consumes';</script>
 </Layout>

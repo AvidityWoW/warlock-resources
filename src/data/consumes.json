@@ -1,6 +1,6 @@
 {
  "build": "1.60.1.71139",
- "pulled": "2026-11-30",
+ "pulled": "2026-12-07",
  "items": [
   {
    "id": 8423,
@@ -1634,25 +1634,140 @@
    "icon": "inv_misc_monsterscales_13"
   },
   {
-   "id": 12451,
-   "name": "Juju Power",
+   "id": 4366,
+   "name": "Target Dummy",
    "quality": 1,
    "req": null,
-   "group": "quest",
-   "line": "Winterspring",
-   "effect": "Increases the target's Strength by 30 for 30 min.",
+   "group": "dummy",
+   "line": "Target dummy",
+   "effect": "Drops a target dummy on the ground that attracts nearby monsters to attack it. Lasts for 15 seconds or until killed.",
    "source": {
-    "kind": "Quest",
-    "text": "Quest",
+    "kind": "Crafted",
+    "text": "Engineering",
     "link": {
-     "type": "quest",
-     "id": 4802,
-     "name": "Winterfall E'ko"
+     "type": "spell",
+     "id": 3932,
+     "name": "Target Dummy"
     },
     "where": null
    },
-   "mats": [],
-   "icon": "inv_misc_monsterscales_11"
+   "mats": [
+    {
+     "id": 4363,
+     "name": "Copper Modulator",
+     "count": 1
+    },
+    {
+     "id": 4359,
+     "name": "Handful of Copper Bolts",
+     "count": 2
+    },
+    {
+     "id": 2841,
+     "name": "Bronze Bar",
+     "count": 1
+    },
+    {
+     "id": 2592,
+     "name": "Wool Cloth",
+     "count": 1
+    }
+   ],
+   "icon": "inv_crate_06"
+  },
+  {
+   "id": 4392,
+   "name": "Advanced Target Dummy",
+   "quality": 1,
+   "req": null,
+   "group": "dummy",
+   "line": "Target dummy",
+   "effect": "Drops a target dummy on the ground that attracts nearby monsters to attack it. Lasts for 15 seconds or until killed.",
+   "source": {
+    "kind": "Crafted",
+    "text": "Engineering",
+    "link": {
+     "type": "spell",
+     "id": 3965,
+     "name": "Advanced Target Dummy"
+    },
+    "where": null
+   },
+   "mats": [
+    {
+     "id": 4387,
+     "name": "Iron Strut",
+     "count": 1
+    },
+    {
+     "id": 4382,
+     "name": "Bronze Framework",
+     "count": 1
+    },
+    {
+     "id": 4389,
+     "name": "Gyrochronatom",
+     "count": 1
+    },
+    {
+     "id": 4234,
+     "name": "Heavy Leather",
+     "count": 4
+    }
+   ],
+   "icon": "inv_crate_05"
+  },
+  {
+   "id": 16023,
+   "name": "Masterwork Target Dummy",
+   "quality": 1,
+   "req": null,
+   "group": "dummy",
+   "line": "Target dummy",
+   "effect": "Drops a target dummy on the ground that attracts nearby monsters to attack it. Lasts for 15 seconds or until killed.",
+   "source": {
+    "kind": "Crafted",
+    "text": "Engineering",
+    "link": {
+     "type": "spell",
+     "id": 19814,
+     "name": "Masterwork Target Dummy"
+    },
+    "where": null
+   },
+   "mats": [
+    {
+     "id": 10561,
+     "name": "Mithril Casing",
+     "count": 1
+    },
+    {
+     "id": 16000,
+     "name": "Thorium Tube",
+     "count": 1
+    },
+    {
+     "id": 15994,
+     "name": "Thorium Widget",
+     "count": 2
+    },
+    {
+     "id": 6037,
+     "name": "Truesilver Bar",
+     "count": 1
+    },
+    {
+     "id": 8170,
+     "name": "Rugged Leather",
+     "count": 2
+    },
+    {
+     "id": 14047,
+     "name": "Runecloth",
+     "count": 4
+    }
+   ],
+   "icon": "inv_crate_02"
   },
   {
    "id": 6049,
@@ -1729,27 +1844,6 @@
    "icon": "inv_potion_24"
   },
   {
-   "id": 12460,
-   "name": "Juju Might",
-   "quality": 1,
-   "req": null,
-   "group": "quest",
-   "line": "Winterspring",
-   "effect": "Increases attack power by 40 for 10 min.",
-   "source": {
-    "kind": "Quest",
-    "text": "Quest",
-    "link": {
-     "type": "quest",
-     "id": 4806,
-     "name": "Frostmaul E'ko"
-    },
-    "where": null
-   },
-   "mats": [],
-   "icon": "inv_misc_monsterscales_07"
-  },
-  {
    "id": 6048,
    "name": "Shadow Protection Potion",
    "quality": 1,
@@ -1822,27 +1916,6 @@
     }
    ],
    "icon": "inv_potion_23"
-  },
-  {
-   "id": 12450,
-   "name": "Juju Flurry",
-   "quality": 1,
-   "req": null,
-   "group": "quest",
-   "line": "Winterspring",
-   "effect": "Increases the target's attack speed by 3% for 20 sec.",
-   "source": {
-    "kind": "Quest",
-    "text": "Quest",
-    "link": {
-     "type": "quest",
-     "id": 4801,
-     "name": "Frostsaber E'ko"
-    },
-    "where": null
-   },
-   "mats": [],
-   "icon": "inv_misc_monsterscales_17"
   },
   {
    "id": 6050,
@@ -1919,25 +1992,25 @@
    "icon": "inv_potion_20"
   },
   {
-   "id": 12459,
-   "name": "Juju Escape",
+   "id": 12455,
+   "name": "Juju Ember",
    "quality": 1,
    "req": null,
    "group": "quest",
    "line": "Winterspring",
-   "effect": "Increases your chance to dodge by 5% for 10 sec.",
+   "effect": "Increases Fire resistance by 15 for 10 min.",
    "source": {
     "kind": "Quest",
     "text": "Quest",
     "link": {
      "type": "quest",
-     "id": 4805,
-     "name": "Ice Thistle E'ko"
+     "id": 4803,
+     "name": "Shardtooth E'ko"
     },
     "where": null
    },
    "mats": [],
-   "icon": "inv_misc_monsterscales_17"
+   "icon": "inv_misc_monsterscales_15"
   },
   {
    "id": 6052,
@@ -2014,25 +2087,25 @@
    "icon": "inv_potion_22"
   },
   {
-   "id": 12455,
-   "name": "Juju Ember",
+   "id": 12457,
+   "name": "Juju Chill",
    "quality": 1,
    "req": null,
    "group": "quest",
    "line": "Winterspring",
-   "effect": "Increases Fire resistance by 15 for 10 min.",
+   "effect": "Increase Frost resistance by 15 for 10 min.",
    "source": {
     "kind": "Quest",
     "text": "Quest",
     "link": {
      "type": "quest",
-     "id": 4803,
-     "name": "Shardtooth E'ko"
+     "id": 4804,
+     "name": "Chillwind E'ko"
     },
     "where": null
    },
    "mats": [],
-   "icon": "inv_misc_monsterscales_15"
+   "icon": "inv_misc_monsterscales_09"
   },
   {
    "id": 13461,
@@ -2184,27 +2257,6 @@
    },
    "mats": [],
    "icon": "inv_drink_08"
-  },
-  {
-   "id": 12457,
-   "name": "Juju Chill",
-   "quality": 1,
-   "req": null,
-   "group": "quest",
-   "line": "Winterspring",
-   "effect": "Increase Frost resistance by 15 for 10 min.",
-   "source": {
-    "kind": "Quest",
-    "text": "Quest",
-    "link": {
-     "type": "quest",
-     "id": 4804,
-     "name": "Chillwind E'ko"
-    },
-    "where": null
-   },
-   "mats": [],
-   "icon": "inv_misc_monsterscales_09"
   },
   {
    "id": 5512,
@@ -2381,23 +2433,6 @@
     }
    ],
    "icon": "inv_alchemy_80_potion02blue"
-  },
-  {
-   "id": 23123,
-   "name": "Blessed Wizard Oil",
-   "quality": 2,
-   "req": 50,
-   "group": "oil",
-   "line": "Against one kind of enemy",
-   "effect": "Increases spell damage against undead by up to 60. Lasts for 1 hour.",
-   "source": {
-    "kind": "Quest",
-    "text": "Quest",
-    "link": null,
-    "where": null
-   },
-   "mats": [],
-   "icon": "inv_potion_26"
   },
   {
    "id": 6373,
@@ -3692,6 +3727,43 @@
     }
    ],
    "icon": "inv_potion_165"
+  },
+  {
+   "id": 250351,
+   "name": "Elixir of the Grizzly",
+   "quality": 1,
+   "req": 55,
+   "group": "elixir",
+   "line": "Critical strike",
+   "effect": "Drink to increase your Strength by 25 and chance to critically hit by 2%. Lasts for 30 min.",
+   "source": {
+    "kind": "Crafted",
+    "text": "Alchemy",
+    "link": {
+     "type": "spell",
+     "id": 1250800,
+     "name": "Elixir of the Grizzly"
+    },
+    "where": null
+   },
+   "mats": [
+    {
+     "id": 8846,
+     "name": "Gromsblood",
+     "count": 3
+    },
+    {
+     "id": 8839,
+     "name": "Blindweed",
+     "count": 1
+    },
+    {
+     "id": 8925,
+     "name": "Crystal Vial",
+     "count": 1
+    }
+   ],
+   "icon": "inv_potion_160"
   },
   {
    "id": 250337,
@@ -5546,48 +5618,6 @@
    "icon": "inv_misc_bowl_01"
   },
   {
-   "id": 21023,
-   "name": "Dirge's Kickin' Chimaerok Chops",
-   "quality": 1,
-   "req": 45,
-   "group": "food",
-   "line": "Stamina",
-   "effect": "25 Stamina for 15 min",
-   "source": {
-    "kind": "Crafted",
-    "text": "Cooking",
-    "link": {
-     "type": "spell",
-     "id": 25659,
-     "name": "Dirge's Kickin' Chimaerok Chops"
-    },
-    "where": null
-   },
-   "mats": [
-    {
-     "id": 2692,
-     "name": "Hot Spices",
-     "count": 1
-    },
-    {
-     "id": 9061,
-     "name": "Goblin Rocket Fuel",
-     "count": 1
-    },
-    {
-     "id": 8150,
-     "name": "Deeprock Salt",
-     "count": 1
-    },
-    {
-     "id": 21024,
-     "name": "Chimaerok Tenderloin",
-     "count": 1
-    }
-   ],
-   "icon": "inv_misc_food_65"
-  },
-  {
    "id": 250068,
    "name": "Savory Turtle Stew",
    "quality": 1,
@@ -6012,7 +6042,7 @@
    "req": 5,
    "group": "potion",
    "line": "Mana and health",
-   "effect": "Restores 90 to 150 mana and 90 to 150 health.",
+   "effect": "Restores 90 to 150 mana and 113 to 188 health.",
    "source": {
     "kind": "Crafted",
     "text": "Alchemy",
@@ -6081,7 +6111,7 @@
    "req": 35,
    "group": "potion",
    "line": "Mana and health",
-   "effect": "Restores 1 to 1500 health and 1 to 1500 mana.",
+   "effect": "Restores 1 to 1875 health and 1 to 1875 mana.",
    "source": {
     "kind": "Crafted",
     "text": "Alchemy",
@@ -6499,7 +6529,7 @@
    "req": 1,
    "group": "potion",
    "line": "Health",
-   "effect": "Restores 70 to 90 health.",
+   "effect": "Restores 88 to 113 health.",
    "source": {
     "kind": "Crafted",
     "text": "First Aid",
@@ -6536,7 +6566,7 @@
    "req": 3,
    "group": "potion",
    "line": "Health",
-   "effect": "Restores 140 to 180 health.",
+   "effect": "Restores 175 to 225 health.",
    "source": {
     "kind": "Crafted",
     "text": "First Aid",
@@ -6573,7 +6603,7 @@
    "req": 12,
    "group": "potion",
    "line": "Health",
-   "effect": "Restores 280 to 360 health.",
+   "effect": "Restores 350 to 450 health.",
    "source": {
     "kind": "Crafted",
     "text": "First Aid",
@@ -6610,7 +6640,7 @@
    "req": 21,
    "group": "potion",
    "line": "Health",
-   "effect": "Restores 455 to 585 health.",
+   "effect": "Restores 569 to 731 health.",
    "source": {
     "kind": "Crafted",
     "text": "First Aid",
@@ -6647,7 +6677,7 @@
    "req": 35,
    "group": "potion",
    "line": "Health",
-   "effect": "Restores 700 to 900 health.",
+   "effect": "Restores 875 to 1125 health.",
    "source": {
     "kind": "Crafted",
     "text": "First Aid",
@@ -6684,7 +6714,7 @@
    "req": 45,
    "group": "potion",
    "line": "Health",
-   "effect": "Restores 1050 to 1750 health.",
+   "effect": "Restores 1313 to 2188 health.",
    "source": {
     "kind": "Crafted",
     "text": "First Aid",

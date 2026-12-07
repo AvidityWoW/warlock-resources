@@ -1,0 +1,36 @@
+---
+// One buff on the Consumes page: its name, the shown item's icon (one per item, the rest hidden) and, when there's a choice,
+// a menu in sections, else the item's name. Used by the full rows and the compact lists alike; scripts/consumes.ts drives it.
+import { iconUrl, ZG, type Consume } from '../data/consumes';
+import { wowhead } from '../data/gear';
+
+interface Props {
+  line: string;
+  items: Consume[];
+  top: Consume;
+  /** the menu's sections, [heading, items]; one section means no headings */
+  parts: [string, Consume[]][];
+  /** items that give two buffs (their pick is shared between two menus) */
+  both: Set<number>;
+  note?: string;
+}
+const { line, items, top, parts, both, note } = Astro.props;
+---
+<span class="cs-buff">{line}</span>
+<span class="cs-row">
+  {items.map((c) => (
+    <a class="cs-icon" data-id={c.id} hidden={c !== top} href={wowhead('item', c.id)} target="_blank" rel="noopener" aria-label={`${c.name} on Wowhead`}>
+      {c.icon && <img src={iconUrl(c.icon)} alt="" width="26" height="26" loading="lazy" />}
+    </a>
+  ))}
+  {items.length > 1
+    ? <select aria-label={`${line}: which to show`}>
+        <button><selectedcontent></selectedcontent></button>
+        {parts.map(([part, its]) => {
+          const opts = its.map((c) => <option value={c.id} selected={c === top} data-both={both.has(c.id) ? '' : undefined} data-zg={ZG.has(c.id) ? '' : undefined}>{c.icon && <img src={iconUrl(c.icon)} alt="" width="20" height="20" loading="lazy" />}{c.name}</option>);
+          return parts.length > 1 ? <optgroup label={part}>{opts}</optgroup> : opts;
+        })}
+      </select>
+    : <span class="cs-name">{top.name}</span>}
+</span>
+{note && <span class="cs-note">{note}</span>}
