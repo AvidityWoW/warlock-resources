@@ -46,6 +46,7 @@ EXTRA.update({i: 'liquor' for i in (20709, 17048, 21114, 21151, 18269, 18284)})
 EXTRA[13452] = 'elixir'   # Elixir of the Mongoose: Agility, which the elixir rules leave out, but also 2% crit
 EXTRA[250351] = 'elixir'  # Elixir of the Grizzly: Strength and 2% crit; no use for the Strength, but it may be the cheaper crit
 EXTRA.update({11563: 'elixir', 11564: 'elixir', 11566: 'boom', 11562: 'stone'})   # Crystal Force (Spirit), Crystal Ward (armor), Crystal Charge, Crystal Restore (a heal off the potion cooldown)
+EXTRA[3387] = 'restore'   # Limited Invulnerability Potion: immune to physical attacks; 'restore' sorts it by its cooldown, the potions'
 EXTRA.update({i: 'dummy' for i in (4366, 4392, 16023)})   # Target Dummy, Advanced and Masterwork: Engineering, they pull monsters off you
 POTION_CD, STONE_CD = 4, 1153                 # spell categories: each is one shared 2 min cooldown
 # bind-on-pickup buffs handed out by repeatable quests, by place (that place is their heading on the page)
@@ -95,6 +96,7 @@ LINES = [('Firestone', r'Imbues your weapon with Fire'), ('Spellstone', r'Imbues
          ('Grenade', r'(?!)'), ('Bomb', r'(?!)'), ('Dynamite', r'(?!)'),   # explosives go by their name (see BOOM), not their text
          ('Sapper', r'Explodes when triggered'),
          ('Target dummy', r'target dummy'),
+         ('Physical immunity', r'immune to physical'),
          *[(f'{s.title()} protection', rf'absorbs \d+ {s} damage') for s in ('fire', 'shadow', 'frost', 'nature', 'arcane')],
          ('Liquor', r'gets you drunk|Smoooooth'),   # before Spirit: Kreeg's Stout Beatdown is liquor first
          ('Healthstones', r'instantly restores \d+ life'), ('Runes', r'at the cost of'),

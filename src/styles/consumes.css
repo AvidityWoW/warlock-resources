@@ -73,7 +73,7 @@
 .cs-side{display:flex;flex-direction:column;gap:2px;min-width:0;margin:-1px 0 2px 34px}
 .cs-side:empty{display:none}
 :is(.cs-same,.cs-next){display:flex;align-items:center;gap:6px;min-width:0;color:var(--muted);font-size:.8em;line-height:1.2}
-.cs-same{display:block}
+.cs-same>.cs-row:not(:last-child)::after{content:',';margin-left:-5px}   /* or [icon] Bat Hachee, [icon] Prehistoric Pulled Raptor */
 :is(.cs-same,.cs-next) .link{color:inherit}
 .cs-next .cs-icon{width:18px;height:18px;border-radius:4px;opacity:.85}
 .cs-next{flex-wrap:wrap;column-gap:8px}   /* several: each (icon and name) kept whole, the next on a new line if it doesn't fit */
@@ -83,6 +83,8 @@
 /* a part of a card (the potions card's potions, protection potions, and what has a cooldown of its own): a small heading */
 .cs-mini-list li.cs-sub{display:block;padding:9px 14px 4px;border-top:1px solid var(--line);color:var(--text);font-size:.8rem;font-weight:650}
 .cs-mini-list li.cs-sub:first-child{border-top:0}
+/* a header partway down a card gets room above it, to set its group apart */
+.cs-mini-list li.cs-sub:not(:first-child){padding-top:20px}
 /* food and water: two menus side by side, the second under the first where there's no room */
 .cs-meals{display:flex;flex-wrap:wrap;gap:2px 20px;min-width:0}
 .cs-meal{min-width:0}

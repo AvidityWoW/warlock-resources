@@ -1770,6 +1770,43 @@
    "icon": "inv_crate_02"
   },
   {
+   "id": 3387,
+   "name": "Limited Invulnerability Potion",
+   "quality": 1,
+   "req": 45,
+   "group": "potion",
+   "line": "Physical immunity",
+   "effect": "Imbiber is immune to physical attacks for the next 6 sec.",
+   "source": {
+    "kind": "Crafted",
+    "text": "Alchemy",
+    "link": {
+     "type": "spell",
+     "id": 3175,
+     "name": "Limited Invulnerability Potion"
+    },
+    "where": null
+   },
+   "mats": [
+    {
+     "id": 8839,
+     "name": "Blindweed",
+     "count": 2
+    },
+    {
+     "id": 8845,
+     "name": "Ghost Mushroom",
+     "count": 1
+    },
+    {
+     "id": 8925,
+     "name": "Crystal Vial",
+     "count": 1
+    }
+   ],
+   "icon": "inv_potion_62"
+  },
+  {
    "id": 6049,
    "name": "Fire Protection Potion",
    "quality": 1,
@@ -1918,6 +1955,27 @@
    "icon": "inv_potion_23"
   },
   {
+   "id": 12455,
+   "name": "Juju Ember",
+   "quality": 1,
+   "req": null,
+   "group": "quest",
+   "line": "Winterspring",
+   "effect": "Increases Fire resistance by 15 for 10 min.",
+   "source": {
+    "kind": "Quest",
+    "text": "Quest",
+    "link": {
+     "type": "quest",
+     "id": 4803,
+     "name": "Shardtooth E'ko"
+    },
+    "where": null
+   },
+   "mats": [],
+   "icon": "inv_misc_monsterscales_15"
+  },
+  {
    "id": 6050,
    "name": "Frost Protection Potion",
    "quality": 1,
@@ -1992,25 +2050,25 @@
    "icon": "inv_potion_20"
   },
   {
-   "id": 12455,
-   "name": "Juju Ember",
+   "id": 12457,
+   "name": "Juju Chill",
    "quality": 1,
    "req": null,
    "group": "quest",
    "line": "Winterspring",
-   "effect": "Increases Fire resistance by 15 for 10 min.",
+   "effect": "Increase Frost resistance by 15 for 10 min.",
    "source": {
     "kind": "Quest",
     "text": "Quest",
     "link": {
      "type": "quest",
-     "id": 4803,
-     "name": "Shardtooth E'ko"
+     "id": 4804,
+     "name": "Chillwind E'ko"
     },
     "where": null
    },
    "mats": [],
-   "icon": "inv_misc_monsterscales_15"
+   "icon": "inv_misc_monsterscales_09"
   },
   {
    "id": 6052,
@@ -2085,27 +2143,6 @@
     }
    ],
    "icon": "inv_potion_22"
-  },
-  {
-   "id": 12457,
-   "name": "Juju Chill",
-   "quality": 1,
-   "req": null,
-   "group": "quest",
-   "line": "Winterspring",
-   "effect": "Increase Frost resistance by 15 for 10 min.",
-   "source": {
-    "kind": "Quest",
-    "text": "Quest",
-    "link": {
-     "type": "quest",
-     "id": 4804,
-     "name": "Chillwind E'ko"
-    },
-    "where": null
-   },
-   "mats": [],
-   "icon": "inv_misc_monsterscales_09"
   },
   {
    "id": 13461,

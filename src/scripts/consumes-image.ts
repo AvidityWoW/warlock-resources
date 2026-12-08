@@ -1,15 +1,15 @@
 // Consumes page: "Copy image" and "Save image" draw the page as it stands, your picks, onto a canvas in the current theme,
 // in the page's own layout: its three columns of cards, ending level, each card's title and note, its parts' headings, and
 // a line per buff: the buff's name over the pick's icon and name, and under the pick, smaller and fainter, what the page
-// shows there (its equals, next best, lesser one or the other Blasted Lands buffs). With the page title, build and site
-// link, so it can be pasted into Discord or saved as a PNG.
+// shows there (its equals, next best, lesser one or the other Blasted Lands buffs). With the page title, build, the day it's made and
+// site link, so it can be pasted into Discord or saved as a PNG.
 import { data } from '../data/consumes';
 import { SITE } from '../data/site';
 import { siteUrl } from '../lib/image';
 
 const SCALE = 2;   // draw at twice the size, so it stays sharp on high-DPI screens and when zoomed in Discord
-const PAD = 28, GAP = 14, COL = 340, IN = 14, ICON = 24, SMALL = 16;
-const BUFF = 13, MAIN = 30, ALT = 19, NOTE = 16, SUB = 28, ROW_PAD = 6, HEAD = 40, BLURB = 15;
+const PAD = 28, GAP = 14, COL = 370, IN = 14, ICON = 24, SMALL = 16;
+const BUFF = 13, SUB_GAP = 11, MAIN = 30, ALT = 19, NOTE = 16, SUB = 28, ROW_PAD = 6, HEAD = 40, BLURB = 15;
 
 /** an item as drawn: its icon (an image url), name, and the word after it in a list ("or", "and") */
 type Thing = { icon: string; name: string; sep: string };
@@ -28,13 +28,12 @@ function thing(el: Element): Thing {
   return { icon: iconIn(el), name: opt ? text(opt) : text(el.querySelector('.cs-name')), sep: '' };
 }
 
-/** what a line shows under its pick: an "or" list of equals (names only), or a list of items with icons, each with the
-    word after it */
+/** what a line shows under its pick: an "or" list of equals, or a list of items, each with the word after it */
 function alts(li: Element) {
   return [...li.querySelectorAll(':scope > .cs-side > *')].filter(shown).map((el) => {
-    if (el.classList.contains('cs-same')) return { prefix: 'or', things: [...el.querySelectorAll('a')].map((a): Thing => ({ icon: '', name: text(a), sep: '' })) };
+    if (el.classList.contains('cs-same')) return { prefix: 'or', things: [...el.querySelectorAll(':scope > .cs-row')].map((e): Thing => ({ icon: iconIn(e), name: text(e.querySelector('a.link')), sep: '' })) };
     const entries = el.querySelectorAll(':scope > .cs-row').length ? [...el.querySelectorAll(':scope > .cs-row')] : [el];
-    return { prefix: '', things: entries.map((e): Thing => ({ icon: iconIn(e), name: text(e.querySelector('a.link')),
+    return { prefix: (el as HTMLElement).dataset.prefix ?? '', things: entries.map((e): Thing => ({ icon: iconIn(e), name: text(e.querySelector('a.link')),
       sep: text([...e.querySelectorAll(':scope > span')].filter((s) => !s.classList.contains('cs-row')).at(-1)) })) };
   });
 }
@@ -138,8 +137,9 @@ export async function draw(): Promise<HTMLCanvasElement> {
   // lay out each card: its height, and each row's
   const laid = cols.map((col) => col.map((k) => {
     const blurb = k.blurb ? wrapText(F.blurb, k.blurb, inner) : [];
-    const rows = k.rows.map((r) => {
-      if (r.kind === 'sub') return { r, h: SUB, under: [] as Piece[][], acrossRows: [] as ReturnType<typeof across> };
+    const rows = k.rows.map((r, i) => {
+      // a header partway down the card gets room above it, as on the page
+      if (r.kind === 'sub') return { r, h: SUB + (i ? SUB_GAP : 0), under: [] as Piece[][], acrossRows: [] as ReturnType<typeof across> };
       const underRows = flow(r.alts), acrossRows = r.inline ? across(r.main) : [];
       const main = r.inline ? acrossRows.length * MAIN : r.main.length * MAIN;
       return { r, h: ROW_PAD * 2 + (r.buff ? BUFF : 0) + main + underRows.length * ALT + (r.note ? NOTE : 0), under: underRows, acrossRows };
@@ -152,7 +152,8 @@ export async function draw(): Promise<HTMLCanvasElement> {
   const tallest = Math.max(...colH);
   laid.forEach((col, i) => { if (col.length) col.at(-1)!.h += tallest - colH[i]; });
 
-  const title = 'Warlock consumes', sub = `WoW Forever ${data.build}`;
+  const made = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+  const title = 'Warlock consumes', sub = `WoW Forever ${data.build} · Generated ${made}`;
   const TOP = PAD + 60;
   const W = PAD * 2 + COL * cols.length + GAP * (cols.length - 1), H = Math.ceil(TOP + tallest + 40);
 
@@ -205,7 +206,7 @@ export async function draw(): Promise<HTMLCanvasElement> {
       for (const row of card.rows) {
         const r = row.r;
         if (r.kind === 'sub') {
-          g.font = F.sub; g.fillStyle = c.text; g.fillText(r.text, x0 + IN, ry + SUB / 2 + 2);
+          g.font = F.sub; g.fillStyle = c.text; g.fillText(r.text, x0 + IN, ry + row.h - SUB / 2 + 2);
           ry += row.h; continue;
         }
         let ly = ry + ROW_PAD;
