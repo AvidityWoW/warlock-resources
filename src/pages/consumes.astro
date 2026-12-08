@@ -59,6 +59,11 @@ const BOTH: Record<number, { lines: string[]; section: string }> = {
   250348: { lines: ['Critical strike', 'Spirit'], section: 'Spirit and crit' },   // Elixir of the Whale
   250329: { lines: ['Fortitude (maximum health)', 'Defense (armor)'], section: 'Health and armor' },   // Elixir of the Phalanx
 };
+/** the one a buff shows until you pick, where it isn't the strongest, by card and buff */
+const DEFAULT: Record<string, number> = {
+  'elixir/Fortitude (maximum health)': 250329, 'elixir/Defense (armor)': 250329,   // Elixir of the Phalanx: both in one
+  'stone/Health': 11951,   // Whipper Root Tuber: off the healthstones' cooldown
+};
 /** the first amount in an item's text: what it gives */
 const amount = (c: Consume) => Number(/\d+/.exec(c.effect)?.[0] ?? 0);
 /** a line under a row's menu, by row key */
@@ -120,7 +125,8 @@ const sourceLine = (c: Consume) => `${c.req ? `<span class="cs-req">Level ${c.re
 const plan = USES.map(([u, heading, means]) => ({ u, heading, means, cards: GROUPS.map(([g, title, blurb]) => {
   const rows = data.items.filter((c) => inSection(g, c));
   return { g, title, blurb, juju: g === 'juju' ? rows.filter((c) => use(c) === u) : [], lines: g === 'juju' ? [] : buffs(g, rows, u).map((b) => {
-    const top = b.items.find((c) => c.id === b.best && !ZG.has(c.id)) ?? best(b.items);
+    const want = DEFAULT[`${g}/${b.canon ?? b.line}`] ?? b.best;
+    const top = b.items.find((c) => c.id === want && !ZG.has(c.id)) ?? best(b.items);
     const parts = [...Map.groupBy(b.items, section)].map(([part, items]) => [part === b.line ? b.label ?? 'Elixirs' : part, items] as [string, Consume[]]);   // a part named as its buff is the elixirs (or its label), beside Scrolls, Un'Goro crystals or a kind of enemy
     return { ...b, top, parts, key: b.items.length > 1 ? keyOf(g, b.line, u) : undefined, note: NOTE[`${g}/${b.line}`] };
   }) };
@@ -171,7 +177,7 @@ const compact = COMPACT.map(([id, title, blurb, gs]) => {
     for (const b of all) for (const [part, items] of b.parts) parts.set(part, [...parts.get(part) ?? [], ...items.filter((c) => !parts.get(part)?.includes(c))]);
     // the menu's first section first (Healthstones before runes), and its default as in the full view: the one named, or
     // the strongest of that section
-    const m = MERGE[g]?.find((m) => m.line === line), want = all.find((b) => b.best)?.best;
+    const m = MERGE[g]?.find((m) => m.line === line), want = DEFAULT[`${g}/${line}`] ?? all.find((b) => b.best)?.best;
     const sorted = [...parts].sort(([a], [b]) => +(b === m?.first) - +(a === m?.first)), items = sorted.flatMap(([, its]) => its);
     const top = items.find((c) => c.id === want && !ZG.has(c.id)) ?? best(items);
     return { ...first, g, line: NAME[line] ?? line, items, parts: sorted, top, key: `compact:${g}/${line}`, note: all.find((b) => b.note)?.note };
@@ -182,10 +188,10 @@ const compact = COMPACT.map(([id, title, blurb, gs]) => {
     out of their cards and on their own at the end */
 const CLASS = new Set(['elixir/Intellect', 'elixir/Spirit']), GUILE = 12458;
 const classed = compact.flatMap((k) => k.lines.filter((b) => CLASS.has(`${b.g}/${b.line}`)));
-// Juju Guile, also Intellect, joins the Intellect elixirs' menu in a section of its own (the elixir stays the default)
+// Juju Guile, also Intellect, joins the Intellect elixirs' menu in a section of its own, and is its default
 const guile = compact.flatMap((k) => k.juju).filter((c) => c.id === GUILE);
 compact.push({ id: 'class', title: 'Class buffs', blurb: "Don't stack with class buffs. Juju Guile needs the [Cache of Mau'ari](item:12384) in your bags.",
-  lines: classed.map((b) => ({ ...b, note: "", ...(b.line === 'Intellect' && { items: [...b.items, ...guile], parts: [...b.parts, ['Juju', guile] as [string, Consume[]]] }) })),
+  lines: classed.map((b) => ({ ...b, note: "", ...(b.line === 'Intellect' && { items: [...b.items, ...guile], parts: [...b.parts, ['Juju', guile] as [string, Consume[]]], top: guile[0] ?? b.top }) })),
   juju: [] });
 for (const k of compact.slice(0, -1)) {
   k.lines = k.lines.filter((b) => !classed.includes(b));
@@ -249,11 +255,12 @@ type Meal = { id: number; name: string; level: number; icon: string | null; heal
 const mealOf = (m: Meal): Consume => ({ id: m.id, name: m.name, quality: 1, req: m.level || null, group: 'food', line: '', icon: m.icon, mats: [],
   effect: `Restores ${[m.health && `${m.health} health`, m.mana && `${m.mana} mana`].filter(Boolean).join(' and ')} over ${m.secs} sec.`,
   source: { kind: 'Other', text: '', link: null, where: null } });
-const meal = (key: string, name: string, of: (m: Meal) => number) => {
+const meal = (key: string, name: string, of: (m: Meal) => number, start: number) => {
   const items = (meals as Meal[]).filter((m) => of(m) > 0 && m.level >= 35).sort((a, b) => of(a) - of(b)).map(mealOf);
-  return { key, name, items, top: items.at(-1)! };
+  return { key, name, items, top: items.find((c) => c.id === start) ?? items.at(-1)! };
 };
-const MEALS = [meal('meal/food', 'Food', (m) => m.health), meal('meal/water', 'Water', (m) => m.mana)];
+const MEALS = [meal('meal/food', 'Food', (m) => m.health, 22895),   // Conjured Cinnamon Roll: a mage's, free
+  meal('meal/water', 'Water', (m) => m.mana, 8079)];   // Conjured Crystal Water
 const rows = (k: (typeof compact)[number]) => [
   ...k.lines.map((b) => ({ ...b, set: b.g === 'potion' && b.line === 'Protection'
     ? b.parts.map(([part, its]): Shown => ({ c: its.at(-1)!, short: part.replace(/ protection$/, ''),
@@ -311,7 +318,7 @@ const groups = (k: (typeof compact)[number]) => {
           {groups({ id, title, blurb, lines, juju }).map(({ sub, rows: rs }) => <Fragment>
           {sub && <li class="cs-sub">{sub}</li>}
           {rs.map((b) => 'g' in b && !b.set ? (
-            <li data-key={b.key} data-best={b.top.id} data-line={short(b.line)} class:list={['cs-item', { 'cs-zg': ZG.has(b.top.id) }]} tabindex="0" aria-expanded="false">
+            <li data-key={b.key} data-best={b.top.id} data-plain={best(b.items.filter((c) => !BOTH_IDS.has(c.id)))?.id ?? b.top.id} data-line={short(b.line)} class:list={['cs-item', { 'cs-zg': ZG.has(b.top.id) }]} tabindex="0" aria-expanded="false">
               <ConsumePick line={short(b.line)} items={b.items} top={b.top} parts={b.parts} both={BOTH_IDS} note={b.note} />
               <span class="cs-side">   {/* beside the pick: what's always shown (also), its equals, or for potions and elixirs the next best */}
                 {b.items.map((c) => also(c, b).length > 0 && (

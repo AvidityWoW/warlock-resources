@@ -89,7 +89,9 @@ onPage('cs-toc', (_, signal) => {
   const both = (row: HTMLElement, id: string) => !!row.querySelector(`option[value="${id}"][data-both]`);
   /** pick an item in a row, and keep the rows agreeing: an item that gives two buffs is in both menus, so picking it
       picks it in the other too, and picking away from it puts the other back on its default (and so on, through rows
-      it changes: from the Owl to Sages in Critical strike takes Intellect back off the Owl) */
+      it changes: from the Owl to Sages in Critical strike takes Intellect back off the Owl). Where that default is the
+      same two-buff item (the Phalanx, in Max health and Armor), it goes to its strongest of one buff */
+  const fallback = (row: HTMLElement, from: string) => (row.dataset.best === from ? row.dataset.plain : row.dataset.best) ?? row.dataset.best!;
   const choose = (row: HTMLElement, id: string) => {
     const was = row.querySelector('select')!.value;
     pick(row, id);
@@ -97,7 +99,7 @@ onPage('cs-toc', (_, signal) => {
       if (other.dataset.key === row.dataset.key) continue;
       const now = other.querySelector('select')!.value;
       if (both(other, id) && now !== id) choose(other, id);
-      else if (was !== id && both(other, was) && now === was) choose(other, other.dataset.best!);
+      else if (was !== id && both(other, was) && now === was) choose(other, fallback(other, was));
     }
   };
   for (const row of rows) {
@@ -129,7 +131,7 @@ onPage('cs-toc', (_, signal) => {
   for (const row of rows) {
     const id = row.querySelector('select')!.value;
     if (rows.some((o) => o !== row && both(o, id) && o.querySelector('select')!.value !== id)) {
-      pick(row, row.dataset.best!);
+      pick(row, fallback(row, id));
       row.dispatchEvent(new Event('cs-sync'));
     }
   }
