@@ -102,3 +102,7 @@
 .cs-more .cs-from{margin-top:2px;color:var(--muted)}
 .cs-more-name{font-weight:600;color:var(--text)}
 .cs-mini-list li.cs-zg .cs-more{opacity:.6}
+/* a heading over several cards in a column (Potions), with its note */
+.cs-super{padding:2px 2px 0;min-height:48px;scroll-margin-top:120px}   /* the same height with or without a note, so the cards under each start level */
+.cs-super>h2{margin:0;font-size:1.25rem;font-weight:650;color:var(--text)}
+.cs-super>p{margin:2px 0 0;font-size:.8rem}

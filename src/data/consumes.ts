@@ -3,7 +3,7 @@
 import raw from './consumes.json';
 import type { Source } from './gear';
 
-export type Group = 'flask' | 'elixir' | 'burst' | 'prot' | 'potion' | 'stone' | 'oil' | 'food' | 'liquor' | 'scroll' | 'quest' | 'wstone' | 'boom' | 'sapper' | 'dummy';
+export type Group = 'flask' | 'elixir' | 'burst' | 'prot' | 'potion' | 'stone' | 'oil' | 'food' | 'liquor' | 'scroll' | 'quest' | 'wstone' | 'boom' | 'sapper' | 'dummy' | 'utility' | 'aid' | 'kit';
 export interface Consume {
   id: number;
   name: string;
@@ -26,13 +26,14 @@ export const data = raw as { build: string; pulled: string; items: Consume[] };
     Engineering (the explosives and the sapper) */
 export type Section = Group | 'juju' | 'eng';
 /** which items a section shows: burst and protection potions go in with the potions (one shared cooldown), Intellect scrolls with the
-    elixirs (in the Intellect menu), the Warlock's weapon stones with the oils, and the Jujus get their own */
+    elixirs (in the Intellect menu), the Warlock's weapon stones with the oils, Stratholme Holy Water with the explosives,
+    and the Jujus get their own */
 export const inSection = (s: Section, c: Consume) => (s === 'juju' ? c.group === 'quest' && c.line === 'Winterspring'
   : s === 'potion' ? c.group === 'potion' || c.group === 'burst' || c.group === 'prot'
   : s === 'elixir' ? c.group === 'elixir' || c.group === 'scroll'
   : s === 'oil' ? c.group === 'oil' || c.group === 'wstone'
   : s === 'food' ? c.group === 'food' || c.group === 'liquor'
-  : s === 'eng' ? c.group === 'boom' || c.group === 'sapper' || c.group === 'dummy'
+  : s === 'eng' ? c.group === 'boom' || c.group === 'sapper' || c.group === 'dummy' || c.group === 'utility'
   : s === 'quest' ? c.group === 'quest' && c.line !== 'Winterspring'
   : c.group === s);
 /** what needs Zandalar Tribe reputation, so isn't out until Zul'Gurub is: what's made from the recipes Rin'wosho sells
@@ -49,7 +50,7 @@ export const USES: [Use, string, string][] = [
   ['indirect', 'Indirect damage', 'Mana, and the Intellect and Spirit that give it.'],
   ['defensive', 'Defensives', ''],
 ];
-const DAMAGE = new Set(['Spell damage', 'Fire damage', 'Shadow damage', 'Critical strike', 'Against one kind of enemy', 'Mount Hyjal',
+const DAMAGE = new Set(['Area damage', 'Undead', 'Fire aura', 'Spell damage', 'Fire damage', 'Shadow damage', 'Critical strike', 'Against one kind of enemy', 'Mount Hyjal',
   'Grenade', 'Bomb', 'Dynamite', 'Sapper', 'Spellstone', 'Firestone']);
 const INDIRECT = new Set(['Mana', 'Mana regeneration', 'Intellect', 'Spirit', 'Mana and health', 'Runes']);
 /** items whose buff heading doesn't say which part they're in: the quest buffs and liquor that give Intellect or Spirit
@@ -69,6 +70,8 @@ export const GROUPS: [Section, string, string][] = [
   ['food', 'Food', ''],
   ['eng', 'Engineering', ''],
   ['quest', 'Quest buffs', ''],
+  ['aid', 'First aid', ''],
+  ['kit', 'Upgrades', ''],
   ['juju', 'Jujus', 'Requires the [Cache of Mau\'ari](item:12384) in your bags to use.'],
 ];
 

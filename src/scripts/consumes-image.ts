@@ -9,6 +9,7 @@ import { siteUrl } from '../lib/image';
 
 const SCALE = 2;   // draw at twice the size, so it stays sharp on high-DPI screens and when zoomed in Discord
 const PAD = 28, GAP = 14, COL = 370, IN = 14, ICON = 24, SMALL = 16;
+const SUPER = 26, SUPER_BLURB = 18;   // a heading over cards: its title's line, and its note's
 const BUFF = 13, SUB_GAP = 11, MAIN = 30, ALT = 19, NOTE = 16, SUB = 28, ROW_PAD = 6, HEAD = 40, BLURB = 15;
 
 /** an item as drawn: its icon (an image url), name, and the word after it in a list ("or", "and") */
@@ -16,7 +17,8 @@ type Thing = { icon: string; name: string; sep: string };
 /** a line: the buff's name, the item or items shown (side by side, or one under another), what's under them, a note */
 type Line = { kind: 'line'; buff: string; main: Thing[]; inline: boolean; zg: boolean; alts: { prefix: string; things: Thing[] }[]; note: string };
 type Sub = { kind: 'sub'; text: string };
-type Card = { title: string; blurb: string; rows: (Line | Sub)[] };
+/** a card, or (`sup`) a heading over the cards after it, with no box (Potions) */
+type Card = { title: string; blurb: string; rows: (Line | Sub)[]; sup?: boolean };
 
 const text = (el: Element | null | undefined) => el?.textContent?.replace(/\s+/g, ' ').trim() ?? '';
 const shown = (el: Element) => !(el as HTMLElement).hidden && !el.closest('[hidden]');
@@ -40,8 +42,9 @@ function alts(li: Element) {
 
 /** the page's columns of cards, as shown */
 function read(): Card[][] {
-  return [...document.querySelectorAll('.cs-col')].map((col) => [...col.querySelectorAll('.cs-mini')].map((card) => {
+  return [...document.querySelectorAll('.cs-col')].map((col) => [...col.querySelectorAll(':scope > .cs-super, :scope > .cs-mini')].map((card): Card => {
     const h = card.querySelector('h2')!;
+    if (card.classList.contains('cs-super')) return { title: text(h), blurb: text(card.querySelector('p')), rows: [], sup: true };
     const rows = [...card.querySelectorAll<HTMLElement>('.cs-mini-list > li')].filter((li) => !li.hasAttribute('data-dupe')).map((li): Line | Sub => {
       if (li.classList.contains('cs-sub')) return { kind: 'sub', text: text(li) };
       const set = li.querySelector(':scope > .cs-set');
@@ -81,7 +84,7 @@ export async function draw(): Promise<HTMLCanvasElement> {
     muted: v('--muted'), accent: v('--accent') };
   const sans = getComputedStyle(document.body).fontFamily;
   const serif = v('--title-font') || 'Georgia, serif';
-  const F = { title: `700 26px ${serif}`, card: `600 16px ${sans}`, blurb: `400 11.5px ${sans}`, sub: `650 12px ${sans}`, buff: `700 9.5px ${sans}`,
+  const F = { title: `700 26px ${serif}`, super: `650 19px ${sans}`, card: `600 16px ${sans}`, blurb: `400 11.5px ${sans}`, sub: `650 12px ${sans}`, buff: `700 9.5px ${sans}`,
     name: `650 14px ${sans}`, alt: `400 12px ${sans}`, note: `400 11.5px ${sans}`, foot: `400 12px ${sans}`, top: `400 13px ${sans}` };
 
   const m = document.createElement('canvas').getContext('2d')!;
@@ -144,6 +147,7 @@ export async function draw(): Promise<HTMLCanvasElement> {
       const main = r.inline ? acrossRows.length * MAIN : r.main.length * MAIN;
       return { r, h: ROW_PAD * 2 + (r.buff ? BUFF : 0) + main + underRows.length * ALT + (r.note ? NOTE : 0), under: underRows, acrossRows };
     });
+    if (k.sup) return { k, blurb: [] as string[], rows: [] as never[], head: 0, h: SUPER + SUPER_BLURB };   // the same with or without a note, so the cards under each start level
     const head = HEAD + (blurb.length ? blurb.length * BLURB + 4 : 0);
     return { k, blurb, rows, head, h: head + rows.reduce((a, r) => a + r.h, 0) };
   }));
@@ -183,6 +187,13 @@ export async function draw(): Promise<HTMLCanvasElement> {
     const x0 = PAD + ci * (COL + GAP);
     let y = TOP;
     for (const card of col) {
+      if (card.k.sup) {   // a heading over the cards after it: no box
+        g.textAlign = 'left';
+        g.font = F.super; g.fillStyle = c.text; g.fillText(card.k.title, x0 + 2, y + SUPER / 2);
+        if (card.k.blurb) { g.font = F.blurb; g.fillStyle = c.muted; g.fillText(card.k.blurb, x0 + 2, y + SUPER + SUPER_BLURB / 2 - 2); }
+        y += card.h + GAP;
+        continue;
+      }
       // the card: its heading band, then two-tone rows, in a rounded box
       g.save();
       g.beginPath(); g.roundRect(x0, y, COL, card.h, 10); g.clip();

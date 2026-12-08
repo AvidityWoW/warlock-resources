@@ -1,6 +1,6 @@
 {
  "build": "1.60.1.71139",
- "pulled": "2026-12-07",
+ "pulled": "2026-12-08",
  "items": [
   {
    "id": 8423,
@@ -18,6 +18,124 @@
    },
    "mats": [],
    "icon": "inv_potion_32"
+  },
+  {
+   "id": 252487,
+   "name": "Mystic Rugged Armor Kit",
+   "quality": 2,
+   "req": 50,
+   "group": "kit",
+   "line": "Armor kit",
+   "effect": "Permanently adds 6 Spell Power and 40 armor to an item worn on the chest, legs, hands or feet, of item level 35 or higher.",
+   "source": {
+    "kind": "Crafted",
+    "text": "Leatherworking",
+    "link": {
+     "type": "spell",
+     "id": 1254966,
+     "name": "Mystic Rugged Armor Kit"
+    },
+    "where": null
+   },
+   "mats": [
+    {
+     "id": 15564,
+     "name": "Rugged Armor Kit",
+     "count": 1
+    },
+    {
+     "id": 11176,
+     "name": "Dream Dust",
+     "count": 2
+    },
+    {
+     "id": 13444,
+     "name": "Major Mana Potion",
+     "count": 2
+    },
+    {
+     "id": 249429,
+     "name": "Pristine Scale",
+     "count": 1
+    },
+    {
+     "id": 248824,
+     "name": "Fel Hide",
+     "count": 1
+    }
+   ],
+   "icon": "inv_misc_armorkit_09"
+  },
+  {
+   "id": 8411,
+   "name": "Lung Juice Cocktail",
+   "quality": 1,
+   "req": null,
+   "group": "quest",
+   "line": "Blasted Lands",
+   "effect": "Increases Stamina by 25 when consumed. Effect lasts for 60 minutes.",
+   "source": {
+    "kind": "Quest",
+    "text": "Quest",
+    "link": null,
+    "where": "Blasted Lands"
+   },
+   "mats": [],
+   "icon": "inv_drink_12"
+  },
+  {
+   "id": 8956,
+   "name": "Oil of Immolation",
+   "quality": 1,
+   "req": 31,
+   "group": "utility",
+   "line": "Fire aura",
+   "effect": "Does 50 fire damage to any enemies within a 5 yard radius around the caster every 3 seconds for 15 sec",
+   "source": {
+    "kind": "Crafted",
+    "text": "Alchemy",
+    "link": {
+     "type": "spell",
+     "id": 11451,
+     "name": "Oil of Immolation"
+    },
+    "where": null
+   },
+   "mats": [
+    {
+     "id": 4625,
+     "name": "Firebloom",
+     "count": 1
+    },
+    {
+     "id": 3821,
+     "name": "Goldthorn",
+     "count": 1
+    },
+    {
+     "id": 8925,
+     "name": "Crystal Vial",
+     "count": 1
+    }
+   ],
+   "icon": "inv_potion_11"
+  },
+  {
+   "id": 8424,
+   "name": "Gizzard Gum",
+   "quality": 1,
+   "req": null,
+   "group": "quest",
+   "line": "Blasted Lands",
+   "effect": "Increases Spirit by 25 when consumed. Effect lasts for 60 minutes.",
+   "source": {
+    "kind": "Quest",
+    "text": "Quest",
+    "link": null,
+    "where": "Blasted Lands"
+   },
+   "mats": [],
+   "icon": "inv_misc_food_30"
   },
   {
    "id": 1254,
@@ -104,23 +222,6 @@
    "icon": "inv_misc_gem_bloodstone_02"
   },
   {
-   "id": 8411,
-   "name": "Lung Juice Cocktail",
-   "quality": 1,
-   "req": null,
-   "group": "quest",
-   "line": "Blasted Lands",
-   "effect": "Increases Stamina by 25 when consumed. Effect lasts for 60 minutes.",
-   "source": {
-    "kind": "Quest",
-    "text": "Quest",
-    "link": null,
-    "where": "Blasted Lands"
-   },
-   "mats": [],
-   "icon": "inv_drink_12"
-  },
-  {
    "id": 5522,
    "name": "Spellstone",
    "quality": 1,
@@ -163,6 +264,27 @@
    "icon": "inv_misc_gem_sapphire_01"
   },
   {
+   "id": 20079,
+   "name": "Spirit of Zanza",
+   "quality": 2,
+   "req": 55,
+   "group": "quest",
+   "line": "Zul'Gurub",
+   "effect": "Increases the player's Spirit by 50 and Stamina by 50 for 120 min. You can only have the effect of one Zanza potion at a time.",
+   "source": {
+    "kind": "Quest",
+    "text": "Quest",
+    "link": {
+     "type": "quest",
+     "id": 8243,
+     "name": "Zanza's Potent Potables"
+    },
+    "where": null
+   },
+   "mats": [],
+   "icon": "inv_potion_30"
+  },
+  {
    "id": 13603,
    "name": "Major Spellstone",
    "quality": 1,
@@ -182,23 +304,6 @@
    },
    "mats": [],
    "icon": "inv_misc_gem_sapphire_01"
-  },
-  {
-   "id": 8424,
-   "name": "Gizzard Gum",
-   "quality": 1,
-   "req": null,
-   "group": "quest",
-   "line": "Blasted Lands",
-   "effect": "Increases Spirit by 25 when consumed. Effect lasts for 60 minutes.",
-   "source": {
-    "kind": "Quest",
-    "text": "Quest",
-    "link": null,
-    "where": "Blasted Lands"
-   },
-   "mats": [],
-   "icon": "inv_misc_food_30"
   },
   {
    "id": 274273,
@@ -325,6 +430,27 @@
     }
    ],
    "icon": "inv_potionc_4"
+  },
+  {
+   "id": 20081,
+   "name": "Swiftness of Zanza",
+   "quality": 2,
+   "req": 55,
+   "group": "quest",
+   "line": "Zul'Gurub",
+   "effect": "Increases the player's run speed by 20% for 120 min. You can only have the effect of one Zanza potion at a time.",
+   "source": {
+    "kind": "Quest",
+    "text": "Quest",
+    "link": {
+     "type": "quest",
+     "id": 8243,
+     "name": "Zanza's Potent Potables"
+    },
+    "where": null
+   },
+   "mats": [],
+   "icon": "inv_potion_31"
   },
   {
    "id": 4390,
@@ -495,13 +621,13 @@
    "icon": "inv_misc_bomb_08"
   },
   {
-   "id": 20079,
-   "name": "Spirit of Zanza",
+   "id": 20080,
+   "name": "Sheen of Zanza",
    "quality": 2,
    "req": 55,
    "group": "quest",
    "line": "Zul'Gurub",
-   "effect": "Increases the player's Spirit by 50 and Stamina by 50 for 120 min. You can only have the effect of one Zanza potion at a time.",
+   "effect": "Increases the chance that the player will reflect hostile spells cast on them by 3% for 120 min. Will automatically reflect the first offensive spell cast against the user. Only one type of Zanza potion may be active at any given time.",
    "source": {
     "kind": "Quest",
     "text": "Quest",
@@ -513,7 +639,7 @@
     "where": null
    },
    "mats": [],
-   "icon": "inv_potion_30"
+   "icon": "inv_potion_29"
   },
   {
    "id": 4360,
@@ -885,6 +1011,27 @@
    "icon": "spell_shadow_mindbomb"
   },
   {
+   "id": 12458,
+   "name": "Juju Guile",
+   "quality": 1,
+   "req": null,
+   "group": "quest",
+   "line": "Winterspring",
+   "effect": "Increases the target's Intellect by 30 for 30 min.",
+   "source": {
+    "kind": "Quest",
+    "text": "Quest",
+    "link": {
+     "type": "quest",
+     "id": 4807,
+     "name": "Wildkin E'ko"
+    },
+    "where": null
+   },
+   "mats": [],
+   "icon": "inv_misc_monsterscales_13"
+  },
+  {
    "id": 260793,
    "name": "SAF-T Copper Bomb",
    "quality": 1,
@@ -1192,27 +1339,6 @@
     }
    ],
    "icon": "spell_shadow_mindbomb"
-  },
-  {
-   "id": 20081,
-   "name": "Swiftness of Zanza",
-   "quality": 2,
-   "req": 55,
-   "group": "quest",
-   "line": "Zul'Gurub",
-   "effect": "Increases the player's run speed by 20% for 120 min. You can only have the effect of one Zanza potion at a time.",
-   "source": {
-    "kind": "Quest",
-    "text": "Quest",
-    "link": {
-     "type": "quest",
-     "id": 8243,
-     "name": "Zanza's Potent Potables"
-    },
-    "where": null
-   },
-   "mats": [],
-   "icon": "inv_potion_31"
   },
   {
    "id": 4358,
@@ -1555,27 +1681,6 @@
    "icon": "inv_misc_bomb_03"
   },
   {
-   "id": 20080,
-   "name": "Sheen of Zanza",
-   "quality": 2,
-   "req": 55,
-   "group": "quest",
-   "line": "Zul'Gurub",
-   "effect": "Increases the chance that the player will reflect hostile spells cast on them by 3% for 120 min. Will automatically reflect the first offensive spell cast against the user. Only one type of Zanza potion may be active at any given time.",
-   "source": {
-    "kind": "Quest",
-    "text": "Quest",
-    "link": {
-     "type": "quest",
-     "id": 8243,
-     "name": "Zanza's Potent Potables"
-    },
-    "where": null
-   },
-   "mats": [],
-   "icon": "inv_potion_29"
-  },
-  {
    "id": 10646,
    "name": "Goblin Sapper Charge",
    "quality": 1,
@@ -1611,27 +1716,6 @@
     }
    ],
    "icon": "spell_fire_selfdestruct"
-  },
-  {
-   "id": 12458,
-   "name": "Juju Guile",
-   "quality": 1,
-   "req": null,
-   "group": "quest",
-   "line": "Winterspring",
-   "effect": "Increases the target's Intellect by 30 for 30 min.",
-   "source": {
-    "kind": "Quest",
-    "text": "Quest",
-    "link": {
-     "type": "quest",
-     "id": 4807,
-     "name": "Wildkin E'ko"
-    },
-    "where": null
-   },
-   "mats": [],
-   "icon": "inv_misc_monsterscales_13"
   },
   {
    "id": 4366,
@@ -1807,6 +1891,304 @@
    "icon": "inv_potion_62"
   },
   {
+   "id": 12455,
+   "name": "Juju Ember",
+   "quality": 1,
+   "req": null,
+   "group": "quest",
+   "line": "Winterspring",
+   "effect": "Increases Fire resistance by 15 for 10 min.",
+   "source": {
+    "kind": "Quest",
+    "text": "Quest",
+    "link": {
+     "type": "quest",
+     "id": 4803,
+     "name": "Shardtooth E'ko"
+    },
+    "where": null
+   },
+   "mats": [],
+   "icon": "inv_misc_monsterscales_15"
+  },
+  {
+   "id": 5634,
+   "name": "Free Action Potion",
+   "quality": 1,
+   "req": 20,
+   "group": "potion",
+   "line": "Free action",
+   "effect": "Makes you immune to Stun and Movement Impairing effects for the next 30 sec. Does not remove effects already on the imbiber.",
+   "source": {
+    "kind": "Crafted",
+    "text": "Alchemy",
+    "link": {
+     "type": "spell",
+     "id": 6624,
+     "name": "Free Action Potion"
+    },
+    "where": null
+   },
+   "mats": [
+    {
+     "id": 6370,
+     "name": "Blackmouth Oil",
+     "count": 2
+    },
+    {
+     "id": 3820,
+     "name": "Stranglekelp",
+     "count": 1
+    },
+    {
+     "id": 3372,
+     "name": "Leaded Vial",
+     "count": 1
+    }
+   ],
+   "icon": "inv_potion_04"
+  },
+  {
+   "id": 12457,
+   "name": "Juju Chill",
+   "quality": 1,
+   "req": null,
+   "group": "quest",
+   "line": "Winterspring",
+   "effect": "Increase Frost resistance by 15 for 10 min.",
+   "source": {
+    "kind": "Quest",
+    "text": "Quest",
+    "link": {
+     "type": "quest",
+     "id": 4804,
+     "name": "Chillwind E'ko"
+    },
+    "where": null
+   },
+   "mats": [],
+   "icon": "inv_misc_monsterscales_09"
+  },
+  {
+   "id": 2459,
+   "name": "Swiftness Potion",
+   "quality": 1,
+   "req": 5,
+   "group": "potion",
+   "line": "Run speed",
+   "effect": "Increases run speed by 50% for 15 sec.",
+   "source": {
+    "kind": "Crafted",
+    "text": "Alchemy",
+    "link": {
+     "type": "spell",
+     "id": 2335,
+     "name": "Swiftness Potion"
+    },
+    "where": null
+   },
+   "mats": [
+    {
+     "id": 2452,
+     "name": "Swiftthistle",
+     "count": 1
+    },
+    {
+     "id": 2450,
+     "name": "Briarthorn",
+     "count": 1
+    },
+    {
+     "id": 3371,
+     "name": "Empty Vial",
+     "count": 1
+    }
+   ],
+   "icon": "inv_potion_95"
+  },
+  {
+   "id": 13180,
+   "name": "Stratholme Holy Water",
+   "quality": 1,
+   "req": null,
+   "group": "utility",
+   "line": "Undead",
+   "effect": "Inflicts between 438 and 562 damage to Undead in a 10 yard radius.",
+   "source": {
+    "kind": "World drop",
+    "text": "World drop",
+    "link": null,
+    "where": null
+   },
+   "mats": [],
+   "icon": "inv_potion_75"
+  },
+  {
+   "id": 250951,
+   "name": "Caustic Smog Potion",
+   "quality": 1,
+   "req": 45,
+   "group": "burst",
+   "line": "Area damage",
+   "effect": "Throw a fragile concoction at the target area, revealing a cloud of Caustic Smog for 12 sec. Enemies standing within the cloud suffer 33 Nature damage every 1 sec.",
+   "source": {
+    "kind": "Crafted",
+    "text": "Alchemy",
+    "link": {
+     "type": "spell",
+     "id": 1251749,
+     "name": "Caustic Smog Potion"
+    },
+    "where": null
+   },
+   "mats": [
+    {
+     "id": 8845,
+     "name": "Ghost Mushroom",
+     "count": 2
+    },
+    {
+     "id": 3369,
+     "name": "Grave Moss",
+     "count": 2
+    },
+    {
+     "id": 8925,
+     "name": "Crystal Vial",
+     "count": 1
+    }
+   ],
+   "icon": "trade_alchemy_dpotion_c26"
+  },
+  {
+   "id": 14530,
+   "name": "Heavy Runecloth Bandage",
+   "quality": 1,
+   "req": null,
+   "group": "aid",
+   "line": "Bandage",
+   "effect": "Heals 2504 damage over 8 sec.",
+   "source": {
+    "kind": "Crafted",
+    "text": "First Aid",
+    "link": {
+     "type": "spell",
+     "id": 18630,
+     "name": "Heavy Runecloth Bandage"
+    },
+    "where": null
+   },
+   "mats": [
+    {
+     "id": 14047,
+     "name": "Runecloth",
+     "count": 2
+    }
+   ],
+   "icon": "inv_misc_bandage_12"
+  },
+  {
+   "id": 19440,
+   "name": "Powerful Anti-Venom",
+   "quality": 1,
+   "req": null,
+   "group": "aid",
+   "line": "Poison cure",
+   "effect": "Target is cured of poisons up to level 65.",
+   "source": {
+    "kind": "Crafted",
+    "text": "First Aid",
+    "link": {
+     "type": "spell",
+     "id": 23787,
+     "name": "Powerful Anti-Venom"
+    },
+    "where": null
+   },
+   "mats": [
+    {
+     "id": 19441,
+     "name": "Huge Venom Sac",
+     "count": 1
+    }
+   ],
+   "icon": "inv_drink_14"
+  },
+  {
+   "id": 255719,
+   "name": "Powerful Poultice",
+   "quality": 1,
+   "req": null,
+   "group": "aid",
+   "line": "Disease cure",
+   "effect": "Target is cured of diseases up to level 65. Not usable in combat.",
+   "source": {
+    "kind": "Crafted",
+    "text": "First Aid",
+    "link": {
+     "type": "spell",
+     "id": 1259345,
+     "name": "Powerful Poultice"
+    },
+    "where": null
+   },
+   "mats": [
+    {
+     "id": 7080,
+     "name": "Essence of Water",
+     "count": 1
+    },
+    {
+     "id": 2692,
+     "name": "Hot Spices",
+     "count": 1
+    },
+    {
+     "id": 2594,
+     "name": "Flagon of Dwarven Honeymead",
+     "count": 1
+    }
+   ],
+   "icon": "inv_10_alchemy2_quenchingfluid_color1"
+  },
+  {
+   "id": 255722,
+   "name": "Surgical Tourniquet",
+   "quality": 1,
+   "req": null,
+   "group": "aid",
+   "line": "Bleed cure",
+   "effect": "Target is cured of bleeds up to level 65. Not usable in combat.",
+   "source": {
+    "kind": "Crafted",
+    "text": "First Aid",
+    "link": {
+     "type": "spell",
+     "id": 1259349,
+     "name": "Surgical Tourniquet"
+    },
+    "where": null
+   },
+   "mats": [
+    {
+     "id": 8170,
+     "name": "Rugged Leather",
+     "count": 2
+    },
+    {
+     "id": 14047,
+     "name": "Runecloth",
+     "count": 2
+    },
+    {
+     "id": 8343,
+     "name": "Heavy Silken Thread",
+     "count": 2
+    }
+   ],
+   "icon": "inv_misc_bandage_09"
+  },
+  {
    "id": 6049,
    "name": "Fire Protection Potion",
    "quality": 1,
@@ -1955,27 +2337,6 @@
    "icon": "inv_potion_23"
   },
   {
-   "id": 12455,
-   "name": "Juju Ember",
-   "quality": 1,
-   "req": null,
-   "group": "quest",
-   "line": "Winterspring",
-   "effect": "Increases Fire resistance by 15 for 10 min.",
-   "source": {
-    "kind": "Quest",
-    "text": "Quest",
-    "link": {
-     "type": "quest",
-     "id": 4803,
-     "name": "Shardtooth E'ko"
-    },
-    "where": null
-   },
-   "mats": [],
-   "icon": "inv_misc_monsterscales_15"
-  },
-  {
    "id": 6050,
    "name": "Frost Protection Potion",
    "quality": 1,
@@ -2048,27 +2409,6 @@
     }
    ],
    "icon": "inv_potion_20"
-  },
-  {
-   "id": 12457,
-   "name": "Juju Chill",
-   "quality": 1,
-   "req": null,
-   "group": "quest",
-   "line": "Winterspring",
-   "effect": "Increase Frost resistance by 15 for 10 min.",
-   "source": {
-    "kind": "Quest",
-    "text": "Quest",
-    "link": {
-     "type": "quest",
-     "id": 4804,
-     "name": "Chillwind E'ko"
-    },
-    "where": null
-   },
-   "mats": [],
-   "icon": "inv_misc_monsterscales_09"
   },
   {
    "id": 6052,

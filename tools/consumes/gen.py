@@ -4,7 +4,7 @@
     python3 tools/consumes/gen.py ~/spelldb
 
 Every consumable (item class 0) in the Forever client is read with its use text (spelldb), and sorted into a group by the
-rules in `group_of`: flasks, elixirs, burst potions, protection potions, mana and health, weapon oils, food, Intellect scrolls and engineering explosives (grenades, bombs, dynamite and the sapper), and the target dummies. Mana and health is
+rules in `group_of`: flasks, elixirs, burst potions (and the Caustic Smog Potion), Stratholme Holy Water, first aid (a bandage and cures), protection potions, mana and health, weapon oils, food, Intellect scrolls and engineering explosives (grenades, bombs, dynamite and the sapper), and the target dummies. Mana and health is
 then split by shared cooldown (the client's spell category): potions, and the healthstone group (healthstones, runes,
 Felwood's plants), which has a cooldown of its own. Within a group,
 `line_of` names the buff an item gives (Fortitude, Defense, Spell damage), so the page can put like buffs together. Anything that fits none is left out; `EXTRA` adds the few the rules miss: the runes and the
@@ -46,7 +46,20 @@ EXTRA.update({i: 'liquor' for i in (20709, 17048, 21114, 21151, 18269, 18284)})
 EXTRA[13452] = 'elixir'   # Elixir of the Mongoose: Agility, which the elixir rules leave out, but also 2% crit
 EXTRA[250351] = 'elixir'  # Elixir of the Grizzly: Strength and 2% crit; no use for the Strength, but it may be the cheaper crit
 EXTRA.update({11563: 'elixir', 11564: 'elixir', 11566: 'boom', 11562: 'stone'})   # Crystal Force (Spirit), Crystal Ward (armor), Crystal Charge, Crystal Restore (a heal off the potion cooldown)
-EXTRA[3387] = 'restore'   # Limited Invulnerability Potion: immune to physical attacks; 'restore' sorts it by its cooldown, the potions'
+EXTRA[250951] = 'burst'   # Caustic Smog Potion: Nature damage over an area, on the potion cooldown
+# potions for getting out of trouble: Limited Invulnerability, Free Action and Swiftness ('restore' files them by their
+# cooldown, the potions'); and Stratholme Holy Water (bind on pickup, from Stratholme) for packs of Undead, a throwable
+# that goes with the explosives
+EXTRA.update({i: 'restore' for i in (3387, 5634, 2459)})
+EXTRA[13180] = 'utility'
+EXTRA[8956] = 'utility'   # Oil of Immolation: fire around you for 15 sec, on a cooldown of its own (with Gift of Arthas)
+EXTRA[252487] = 'kit'     # Mystic Rugged Armor Kit: Forever's, a permanent upgrade (spell power and armor) for chest, legs, hands or feet
+# use text the client leaves unfilled ($ec1, $ec2): written out from the enchant it applies (SpellItemEnchantment 8492:
+# Spell Power +6, Armor +40, items of level 35 and up)
+TEXT = {252487: 'Permanently adds 6 Spell Power and 40 armor to an item worn on the chest, legs, hands or feet, of item level 35 or higher.'}
+# first aid, none of it on the potions' cooldown: Heavy Runecloth Bandage, Powerful Anti-Venom, and Forever's Powerful
+# Poultice (diseases) and Surgical Tourniquet (bleeds)
+EXTRA.update({i: 'aid' for i in (14530, 19440, 255719, 255722)})
 EXTRA.update({i: 'dummy' for i in (4366, 4392, 16023)})   # Target Dummy, Advanced and Masterwork: Engineering, they pull monsters off you
 POTION_CD, STONE_CD = 4, 1153                 # spell categories: each is one shared 2 min cooldown
 # bind-on-pickup buffs handed out by repeatable quests, by place (that place is their heading on the page)
@@ -92,11 +105,14 @@ def group_of(x, text):
 
 
 # the buff an item gives, first match wins; this is also the order the lines come in within a group
-LINES = [('Firestone', r'Imbues your weapon with Fire'), ('Spellstone', r'Imbues your weapon with Shadow'), ('Mount Hyjal', r'While in Mount Hyjal'), 
+LINES = [('Armor kit', r'^Permanently adds'), ('Fire aura', r'radius around the caster'),
+         ('Firestone', r'Imbues your weapon with Fire'), ('Spellstone', r'Imbues your weapon with Shadow'), ('Mount Hyjal', r'While in Mount Hyjal'), 
          ('Grenade', r'(?!)'), ('Bomb', r'(?!)'), ('Dynamite', r'(?!)'),   # explosives go by their name (see BOOM), not their text
          ('Sapper', r'Explodes when triggered'),
          ('Target dummy', r'target dummy'),
-         ('Physical immunity', r'immune to physical'),
+         ('Physical immunity', r'immune to physical'), ('Free action', r'immune to Stun'), ('Run speed', r'^Increases run speed'),
+         ('Undead', r'damage to Undead'), ('Area damage', r'Caustic Smog'),
+         ('Bandage', r'^Heals \d+ damage over'), ('Poison cure', r'cured of poisons'), ('Disease cure', r'cured of diseases'), ('Bleed cure', r'cured of bleeds'),
          *[(f'{s.title()} protection', rf'absorbs \d+ {s} damage') for s in ('fire', 'shadow', 'frost', 'nature', 'arcane')],
          ('Liquor', r'gets you drunk|Smoooooth'),   # before Spirit: Kreeg's Stout Beatdown is liquor first
          ('Healthstones', r'instantly restores \d+ life'), ('Runes', r'at the cost of'),
@@ -202,7 +218,7 @@ def main():
         if item.get(r['ID'], {}).get('ClassID') != '0' and int(r['ID']) not in EXTRA: continue
         x = items.item(int(r['ID']))
         if x['junk'] or items._junk(x['name']) or x['id'] in DROP: continue
-        text = ' '.join(e['text'] or '' for e in x['effects'] if e['how'].startswith('Use'))
+        text = TEXT.get(x['id']) or ' '.join(e['text'] or '' for e in x['effects'] if e['how'].startswith('Use'))
         g = EXTRA.get(x['id']) or group_of(x, text)
         if not g or not x['reqLevel'] and g == 'restore' and x['id'] not in EXTRA: continue
         if g == 'restore':
